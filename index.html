@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAIZEN &amp; HACKATHON AWARDS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f4f6fa; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.10); --s1:#257de0; --s2:#f47230; --s3:#00b894; --seq100:#cce3fd; --seq250:#84b9f3; --seq450:#257de0; --seq700:#0e3d7e;
+  --good:#006c10; --goodfill:#0aac23; --warn:#8a5a00; --warnfill:#fbb315; --crit:#b3262a; --critfill:#dc3c3d;
+  --hero:linear-gradient(135deg,#0e3d7e,#257de0 60%,#00b894); --gold:#f2a600; --silver:#9aa4b2; --bronze:#c47a3a;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+  --border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--seq100:#0e3d7e;--seq250:#1757ac;--seq450:#338ced;--seq700:#cce3fd;
+  --good:#53c556;--warn:#fbb315;--crit:#eb6263;}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
+  --border:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--seq100:#0e3d7e;--seq250:#1757ac;--seq450:#338ced;--seq700:#cce3fd;
+  --good:#53c556;--warn:#fbb315;--crit:#eb6263;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,select,input,textarea{font:inherit;color:inherit}
+.hero{background:var(--hero);color:#fff;padding:18px 20px 0}
+.hero h1{margin:0;font-size:clamp(20px,3.2vw,30px);font-weight:800;letter-spacing:.02em}
+.hero h1 span{opacity:.85;font-weight:600}
+.hero .sub{opacity:.85;font-size:13px;margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.pill{border:0;border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.pill[aria-pressed="true"]{background:#fff;color:#0e3d7e}
+.sel{border:0;border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.92);color:#191919;font-weight:600}
+.role{margin-left:auto;font-size:12px;background:rgba(0,0,0,.25);border-radius:999px;padding:5px 12px;display:flex;gap:6px;align-items:center}
+.live{width:8px;height:8px;border-radius:50%;background:#53ec6b;box-shadow:0 0 0 0 rgba(83,236,107,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(83,236,107,0)}100%{box-shadow:0 0 0 0 rgba(83,236,107,0)}}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px}
+.tab{border:0;background:transparent;color:rgba(255,255,255,.8);padding:10px 16px;cursor:pointer;font-weight:600;border-radius:12px 12px 0 0;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--page);color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card .hint{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.kpi .v{font-size:32px;font-weight:800;line-height:1.1}
+.kpi .l{color:var(--ink2);font-size:13px}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--grid)}
+.btn.primary{background:var(--s1);color:#fff;border-color:transparent}
+.btn.primary:hover{filter:brightness(.92)}
+.btn.danger{color:var(--crit)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number],textarea,select.f{width:100%;padding:8px 10px;border:1px solid var(--axis);border-radius:10px;background:var(--surface)}
+textarea{min-height:70px;resize:vertical}
+label.fl{display:block;font-size:13px;color:var(--ink2);margin:8px 0 3px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--grid);vertical-align:middle}
+th{color:var(--ink2);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;gap:5px;align-items:center;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;border:1px solid currentColor}
+.b-pass{color:var(--good)}.b-return{color:var(--crit)}.b-pending{color:var(--ink2)}.b-scored{color:var(--s1)}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+/* leaderboard race */
+.lb{position:relative}
+.lbrow{position:absolute;left:0;right:0;height:46px;display:grid;grid-template-columns:34px 1fr 70px;gap:10px;align-items:center;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer;border-radius:10px;padding:0 6px}
+.lbrow:hover,.lbrow.sel{background:var(--grid)}
+.lbrow .rk{font-weight:800;font-size:18px;text-align:center}
+.lbrow .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrow .nm small{color:var(--ink2);font-weight:400;margin-left:6px}
+.lbrow .track{height:14px;border-radius:7px;background:var(--grid);margin-top:3px;overflow:hidden}
+.lbrow .fill{height:100%;border-radius:7px 7px 7px 7px;background:var(--s1);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lbrow.r1 .fill{background:var(--gold)}.lbrow.r2 .fill{background:var(--silver)}.lbrow.r3 .fill{background:var(--bronze)}
+.lbrow .sc{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.lbrow.flash{animation:flash 1.4s}
+@keyframes flash{0%{background:color-mix(in srgb,var(--s1) 35%,transparent)}100%{background:transparent}}
+.thr{position:absolute;top:0;bottom:0;border-left:2px dashed var(--crit);pointer-events:none}
+/* podium */
+.podium{display:flex;gap:10px;align-items:flex-end;justify-content:center;height:230px;margin-top:6px}
+.pod{width:30%;max-width:150px;text-align:center}
+.pod .blk{border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:32px;font-weight:800;color:#fff;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);padding-top:8px}
+.pod .t{font-size:13px;font-weight:700;margin-bottom:4px;min-height:36px;display:flex;align-items:flex-end;justify-content:center}
+.pod .s{font-size:12px;color:var(--ink2)}
+/* heat */
+.heat td.c{text-align:center;font-size:12px;font-weight:700;min-width:44px;border:2px solid var(--surface);border-radius:6px}
+.heat td.c.empty{background:repeating-linear-gradient(45deg,transparent 0 5px,var(--grid) 5px 6px)}
+.tip{position:fixed;z-index:50;background:var(--ink);color:var(--surface);padding:6px 10px;border-radius:8px;font-size:12px;pointer-events:none;max-width:260px;display:none}
+/* scoring */
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left}
+.pc:hover{border-color:var(--s1)}
+.pc .t{font-weight:700}.pc .m{color:var(--ink2);font-size:13px}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale button{width:44px;height:44px;border-radius:12px;border:1px solid var(--axis);background:var(--surface);cursor:pointer;font-weight:800;font-size:16px}
+.scale button[aria-pressed="true"]{background:var(--s1);color:#fff;border-color:transparent;transform:scale(1.08)}
+.crit{padding:12px 0;border-bottom:1px solid var(--grid)}
+.crit .cn{font-weight:700}.crit .cd{color:var(--ink2);font-size:13px;margin-bottom:8px}
+.sticky{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tot{font-size:28px;font-weight:800}
+.toast{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast div{background:var(--ink);color:var(--surface);padding:10px 14px;border-radius:12px;font-size:13px;animation:tin .35s,tout .4s 4.2s forwards;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@keyframes tin{from{transform:translateY(14px);opacity:0}}@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+/* reveal */
+.reveal{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#0e3d7e,#06142b);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.reveal.on{display:flex}
+.reveal .big{font-size:clamp(28px,6vw,64px);font-weight:800}
+.reveal .who{font-size:clamp(24px,5vw,52px);font-weight:800;animation:pop .7s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.reveal canvas{position:absolute;inset:0;pointer-events:none}
+.x{position:absolute;top:14px;right:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:13px}
+.note{background:color-mix(in srgb,var(--warnfill) 18%,transparent);border-left:4px solid var(--warnfill);padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>KAIZEN <span>&amp;</span> HACKATHON AWARDS</h1>
+  <div class="sub">ระบบประเมินผลงานพนักงาน · คำนวณคะแนนอัตโนมัติ · อัปเดตแบบเรียลไทม์</div>
+  <div class="bar">
+    <select class="sel" id="year" aria-label="ปี"></select>
+    <button class="pill" data-cat="KAIZEN" aria-pressed="true">KAIZEN</button>
+    <button class="pill" data-cat="HACKATHON" aria-pressed="false">HACKATHON</button>
+    <button class="pill" id="theme" aria-label="สลับธีม">◐ ธีม</button>
+    <button class="pill" id="signout" style="display:none">ออกจากระบบ</button>
+    <span class="role"><i class="live"></i><span id="rolelbl">กำลังเชื่อมต่อ…</span></span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+<main id="main"><div class="empty">กำลังโหลด…</div></main>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<div class="reveal" id="reveal"><canvas id="cv"></canvas><button class="btn x" id="rvx">ปิด (Esc)</button><div id="rvbody"></div></div>
+
+<script src="config.js"></script>
+<script>
+/* ===== AwardCalc: pure scoring logic (integer arithmetic, no float drift) ===== */
+const AwardCalc = (() => {
+  const DEFAULT_CATEGORIES = {
+    KAIZEN: {
+      label: "KAIZEN",
+      thai: "กิจกรรมไคเซน",
+      returnMax: 12.6, // avg <= 12.60 -> return to unit ; >= 12.61 -> executive round
+      criteria: [
+        { id: "k1", name: "ผลลัพธ์ที่เกิดขึ้น", max: 5,
+          desc: "1.1 ผลที่วัดได้ (รายได้ ผลผลิต เวลา วัสดุ) และ 1.2 ผลที่วัดไม่ได้ (คุณภาพ ความปลอดภัย ขวัญกำลังใจ ความพึงพอใจลูกค้า)" },
+        { id: "k2", name: "การประยุกต์ใช้", max: 5,
+          desc: "นำไปใช้ด้านอื่นได้อย่างกว้างขวาง และดัดแปลงใช้กับหน่วยงานอื่นได้" },
+        { id: "k3", name: "ความสมบูรณ์", max: 5,
+          desc: "ถูกนำไปใช้จริง มีการติดตามผล ต้องการปรับปรุงเล็กน้อย" },
+        { id: "k4", name: "ความคิดริเริ่ม", max: 5,
+          desc: "มีความคิดสร้างสรรค์ นำเสนอแนวคิดที่แตกต่างจากที่เคยมี" },
+        { id: "k5", name: "ความพยายาม", max: 5,
+          desc: "ความมุ่งมั่น กระตือรือร้นในการค้นหา ทดลอง ปรับปรุงงานเล็กๆ ทุกวันให้เกิดผลยั่งยืน" }
+      ]
+    },
+    HACKATHON: {
+      label: "HACKATHON",
+      thai: "แฮกกาธอน",
+      returnMax: null, // เกณฑ์ 12.60 เป็นกติกาของไคเซน ถ้าต้องใช้กับ Hackathon ให้ตั้งในแท็บ "เกณฑ์"
+      criteria: [] // เติมด้านล่าง: ใช้เกณฑ์เดียวกับไคเซน
+    }
+  };
+
+  DEFAULT_CATEGORIES.HACKATHON.criteria = DEFAULT_CATEGORIES.KAIZEN.criteria.map((c) => ({ ...c, id: "h" + c.id.slice(1) }));
+
+  // round-half-up of (sum*100/n) using integers only
+  const cents = (sum, n) => (n > 0 ? Math.floor((sum * 200 + n) / (2 * n)) : null);
+  const maxTotal = (criteria) => criteria.reduce((a, c) => a + (c.max || 5), 0);
+
+  // one judge's total for one project; null unless EVERY criterion has a valid integer score
+  function entryTotal(criteria, s) {
+    if (!s) return null;
+    let t = 0;
+    for (const c of criteria) {
+      const v = s[c.id];
+      if (!Number.isInteger(v) || v < 1 || v > (c.max || 5)) return null;
+      t += v;
+    }
+    return t;
+  }
+
+  /**
+   * projects: [{id,title,...}]
+   * judges: { judgeId: { entries: { projectId: { s:{critId:int}, ts } } } }
+   */
+  function aggregate(cat, projects, judges) {
+    const criteria = cat.criteria;
+    const mt = maxTotal(criteria);
+    const rows = projects.map((p) => {
+      let sum = 0, n = 0;
+      const cs = {};
+      criteria.forEach((c) => (cs[c.id] = 0));
+      const perJudge = {};
+      let lastTs = 0;
+      for (const [jid, jd] of Object.entries(judges)) {
+        const e = jd && jd.entries && jd.entries[p.id];
+        const t = entryTotal(criteria, e && e.s);
+        if (t == null) continue;
+        n++; sum += t; perJudge[jid] = t;
+        criteria.forEach((c) => (cs[c.id] += e.s[c.id]));
+        if (e.ts > lastTs) lastTs = e.ts;
+      }
+      const c100 = cents(sum, n);
+      const crit = criteria.map((c) => ({ id: c.id, cents: cents(cs[c.id], n), max: c.max || 5 }));
+      let status = "pending";
+      if (n > 0) {
+        status = cat.returnMax == null ? "scored" : (c100 > Math.round(cat.returnMax * 100) ? "pass" : "return");
+      }
+      return {
+        id: p.id, project: p, n, sum, cents: c100, avg: c100 == null ? null : c100 / 100,
+        maxTotal: mt, pct: c100 == null ? null : (c100 / 100) / mt * 100, crit, perJudge, status, lastTs, rank: null
+      };
+    });
+    const scored = rows.filter((r) => r.n > 0).sort((a, b) => b.cents - a.cents || String(a.project.title).localeCompare(String(b.project.title)));
+    let prev = null, rk = 0;
+    scored.forEach((r, i) => { if (r.cents !== prev) { rk = i + 1; prev = r.cents; } r.rank = rk; });
+    scored.forEach((r) => { r.tie = scored.filter((x) => x.rank === r.rank).length > 1; });
+    const unscored = rows.filter((r) => r.n === 0);
+    return { rows: scored.concat(unscored), scored, maxTotal: mt };
+  }
+
+  return { DEFAULT_CATEGORIES, cents, maxTotal, entryTotal, aggregate };
+})();
+if (typeof module !== "undefined") module.exports = AwardCalc;
+
+</script>
+<script>
+/* ===== Store: the ONLY place that talks to a database =====
+ * Two implementations with the same interface:
+ *   SupabaseStore  - production (needs config.js)
+ *   MemoryStore    - local preview/testing, no database (data lost on reload)
+ * To move to another backend (own Postgres API, etc.) write a third object with the same methods.
+ *
+ * Shapes handed to the UI:
+ *   config   {categories:{CODE:{thai,returnMax,criteria}}, cycles:{"2026_KAIZEN":{locked,expected}}}
+ *   projects [{id,year,type,title,team,dept,month,desc}]
+ *   scores   {judgeEmail:{entries:{projectId:{s:{critId:int},note,ts}}}}   (judge sees only own)
+ *   results  {"2026_KAIZEN":{year,type,closedAt,maxTotal,returnMax,criteria,rows}}
+ *   members  [{email,role,display_name}]
+ */
+const Store = (() => {
+  const CFG = (typeof window !== "undefined" && window.APP_CONFIG) || {};
+  const loadScript = (src) => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("โหลด " + src + " ไม่ได้")); document.head.append(s); });
+  const keyOf = (y, c) => y + "_" + c;
+  const ck = (r) => { if (r.error) throw r.error; return r; };
+
+  /* ---------------- Supabase ---------------- */
+  const SupabaseStore = (() => {
+    let sb, email = null, H = {}, timers = {};
+    const F = {
+      async config() {
+        const [c, y] = await Promise.all([sb.from("categories").select("*"), sb.from("cycles").select("*")]).then((rs) => rs.map(ck));
+        const cfg = { categories: {}, cycles: {} };
+        c.data.forEach((r) => (cfg.categories[r.code] = { thai: r.label, returnMax: r.return_max == null ? null : Number(r.return_max), criteria: r.criteria }));
+        y.data.forEach((r) => (cfg.cycles[keyOf(r.year, r.category)] = { locked: r.locked, expected: r.expected_judges }));
+        H.config && H.config(cfg);
+      },
+      async projects() {
+        const r = ck(await sb.from("projects").select("*").order("created_at"));
+        H.projects && H.projects(r.data.map((p) => ({ id: p.id, year: p.year, type: p.category, title: p.title, team: p.team, dept: p.dept, month: p.month, desc: p.description })));
+      },
+      async scores() {
+        const r = ck(await sb.from("scores").select("*"));
+        const out = {};
+        r.data.forEach((x) => { (out[x.judge_email] = out[x.judge_email] || { entries: {} }).entries[x.project_id] = { s: x.scores, note: x.note, ts: Date.parse(x.updated_at) }; });
+        H.scores && H.scores(out);
+      },
+      async results() {
+        const r = ck(await sb.from("results").select("*"));
+        const out = {};
+        r.data.forEach((x) => (out[keyOf(x.year, x.category)] = { year: x.year, type: x.category, closedAt: Date.parse(x.closed_at), maxTotal: x.max_total, returnMax: x.return_max == null ? null : Number(x.return_max), criteria: x.criteria, rows: x.rows }));
+        H.results && H.results(out);
+      },
+      async members() { const r = ck(await sb.from("members").select("*").order("created_at")); H.members && H.members(r.data); }
+    };
+    const later = (k) => { clearTimeout(timers[k]); timers[k] = setTimeout(() => F[k]().catch((e) => console.warn(k, e)), 150); };
+    return {
+      mode: "supabase",
+      async init() {
+        if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) throw new Error("ยังไม่ได้ตั้งค่า config.js");
+        if (!window.supabase) await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+        sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, detectSessionInUrl: true } });
+        const { data } = await sb.auth.getSession();
+        if (!data.session) return { email: null };
+        email = (data.session.user.email || "").toLowerCase();
+        const me = ck(await sb.from("members").select("role,display_name").eq("email", email).maybeSingle());
+        return { email, role: me.data ? me.data.role : "none", name: me.data && me.data.display_name };
+      },
+      async signIn(addr) { ck(await sb.auth.signInWithOtp({ email: addr.trim(), options: { emailRedirectTo: location.origin + location.pathname } })); },
+      async signOut() { await sb.auth.signOut(); location.reload(); },
+      subscribe(handlers, role) {
+        H = handlers;
+        const tables = ["config", "projects", "scores", "results"].concat(role === "admin" ? ["members"] : []);
+        tables.forEach((k) => F[k]().catch((e) => console.warn(k, e)));
+        const map = { categories: "config", cycles: "config", projects: "projects", scores: "scores", results: "results", members: "members" };
+        const ch = sb.channel("awards");
+        Object.keys(map).forEach((t) => { if (map[t] !== "members" || role === "admin") ch.on("postgres_changes", { event: "*", schema: "public", table: t }, () => later(map[t])); });
+        ch.subscribe();
+        setInterval(() => tables.forEach((k) => later(k)), 30000); // safety net if Realtime is off
+      },
+      async saveScore(pid, e) { ck(await sb.from("scores").upsert({ project_id: pid, judge_email: email, scores: e.s, note: e.note || null }, { onConflict: "project_id,judge_email" })); later("scores"); },
+      async addProject(p) { ck(await sb.from("projects").insert({ year: p.year, category: p.type, title: p.title, team: p.team || null, dept: p.dept || null, month: p.month || null })); later("projects"); },
+      async deleteProject(id) { ck(await sb.from("projects").delete().eq("id", id)); later("projects"); later("scores"); },
+      async saveCategory(code, v) { ck(await sb.from("categories").update({ criteria: v.criteria, return_max: v.returnMax, updated_at: new Date().toISOString() }).eq("code", code)); later("config"); },
+      async setCycle(year, cat, f) {
+        const row = { year, category: cat }; if ("locked" in f) row.locked = f.locked; if ("expected" in f) row.expected_judges = f.expected;
+        ck(await sb.from("cycles").upsert(row, { onConflict: "year,category" })); later("config");
+      },
+      async saveResult(o) { ck(await sb.from("results").upsert({ year: o.year, category: o.type, closed_at: new Date().toISOString(), max_total: o.maxTotal, return_max: o.returnMax, criteria: o.criteria, rows: o.rows }, { onConflict: "year,category" })); later("results"); },
+      async addMember(m) { ck(await sb.from("members").insert({ email: m.email.trim().toLowerCase(), role: m.role, display_name: m.display_name || null })); later("members"); },
+      async removeMember(e) { ck(await sb.from("members").delete().eq("email", e)); later("members"); }
+    };
+  })();
+
+  /* ---------------- Memory (preview / tests) ---------------- */
+  const MemoryStore = (() => {
+    const D = { config: { categories: {}, cycles: {} }, projects: [], scores: {}, results: {}, members: [] };
+    let H = {}, me = "admin@demo.local", role = "admin";
+    const emit = (k) => setTimeout(() => {
+      if (k === "config") H.config && H.config(JSON.parse(JSON.stringify(D.config)));
+      if (k === "projects") H.projects && H.projects(D.projects.slice());
+      if (k === "results") H.results && H.results(JSON.parse(JSON.stringify(D.results)));
+      if (k === "members") H.members && H.members(D.members.slice());
+      if (k === "scores") { const o = role === "admin" ? D.scores : { [me]: D.scores[me] || { entries: {} } }; H.scores && H.scores(JSON.parse(JSON.stringify(o))); }
+    }, 0);
+    return {
+      mode: "memory",
+      async init() {
+        const q = new URLSearchParams(location.search); role = q.get("role") === "judge" ? "judge" : "admin";
+        me = role === "admin" ? "admin@demo.local" : "judge1@demo.local";
+        D.members = [{ email: "admin@demo.local", role: "admin", display_name: "ผู้ดูแลระบบ" }, { email: "judge1@demo.local", role: "judge", display_name: "กรรมการ 1" }];
+        const y = new Date().getFullYear();
+        ["โครงการลดเวลาเปลี่ยนแม่พิมพ์", "ระบบแจ้งเตือนอัตโนมัติ", "จัดเรียงคลังสินค้าใหม่"].forEach((t, i) => D.projects.push({ id: "m" + i, year: y, type: "KAIZEN", title: t, team: "ทีม " + "ABC"[i], dept: "แผนก " + (i + 1) }));
+        return { email: me, role, name: me };
+      },
+      async signIn() {}, async signOut() { location.reload(); },
+      subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
+      async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
+      async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },
+      async deleteProject(id) { D.projects = D.projects.filter((p) => p.id !== id); emit("projects"); },
+      async saveCategory(code, v) { D.config.categories[code] = { ...(D.config.categories[code] || {}), ...v }; emit("config"); },
+      async setCycle(y, c, f) { const k = keyOf(y, c); D.config.cycles[k] = { ...(D.config.cycles[k] || {}), ...f }; emit("config"); },
+      async saveResult(o) { D.results[keyOf(o.year, o.type)] = { ...o, closedAt: Date.now() }; emit("results"); },
+      async addMember(m) { D.members.push({ email: m.email.toLowerCase(), role: m.role, display_name: m.display_name }); emit("members"); },
+      async removeMember(e) { D.members = D.members.filter((m) => m.email !== e); emit("members"); }
+    };
+  })();
+
+  return CFG.supabaseUrl ? SupabaseStore : MemoryStore;
+})();
+
+</script>
+<script>
+(() => {
+"use strict";
+const A = AwardCalc;
+const $ = (s, r = document) => r.querySelector(s);
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+const fmt = (c) => (c == null ? "–" : (c / 100).toFixed(2));
+const NOW_YEAR = new Date().getFullYear();
+
+/* ---------- state ---------- */
+const S = {
+  members: [], email: null,
+  db: null, user: null, uid: null, role: "loading", tab: null, cat: "KAIZEN", year: NOW_YEAR,
+  config: null, projects: [], judges: {}, results: {}, myDoc: null,
+  demo: false, demoData: null, sel: null, scoring: null, loaded: { config: false, projects: false },
+  lastTs: {}, names: {}
+};
+const cats = () => {
+  const base = JSON.parse(JSON.stringify(A.DEFAULT_CATEGORIES));
+  const c = S.config && S.config.categories;
+  if (c) for (const k of Object.keys(base)) if (c[k]) Object.assign(base[k], c[k]);
+  return base;
+};
+const catDef = () => cats()[S.cat];
+const cycKey = () => S.year + "_" + S.cat;
+const cycCfg = () => (S.config && S.config.cycles && S.config.cycles[cycKey()]) || {};
+const projectsNow = () => (S.demo ? S.demoData.projects : S.projects).filter((p) => +p.year === +S.year && p.type === S.cat);
+const realProjectsNow = () => S.projects.filter((p) => +p.year === +S.year && p.type === S.cat);
+const judgesNow = () => (S.demo ? S.demoData.judges : S.judges);
+const agg = () => A.aggregate(catDef(), projectsNow(), judgesNow());
+
+/* ---------- utils ---------- */
+function toast(msg) { const t = h("div", {}, msg); $("#toast").append(t); setTimeout(() => t.remove(), 4800); }
+function countUp(el, to, dec = 0, dur = 900) {
+  const from = +el.dataset.v || 0; el.dataset.v = to;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = (+to).toFixed(dec); return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = (from + (to - from) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const tip = $("#tip");
+function tipOn(el, text) {
+  el.addEventListener("mousemove", (e) => { tip.textContent = text; tip.style.display = "block"; tip.style.left = Math.min(innerWidth - 270, e.clientX + 12) + "px"; tip.style.top = e.clientY + 14 + "px"; });
+  el.addEventListener("mouseleave", () => (tip.style.display = "none"));
+}
+async function resolveNames(ids) {
+  try { if (!S.user) return; const ps = await S.user.profiles(ids); ids.forEach((i) => (S.names[i] = ps[i].name || "กรรมการ " + (Object.keys(S.names).length + 1))); } catch (e) {}
+}
+const jname = (id, i) => S.names[id] || "กรรมการ " + (i + 1);
+function statusBadge(st) {
+  const m = { pass: ["✔", "ผ่าน → ส่งคณะกรรมการบริหาร", "b-pass"], return: ["↩", "ส่งกลับต้นสังกัด", "b-return"], pending: ["…", "รอผลคะแนน", "b-pending"], scored: ["★", "มีคะแนนแล้ว", "b-scored"] }[st];
+  return h("span", { class: "badge " + m[2] }, m[0], " ", m[1]);
+}
+
+/* ---------- init ---------- */
+async function init() {
+  const doTheme = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; };
+  $("#theme").onclick = doTheme;
+  $("#year").onchange = (e) => { S.year = +e.target.value; S.sel = null; S.scoring = null; render(); };
+  document.querySelectorAll("[data-cat]").forEach((b) => (b.onclick = () => { S.cat = b.dataset.cat; S.sel = null; S.scoring = null; render(); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReveal(); });
+  $("#rvx").onclick = closeReveal;
+
+  $("#signout").onclick = () => Store.signOut();
+  let st;
+  try { st = await Store.init(); } catch (e) { showMsg("เชื่อมต่อระบบไม่ได้", String(e.message || e)); return; }
+  if (!st.email) { showLogin(); return; }
+  S.uid = st.email; S.role = st.role; S.email = st.email;
+  $("#signout").style.display = "";
+  if (st.role === "none") { S.role = "none"; showMsg("ไม่มีสิทธิ์เข้าใช้งาน", "บัญชี " + st.email + " ยังไม่อยู่ในรายชื่อผู้มีสิทธิ์ กรุณาติดต่อผู้ดูแลระบบ"); return; }
+  S.tab = S.role === "admin" ? "dash" : "score";
+  if (Store.mode === "memory") toast("โหมดทดลองในเครื่อง — ยังไม่ได้ต่อฐานข้อมูล (ดู config.js)");
+
+  const timer = setTimeout(() => toast("เชื่อมต่อข้อมูลช้า… กรุณารอสักครู่"), 10000);
+  const done = (k) => { S.loaded[k] = true; clearTimeout(timer); render(true); };
+  Store.subscribe({
+    config: (c) => { S.config = c; done("config"); },
+    projects: (l) => { S.projects = l; done("projects"); },
+    results: (r) => { S.results = r; render(true); },
+    members: (l) => { S.members = l; l.forEach((m) => (S.names[m.email] = m.display_name || m.email)); render(true); },
+    scores: (next) => { if (S.role === "admin") detectNew(next); S.judges = next; S.myDoc = next[S.uid] || null; render(true); }
+  }, S.role);
+  render();
+}
+
+function showMsg(title, text) {
+  $("#tabs").replaceChildren(); $("#rolelbl").textContent = S.email ? "ไม่มีสิทธิ์เข้าใช้งาน" : "ออฟไลน์";
+  $("#main").replaceChildren(h("div", { class: "card", style: "max-width:520px;margin:30px auto;text-align:center" }, h("h2", {}, title), h("p", { class: "hint" }, text),
+    S.email ? h("button", { class: "btn", onclick: () => Store.signOut() }, "ออกจากระบบ") : null));
+}
+function showLogin() {
+  $("#tabs").replaceChildren();
+  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท เช่น name@company.com", autocomplete: "email" });
+  const msg = h("p", { class: "hint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น — กรอกอีเมลแล้วระบบจะส่งลิงก์เข้าสู่ระบบให้ทางอีเมล");
+  const btn = h("button", { class: "btn primary", onclick: async () => {
+    if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
+    btn.disabled = true; msg.textContent = "กำลังส่งลิงก์…";
+    try { await Store.signIn(em.value); msg.textContent = "ส่งลิงก์ไปที่ " + em.value.trim() + " แล้ว — เปิดอีเมลและกดลิงก์เพื่อเข้าสู่ระบบ (ตรวจโฟลเดอร์สแปมด้วย)"; }
+    catch (e) { msg.textContent = "ส่งลิงก์ไม่สำเร็จ: " + (e.message || e); btn.disabled = false; }
+  } }, "ส่งลิงก์เข้าสู่ระบบ");
+  $("#main").replaceChildren(h("div", { class: "card", style: "max-width:460px;margin:30px auto" }, h("h2", {}, "เข้าสู่ระบบ"), msg, em, h("div", { style: "margin-top:12px" }, btn)));
+  $("#rolelbl").textContent = "ยังไม่ได้เข้าสู่ระบบ";
+}
+
+/* realtime "someone just scored" feed (admin) */
+function detectNew(next) {
+  const first = Object.keys(S.lastTs).length === 0 && Object.keys(S.judges).length === 0;
+  for (const [jid, jd] of Object.entries(next)) for (const [pid, e] of Object.entries((jd && jd.entries) || {})) {
+    const key = jid + "|" + pid, prev = S.lastTs[key];
+    if (prev !== e.ts) { S.lastTs[key] = e.ts; if (prev !== undefined || (!first && S.loaded.projects)) {
+      const p = S.projects.find((x) => x.id === pid);
+      if (p) toast("🔔 มีคะแนนใหม่: " + p.title); S.flash = pid; } }
+  }
+}
+
+/* ---------- shell ---------- */
+function render(soft) {
+  const yrs = new Set([NOW_YEAR, S.year]);
+  S.projects.forEach((p) => p.year && yrs.add(+p.year));
+  const ys = [...yrs].sort((a, b) => b - a);
+  const ysel = $("#year");
+  if (ysel.dataset.k !== ys.join()) { ysel.replaceChildren(...ys.map((y) => h("option", { value: y }, "ปี " + y))); ysel.dataset.k = ys.join(); }
+  ysel.value = S.year;
+  document.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
+  $("#rolelbl").textContent = { admin: "ผู้ดูแลระบบ · Realtime", judge: "ผู้ให้คะแนน", viewer: "ดูอย่างเดียว", none: "ออฟไลน์", loading: "กำลังเชื่อมต่อ…" }[S.role] + (S.demo ? " · โหมดสาธิต" : "");
+  const tabs = S.role === "admin" || S.demo ? [["dash", "📊 Dashboard"], ["reveal", "🏆 ประกาศผล"], ["score", "📝 ให้คะแนน"], ["projects", "📁 ผลงาน"], ["criteria", "⚙️ เกณฑ์"], ["judges", "👥 กรรมการ"], ["archive", "🗄️ ประวัติ"]] : [["score", "📝 ให้คะแนน"], ["archive", "🗄️ ผลปีก่อน"]];
+  const tv = $("#tabs");
+  if (tv.dataset.k !== tabs.join() + S.tab) {
+    tv.replaceChildren(...tabs.map(([k, l]) => h("button", { class: "tab", role: "tab", "aria-selected": S.tab === k, onclick: () => { if (k === "reveal") return startReveal(); S.tab = k; S.scoring = null; render(); } }, l)));
+    tv.dataset.k = tabs.join() + S.tab;
+  }
+  const m = $("#main");
+  if (S.role === "none") { m.replaceChildren(h("div", { class: "empty" }, "ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาเปิดผ่านลิงก์ที่ได้รับสิทธิ์และเข้าสู่ระบบ")); return; }
+  if (!S.loaded.config && !S.loaded.projects) { return; }
+  const T = { dash: viewDash, score: viewScore, projects: viewProjects, criteria: viewCriteria, judges: viewJudges, archive: viewArchive }[S.tab];
+  const dirty = [...m.querySelectorAll("input,textarea")].some((x) => x.value);
+  if (soft && S.tab !== "dash" && m.dataset.tab === S.tab && (S.scoring || S.tab === "criteria" || (S.tab === "projects" && dirty))) return; // don't clobber forms mid-edit
+  if (S.tab === "dash" && m.dataset.tab === "dash" && soft) { updateDash(); return; }
+  m.dataset.tab = S.tab;
+  T(m);
+}
+
+/* ================= DASHBOARD ================= */
+let D = {}, simTimer = null;
+function viewDash(m) {
+  D = {};
+  const kp = (id, label) => h("div", { class: "kpi" }, h("div", { class: "v", id }, "0"), h("div", { class: "l" }, label));
+  m.replaceChildren(
+    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด"), kp("k2", "กรรมการที่ให้คะแนนแล้ว"), kp("k3", "ใบคะแนนที่ส่งแล้ว"), kp("k4", "คะแนนเฉลี่ย (%)"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ → ฝ่ายบริหาร" : "ผลงานที่ได้คะแนนแล้ว")),
+    S.demo ? h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
+      h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต")) :
+      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: startDemo }, "▶ ลองโหมดสาธิต (ข้อมูลจำลอง + แอนิเมชัน)"), h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ")),
+    h("div", { class: "grid g2" },
+      h("div", { class: "card", style: "grid-column:1/-1" }, h("h2", {}, "อันดับคะแนน (Live)"), h("p", { class: "hint", id: "lbhint" }), h("div", { class: "lb", id: "lb" })),
+      h("div", { class: "card" }, h("h2", {}, "โพเดียม Top 3"), h("div", { class: "podium", id: "pod" })),
+      h("div", { class: "card" }, h("h2", {}, "จุดแข็ง–จุดอ่อนรายเกณฑ์"), h("p", { class: "hint", id: "radhint" }, "คลิกผลงานในอันดับเพื่อเทียบกับค่าเฉลี่ยทุกผลงาน"), h("div", { id: "rad" })),
+      h("div", { class: "card", style: "grid-column:1/-1;overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
+    ));
+  updateDash();
+}
+function updateDash() {
+  const cat = catDef(), ag = agg(), js = Object.entries(judgesNow()), rows = ag.rows, scored = ag.scored;
+  const slots = projectsNow().length * Math.max(1, Math.max(js.length, cycCfg().expected || 0));
+  const sheets = rows.reduce((a, r) => a + r.n, 0);
+  const jActive = js.filter(([, jd]) => Object.keys((jd && jd.entries) || {}).some((pid) => projectsNow().some((p) => p.id === pid))).length;
+  const avgPct = scored.length ? scored.reduce((a, r) => a + r.pct, 0) / scored.length : 0;
+  countUp($("#k1"), projectsNow().length); countUp($("#k2"), jActive);
+  countUp($("#k3"), sheets); countUp($("#k4"), avgPct, 1);
+  countUp($("#k5"), cat.returnMax == null ? scored.length : rows.filter((r) => r.status === "pass").length);
+  $("#k3").nextSibling.textContent = "ใบคะแนนที่ส่งแล้ว" + (slots ? " (จาก " + slots + ")" : "");
+  /* leaderboard (FLIP via transform) */
+  const lb = $("#lb"), ROW = 46, shown = rows.slice(0, 30);
+  lb.style.height = shown.length * ROW + 4 + "px";
+  $("#lbhint").textContent = cat.returnMax == null ? "เรียงจากคะแนนเฉลี่ยสูงสุด (เต็ม " + ag.maxTotal + ")" : "เต็ม " + ag.maxTotal + " · เส้นประแดง = เกณฑ์ " + cat.returnMax.toFixed(2) + " (เฉลี่ย ≤ " + cat.returnMax.toFixed(2) + " ส่งกลับ, ≥ " + (cat.returnMax + 0.01).toFixed(2) + " ส่งฝ่ายบริหาร)";
+  if (!shown.length) { lb.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีผลงานในหมวดนี้")); }
+  else if (lb.firstChild && lb.firstChild.classList && lb.firstChild.classList.contains("empty")) lb.replaceChildren();
+  D.rows = D.rows || {};
+  const keep = new Set(shown.map((r) => r.id));
+  for (const id of Object.keys(D.rows)) if (!keep.has(id)) { D.rows[id].remove(); delete D.rows[id]; }
+  shown.forEach((r, i) => {
+    let el = D.rows[r.id];
+    if (!el) {
+      el = h("div", { class: "lbrow", onclick: () => { S.sel = r.id; updateDash(); } }, h("div", { class: "rk" }), h("div", {}, h("div", { class: "nm" }), h("div", { class: "track" }, h("div", { class: "fill" }))), h("div", { class: "sc" }));
+      el.style.transform = "translateY(" + shown.length * ROW + "px)"; lb.append(el); D.rows[r.id] = el; el.dataset.v = "0";
+      requestAnimationFrame(() => requestAnimationFrame(() => (el.style.transform = "translateY(" + (+el.dataset.i) * ROW + "px)")));
+    } else el.style.transform = "translateY(" + i * ROW + "px)";
+    el.dataset.i = i;
+    el.className = "lbrow" + (r.rank && r.rank <= 3 ? " r" + r.rank : "") + (S.sel === r.id ? " sel" : "");
+    el.firstChild.textContent = r.rank ? r.rank : "–";
+    const nm = el.children[1].firstChild; nm.replaceChildren(r.project.title, h("small", {}, [r.project.team, r.project.dept].filter(Boolean).join(" · ")));
+    el.children[1].lastChild.firstChild.style.width = (r.pct == null ? 0 : r.pct) + "%";
+    const sc = el.lastChild; if (r.cents != null) countUp(sc, r.avg, 2, 700); else sc.textContent = "–";
+    el.title = r.n + " กรรมการ" + (r.tie ? " · คะแนนเท่ากัน" : "") + (cat.returnMax != null && r.n ? " · " + (r.status === "pass" ? "ผ่านเกณฑ์" : "ส่งกลับต้นสังกัด") : "");
+    if (S.flash === r.id) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    // threshold line (Kaizen)
+    let th = el.querySelector(".thr");
+    if (cat.returnMax != null && !th) { th = h("div", { class: "thr" }); el.children[1].lastChild.style.position = "relative"; el.children[1].lastChild.append(th); }
+    if (th) th.style.left = (cat.returnMax / ag.maxTotal * 100) + "%";
+  });
+  S.flash = null;
+  /* podium */
+  const pod = $("#pod"), top = scored.filter((r) => r.rank <= 3).slice(0, 3);
+  const order = [top.find((r) => r.rank === 2), top.find((r) => r.rank === 1), top.find((r) => r.rank === 3)];
+  const colors = ["var(--silver)", "var(--gold)", "var(--bronze)"], hs = [110, 160, 80], nums = [2, 1, 3];
+  if (!pod.children.length) pod.replaceChildren(...[0, 1, 2].map((i) => h("div", { class: "pod" }, h("div", { class: "t" }), h("div", { class: "s" }), h("div", { class: "blk" }))));
+  [0, 1, 2].forEach((i) => {
+    const p = pod.children[i], r = order[i];
+    p.firstChild.textContent = r ? r.project.title : ""; p.children[1].textContent = r ? fmt(r.cents) : "";
+    const b = p.lastChild; b.style.background = colors[i]; b.textContent = r ? nums[i] : ""; b.style.height = r ? hs[i] + "px" : "0px";
+  });
+  /* radar */
+  drawRadar(ag);
+  drawHeat(ag, js);
+}
+function drawRadar(ag) {
+  const cat = catDef(), c = cat.criteria, host = $("#rad");
+  const pick = ag.scored.find((r) => r.id === S.sel) || ag.scored[0];
+  if (!pick) { host.replaceChildren(h("div", { class: "empty" }, "รอคะแนนชุดแรก…")); return; }
+  const avgPct = c.map((cr, i) => { const v = ag.scored.map((r) => r.crit[i].cents / 100 / cr.max); return v.reduce((a, b) => a + b, 0) / v.length; });
+  const myPct = c.map((cr, i) => pick.crit[i].cents / 100 / cr.max);
+  $("#radhint").textContent = "เทียบ “" + pick.project.title + "” กับค่าเฉลี่ยทุกผลงาน (คลิกในอันดับเพื่อเปลี่ยน)";
+  const W = 560, Hh = 340, cx = W / 2, cy = 168, R = 105, n = c.length, NS = "http://www.w3.org/2000/svg";
+  const pt = (i, v) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "เรดาร์คะแนนรายเกณฑ์");
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
+  [0.25, 0.5, 0.75, 1].forEach((g) => el("polygon", { points: c.map((_, i) => pt(i, g).join(",")).join(" "), fill: "none", stroke: "var(--grid)" }));
+  c.forEach((cr, i) => { const [x, y] = pt(i, 1); el("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "var(--grid)" }); const [lx, ly] = pt(i, 1.22); el("text", { x: lx, y: ly, "text-anchor": lx < cx - 8 ? "end" : lx > cx + 8 ? "start" : "middle", "dominant-baseline": "middle", fill: "var(--ink2)", "font-size": 15 }, cr.name.length > 22 ? cr.name.slice(0, 21) + "…" : cr.name); });
+  const poly = (vals, color, op, dash) => el("polygon", { points: vals.map((v, i) => pt(i, v).join(",")).join(" "), fill: color, "fill-opacity": op, stroke: color, "stroke-width": 2, "stroke-dasharray": dash || "none", "stroke-linejoin": "round" });
+  poly(avgPct, "var(--s2)", 0.08, "5 4");
+  const mine = poly(myPct, "var(--s1)", 0.25);
+  myPct.forEach((v, i) => { const [x, y] = pt(i, v); const dot = el("circle", { cx: x, cy: y, r: 5, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }); tipOn(dot, c[i].name + ": " + (pick.crit[i].cents / 100).toFixed(2) + " / " + c[i].max); });
+  el("rect", { x: 10, y: Hh - 24, width: 14, height: 12, rx: 3, fill: "var(--s1)" }); el("text", { x: 30, y: Hh - 11, fill: "var(--ink2)", "font-size": 15 }, "ผลงานที่เลือก");
+  el("rect", { x: 190, y: Hh - 24, width: 14, height: 12, rx: 3, fill: "var(--s2)" }); el("text", { x: 210, y: Hh - 11, fill: "var(--ink2)", "font-size": 15 }, "ค่าเฉลี่ยทุกผลงาน");
+  host.replaceChildren(svg);
+}
+function drawHeat(ag, js) {
+  const cat = catDef(), host = $("#heat"), P = ag.rows.filter((r) => r.n > 0 || true).slice(0, 25);
+  if (!P.length || !js.length) { host.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีกรรมการให้คะแนน")); return; }
+  const mt = ag.maxTotal;
+  const shade = (p) => { const t = Math.max(0, Math.min(1, (p - 0.4) / 0.6)); const a = [204, 227, 253], b = [14, 61, 126]; return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")"; };
+  const tb = h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}, "กรรมการ"), ...P.map((r) => h("th", { class: "num", title: r.project.title }, r.project.title.length > 8 ? r.project.title.slice(0, 7) + "…" : r.project.title)), h("th", { class: "num" }, "เฉลี่ยที่ให้"))),
+    h("tbody", {}, ...js.map(([jid], ji) => {
+      const tots = P.map((r) => r.perJudge[jid]).filter((v) => v != null);
+      return h("tr", {}, h("td", {}, jname(jid, ji)), ...P.map((r) => {
+        const v = r.perJudge[jid]; const td = h("td", { class: "c" + (v == null ? " empty" : "") }, v == null ? "" : v);
+        if (v != null) { td.style.background = shade(v / mt); td.style.color = v / mt > 0.7 ? "#fff" : "#0e3d7e"; tipOn(td, jname(jid, ji) + " → " + r.project.title + ": " + v + "/" + mt); }
+        return td; }), h("td", { class: "num" }, tots.length ? (tots.reduce((a, b) => a + b, 0) / tots.length).toFixed(2) : "–"));
+    })));
+  host.replaceChildren(tb);
+}
+
+/* ---------- demo mode ---------- */
+function startDemo() {
+  const cat = catDef(), names = ["ลดเวลาเปลี่ยนแม่พิมพ์", "ระบบแจ้งเตือนอัตโนมัติ", "จัดเรียงคลังสินค้าใหม่", "ลดของเสียสายผลิต 3", "แบบฟอร์มดิจิทัล", "เครื่องมือตรวจเช็คด่วน", "ปรับปรุงกระบวนการจัดซื้อ", "จัดการพลังงานโรงงาน"];
+  const projects = names.map((t, i) => ({ id: "demo" + i, title: t, team: "ทีม " + String.fromCharCode(65 + i), dept: "แผนก " + (i % 4 + 1), year: S.year, type: S.cat }));
+  const judges = {}; for (let j = 0; j < 5; j++) judges["dj" + j] = { entries: {} };
+  S.demoData = { projects, judges }; S.demo = true; S.tab = "dash"; S.sel = null;
+  const queue = []; projects.forEach((p) => Object.keys(judges).forEach((j) => queue.push([p.id, j]))); queue.sort(() => Math.random() - 0.5);
+  const bias = projects.map(() => 0.45 + Math.random() * 0.5);
+  simTimer = setInterval(() => {
+    const q = queue.shift(); if (!q) { clearInterval(simTimer); return; }
+    const [pid, jid] = q, pi = +pid.slice(4), s = {};
+    cat.criteria.forEach((c) => (s[c.id] = Math.max(1, Math.min(c.max, Math.round(c.max * (bias[pi] + (Math.random() - 0.5) * 0.35))))));
+    S.demoData.judges[jid].entries[pid] = { s, ts: Date.now() }; S.flash = pid;
+    S.names[jid] = "กรรมการ " + (+jid.slice(2) + 1); render(true);
+  }, 1100);
+  tabsReset(); render();
+}
+function tabsReset() { $("#tabs").dataset.k = ""; }
+
+/* ---------- reveal ---------- */
+let rvTimer;
+function startReveal() {
+  const ag = agg(); const tops = ag.scored.filter((r) => r.rank <= 3);
+  if (!tops.length) { toast("ยังไม่มีคะแนนให้ประกาศผล"); return; }
+  const seq = tops.sort((a, b) => b.rank - a.rank); const body = $("#rvbody"), box = $("#reveal"); box.classList.add("on");
+  const say = (a, b, c) => body.replaceChildren(h("div", { class: "big" }, a), h("div", { class: "who" }, b || ""), h("div", { class: "big", style: "font-size:28px;margin-top:10px" }, c || ""));
+  let i = -3; clearTimeout(rvTimer);
+  const tick = () => {
+    if (i < 0) { say(S.cat + " AWARDS " + S.year, String(-i), "ผู้ชนะจะเปิดเผยในอีกไม่กี่วินาที…"); i++; rvTimer = setTimeout(tick, 900); return; }
+    const r = seq[i - 0]; if (!r) return;
+    const rk = r.rank; say(rk === 1 ? "🥇 รางวัลชนะเลิศ" : rk === 2 ? "🥈 รองชนะเลิศอันดับ 1" : "🥉 อันดับ 3", r.project.title, [r.project.team, r.project.dept].filter(Boolean).join(" · ") + " · คะแนน " + fmt(r.cents));
+    if (rk === 1) confetti(); i++; if (i < seq.length) rvTimer = setTimeout(tick, 3800);
+  };
+  tick();
+}
+function closeReveal() { clearTimeout(rvTimer); $("#reveal").classList.remove("on"); cancelAnimationFrame(D.cf); }
+function confetti() {
+  const cv = $("#cv"), ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cols = ["#f2a600", "#257de0", "#00b894", "#ee7fac", "#ffffff"], ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, v: 2 + Math.random() * 4, r: 4 + Math.random() * 5, c: cols[(Math.random() * 5) | 0], a: Math.random() * 6 }));
+  const f = () => { ctx.clearRect(0, 0, cv.width, cv.height); ps.forEach((p) => { p.y += p.v; p.a += 0.08; p.x += Math.sin(p.a) * 1.5; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 0.6); }); if (ps.some((p) => p.y < cv.height)) D.cf = requestAnimationFrame(f); };
+  f();
+}
+
+/* ================= SCORING (judge) ================= */
+function viewScore(m) {
+  const cat = catDef(), locked = !!cycCfg().locked, mine = (S.myDoc && S.myDoc.entries) || {};
+  const list = realProjectsNow();
+  if (S.scoring) return viewScoreForm(m);
+  const done = list.filter((p) => A.entryTotal(cat.criteria, mine[p.id] && mine[p.id].s) != null).length;
+  m.replaceChildren(
+    h("div", { class: "card" }, h("h2", {}, "ผลงาน " + cat.label + " ปี " + S.year), h("p", { class: "hint" }, "ให้คะแนนแล้ว " + done + " / " + list.length + " · เต็ม " + A.maxTotal(cat.criteria) + " คะแนน" + (locked ? " · 🔒 ปิดรับคะแนนแล้ว" : "")),
+      S.role === "viewer" ? h("div", { class: "note" }, "บัญชีนี้มีสิทธิ์ดูอย่างเดียว ไม่สามารถให้คะแนนได้ — ขอสิทธิ์ Contributor จากผู้ดูแล") : null,
+      list.length ? h("div", { class: "pl" }, ...list.map((p) => {
+        const t = A.entryTotal(cat.criteria, mine[p.id] && mine[p.id].s);
+        return h("button", { class: "pc", onclick: () => { S.scoring = p.id; render(); } }, h("div", { class: "t" }, p.title), h("div", { class: "m" }, [p.team, p.dept, p.month].filter(Boolean).join(" · ")),
+          h("div", { style: "margin-top:8px" }, t != null ? h("span", { class: "badge b-pass" }, "✔ ให้แล้ว " + t + "/" + A.maxTotal(cat.criteria)) : h("span", { class: "badge b-pending" }, "ยังไม่ให้คะแนน")));
+      })) : h("div", { class: "empty" }, "ยังไม่มีผลงานในหมวด/ปีนี้")));
+}
+function viewScoreForm(m) {
+  const cat = catDef(), p = realProjectsNow().find((x) => x.id === S.scoring);
+  if (!p) { S.scoring = null; return viewScore(m); }
+  const locked = !!cycCfg().locked, mine = (S.myDoc && S.myDoc.entries && S.myDoc.entries[p.id]) || {};
+  const s = Object.assign({}, mine.s || {}); let note = mine.note || "";
+  const tot = h("span", { class: "tot" }); const btn = h("button", { class: "btn primary", disabled: true }, "บันทึกคะแนน");
+  const max = A.maxTotal(cat.criteria);
+  const upd = () => { const t = A.entryTotal(cat.criteria, s); tot.textContent = t == null ? "– / " + max : t + " / " + max; btn.disabled = t == null || locked || !S.uid; };
+  m.replaceChildren(h("div", { class: "card" },
+    h("button", { class: "btn", onclick: () => { S.scoring = null; render(); } }, "← กลับ"),
+    h("h2", { style: "margin-top:12px" }, p.title), h("p", { class: "hint" }, [p.team, p.dept, p.month].filter(Boolean).join(" · ")), p.desc ? h("p", {}, p.desc) : null,
+    locked ? h("div", { class: "note" }, "🔒 ปิดรับคะแนนรอบนี้แล้ว แก้ไขไม่ได้") : null,
+    ...cat.criteria.map((c, ci) => {
+      const sc = h("div", { class: "scale" });
+      for (let v = 1; v <= c.max; v++) sc.append(h("button", { "aria-pressed": s[c.id] === v, disabled: locked, onclick: (e) => { s[c.id] = v; sc.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === v)); upd(); } }, v));
+      return h("div", { class: "crit" }, h("div", { class: "cn" }, (ci + 1) + ". " + c.name + "  (เต็ม " + c.max + ")"), h("div", { class: "cd" }, c.desc || ""), sc);
+    }),
+    h("label", { class: "fl" }, "หมายเหตุ/ข้อเสนอแนะ (ไม่บังคับ)"), h("textarea", { oninput: (e) => (note = e.target.value), disabled: locked }, note),
+    h("div", { class: "sticky" }, h("div", {}, h("div", { class: "hint", style: "margin:0" }, "คะแนนรวมของคุณ"), tot),
+      h("div", { class: "hint", style: "margin:0;flex:1" }, "เกณฑ์ 1 = ปรับปรุง · 2 = พอใช้ · 3 = ปานกลาง · 4 = ดี · 5 = ดีเยี่ยม (ตามฟอร์มไคเซน)"), btn)));
+  btn.onclick = async () => {
+    btn.disabled = true; btn.textContent = "กำลังบันทึก…";
+    try {
+      await Store.saveScore(p.id, { s: { ...s }, note: note.slice(0, 500) });
+      toast("บันทึกคะแนนเรียบร้อย ✔"); S.scoring = null; render();
+    } catch (e) { toast("บันทึกไม่สำเร็จ (" + ((e && e.code) || "error") + ") — ตรวจสอบสิทธิ์ผู้ให้คะแนน"); btn.textContent = "บันทึกคะแนน"; upd(); }
+  };
+  upd();
+}
+
+/* ================= ADMIN: PROJECTS ================= */
+function viewProjects(m) {
+  const list = projectsNow(), ag = agg();
+  const f = { title: h("input", { type: "text", placeholder: "ชื่อผลงาน" }), team: h("input", { type: "text", placeholder: "ทีม/เจ้าของผลงาน" }), dept: h("input", { type: "text", placeholder: "แผนก/ฝ่าย" }), month: h("input", { type: "text", placeholder: "เดือน (เช่น ตุลาคม)" }) };
+  const bulk = h("textarea", { placeholder: "วางหลายรายการ: 1 บรรทัดต่อ 1 ผลงาน  รูปแบบ  ชื่อผลงาน | ทีม | แผนก | เดือน" });
+  const add = async (o) => { await Store.addProject({ ...o, year: S.year, type: S.cat }); };
+  m.replaceChildren(
+    h("div", { class: "card" }, h("h2", {}, "เพิ่มผลงาน — " + S.cat + " ปี " + S.year),
+      h("div", { class: "grid g2" }, h("div", {}, h("label", { class: "fl" }, "ชื่อผลงาน"), f.title, h("label", { class: "fl" }, "ทีม"), f.team), h("div", {}, h("label", { class: "fl" }, "แผนก"), f.dept, h("label", { class: "fl" }, "เดือน"), f.month)),
+      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", onclick: async () => { if (!f.title.value.trim()) return toast("กรุณาใส่ชื่อผลงาน"); await add({ title: f.title.value.trim(), team: f.team.value.trim(), dept: f.dept.value.trim(), month: f.month.value.trim() }); Object.values(f).forEach((x) => (x.value = "")); toast("เพิ่มแล้ว"); } }, "เพิ่มผลงาน")),
+      h("label", { class: "fl", style: "margin-top:14px" }, "นำเข้าหลายรายการ"), bulk,
+      h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn", onclick: async () => { const ls = bulk.value.split("\n").map((x) => x.trim()).filter(Boolean); for (const l of ls) { const [title, team, dept, month] = l.split("|").map((x) => (x || "").trim()); await add({ title, team, dept, month }); } bulk.value = ""; toast("นำเข้า " + ls.length + " รายการ"); } }, "นำเข้า"))),
+    h("div", { class: "card" }, h("h2", {}, "ผลงานทั้งหมด (" + list.length + ")"),
+      list.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "ผลงาน"), h("th", {}, "ทีม"), h("th", {}, "แผนก"), h("th", {}, "เดือน"), h("th", { class: "num" }, "กรรมการ"), h("th", {}, ""))),
+        h("tbody", {}, ...list.map((p) => { const r = ag.rows.find((x) => x.id === p.id); return h("tr", {}, h("td", {}, p.title), h("td", {}, p.team || ""), h("td", {}, p.dept || ""), h("td", {}, p.month || ""), h("td", { class: "num" }, r ? r.n : 0),
+          h("td", {}, h("button", { class: "btn danger", onclick: async () => { if (confirm("ลบผลงาน “" + p.title + "” ?  (คะแนนที่ให้ไว้จะไม่ถูกนับ)")) await Store.deleteProject(p.id); } }, "ลบ"))); }))) : h("div", { class: "empty" }, "ยังไม่มีผลงาน")));
+}
+
+/* ================= ADMIN: CRITERIA / SETTINGS ================= */
+function viewCriteria(m) {
+  const cat = JSON.parse(JSON.stringify(catDef())), cc = cycCfg();
+  const ex = h("input", { type: "number", min: 0, value: cc.expected || 0 }), rm = h("input", { type: "number", step: "0.01", value: cat.returnMax == null ? "" : cat.returnMax, placeholder: "ไม่ใช้" });
+  const body = h("tbody");
+  const redraw = () => { body.replaceChildren(...cat.criteria.map((c, i) => h("tr", {}, h("td", {}, h("input", { type: "text", value: c.name, oninput: (e) => (c.name = e.target.value) })), h("td", {}, h("input", { type: "text", value: c.desc || "", oninput: (e) => (c.desc = e.target.value) })), h("td", {}, h("input", { type: "number", min: 1, max: 20, value: c.max, style: "width:70px", oninput: (e) => (c.max = Math.max(1, Math.min(20, +e.target.value | 0))) })), h("td", {}, h("button", { class: "btn danger", onclick: () => { cat.criteria.splice(i, 1); redraw(); } }, "ลบ"))))); };
+  redraw();
+  m.replaceChildren(
+    h("div", { class: "card" }, h("h2", {}, "เกณฑ์การให้คะแนน — " + cat.label), h("p", { class: "hint" }, "ตั้งค่าตามฟอร์มไคเซน: 5 ข้อ ข้อละ 1–5 รวม 25 คะแนน (Hackathon ใช้เกณฑ์เดียวกัน)"),
+      h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "ชื่อเกณฑ์"), h("th", {}, "คำอธิบาย"), h("th", {}, "คะแนนเต็ม"), h("th", {}, ""))), body),
+      h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn", onclick: () => { cat.criteria.push({ id: "c" + Date.now().toString(36), name: "เกณฑ์ใหม่", desc: "", max: 5 }); redraw(); } }, "+ เพิ่มเกณฑ์")),
+      h("div", { class: "note", style: "margin-top:12px" }, "การแก้เกณฑ์หลังเริ่มให้คะแนน อาจทำให้ใบคะแนนเดิมที่ไม่ครบเกณฑ์ใหม่ไม่ถูกนับ — ควรแก้ก่อนเปิดให้คะแนน"),
+      h("label", { class: "fl" }, "เกณฑ์ส่งกลับต้นสังกัด: คะแนนเฉลี่ย ≤ (เว้นว่าง = ไม่ใช้) — ไคเซนตามฟอร์ม = 12.60"), rm,
+      h("div", { class: "row", style: "margin-top:12px" }, h("button", { class: "btn primary", onclick: async () => {
+        cat.returnMax = rm.value === "" ? null : +rm.value; 
+        try { await Store.saveCategory(S.cat, { criteria: cat.criteria, returnMax: cat.returnMax }); toast("บันทึกเกณฑ์แล้ว"); } catch (e) { toast("บันทึกไม่สำเร็จ: " + (e.message || "")); } } }, "บันทึกเกณฑ์"))),
+    h("div", { class: "card" }, h("h2", {}, "ตั้งค่ารอบ " + cat.label + " ปี " + S.year),
+      h("label", { class: "fl" }, "จำนวนกรรมการที่คาดว่าจะให้คะแนน (ใช้แสดงความคืบหน้า)"), ex,
+      h("div", { class: "row", style: "margin-top:12px" },
+        h("button", { class: "btn", onclick: async () => { await cfgMerge({ cycles: { [cycKey()]: { expected: +ex.value | 0 } } }); toast("บันทึกแล้ว"); } }, "บันทึกจำนวนกรรมการ"),
+        h("button", { class: "btn", onclick: async () => { await cfgMerge({ cycles: { [cycKey()]: { locked: !cc.locked } } }); toast(cc.locked ? "เปิดรับคะแนนอีกครั้ง" : "🔒 ปิดรับคะแนนแล้ว"); setTimeout(() => { $("#main").dataset.tab = ""; render(); }, 400); } }, cc.locked ? "🔓 เปิดรับคะแนนอีกครั้ง" : "🔒 ปิดรับคะแนน"),
+        h("button", { class: "btn primary", onclick: closeCycle }, "📌 สรุปผล & เก็บเข้าประวัติ"))));
+}
+async function cfgMerge(o) { const [k, v] = Object.entries(o.cycles)[0]; const [y, c] = k.split("_"); await Store.setCycle(+y, c, v); }
+async function closeCycle() {
+  const cat = catDef(), ag = agg(); if (!ag.scored.length) return toast("ยังไม่มีคะแนนให้เก็บ");
+  if (!confirm("สรุปผลและเก็บ snapshot ของ " + cat.label + " ปี " + S.year + " ?  (บันทึกซ้ำได้ ระบบจะเขียนทับ snapshot เดิมของรอบนี้)")) return;
+  const rows = ag.rows.map((r) => ({ id: r.id, title: r.project.title, team: r.project.team || "", dept: r.project.dept || "", n: r.n, cents: r.cents, rank: r.rank, status: r.status, crit: r.crit.map((c) => c.cents) }));
+  await Store.saveResult({ year: S.year, type: S.cat, closedAt: Date.now(), maxTotal: ag.maxTotal, returnMax: cat.returnMax == null ? null : cat.returnMax, criteria: cat.criteria.map((c) => ({ name: c.name, max: c.max })), rows });
+  await cfgMerge({ cycles: { [cycKey()]: { locked: true } } }); toast("เก็บผลเข้าประวัติแล้ว ✔ (ปิดรับคะแนนอัตโนมัติ)");
+}
+
+/* ================= ADMIN: JUDGES ================= */
+function viewJudges(m) {
+  const js = Object.entries(S.judges), cat = catDef(), P = projectsNow();
+  m.replaceChildren(membersCard(), h("div", { class: "card" }, h("h2", {}, "กรรมการและความคืบหน้า"),
+    h("p", { class: "hint" }, "กรรมการแต่ละคนเห็นเฉพาะคะแนนของตนเอง (บังคับที่ฐานข้อมูลด้วย Row Level Security ไม่ใช่แค่ซ่อนที่หน้าจอ)"),
+    js.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "กรรมการ"), h("th", { class: "num" }, "ให้แล้ว"), h("th", { class: "num" }, "ค่าเฉลี่ยที่ให้ (%)"), h("th", {}, "ล่าสุด"))),
+      h("tbody", {}, ...js.map(([jid, jd], i) => {
+        const es = P.map((p) => ({ p, t: A.entryTotal(cat.criteria, jd.entries && jd.entries[p.id] && jd.entries[p.id].s), ts: jd.entries && jd.entries[p.id] && jd.entries[p.id].ts })).filter((x) => x.t != null);
+        const mt = A.maxTotal(cat.criteria); const ap = es.length ? es.reduce((a, x) => a + x.t, 0) / es.length / mt * 100 : null; const last = Math.max(0, ...es.map((x) => x.ts || 0));
+        return h("tr", {}, h("td", {}, jname(jid, i)), h("td", { class: "num" }, es.length + " / " + P.length), h("td", { class: "num" }, ap == null ? "–" : ap.toFixed(1)), h("td", {}, last ? new Date(last).toLocaleString("th-TH") : "–"));
+      }))) : h("div", { class: "empty" }, "ยังไม่มีกรรมการให้คะแนน")));
+}
+
+/* ================= ARCHIVE ================= */
+function viewArchive(m) {
+  const rs = Object.entries(S.results).map(([k, v]) => v).sort((a, b) => b.year - a.year || a.type.localeCompare(b.type));
+  m.replaceChildren(h("div", { class: "card" }, h("h2", {}, "ประวัติผลการแข่งขัน (Hall of Fame)"), h("p", { class: "hint" }, "ข้อมูลที่เก็บถาวรเมื่อสรุปผลแต่ละรอบ — ใช้เปรียบเทียบข้ามปีได้"),
+    rs.length ? h("div", {}, ...rs.map((r) => { const top = r.rows.filter((x) => x.rank && x.rank <= 3);
+      return h("details", { style: "margin-bottom:10px", open: r.year === S.year }, h("summary", { style: "cursor:pointer;font-weight:700" }, r.type + " · " + r.year + "  —  ผู้ชนะ: " + (top.filter((x) => x.rank === 1).map((x) => x.title).join(", ") || "–")),
+        h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "#"), h("th", {}, "ผลงาน"), h("th", {}, "ทีม"), h("th", { class: "num" }, "คะแนน (เต็ม " + r.maxTotal + ")"), h("th", { class: "num" }, "กรรมการ"))),
+          h("tbody", {}, ...r.rows.filter((x) => x.rank).map((x) => h("tr", {}, h("td", {}, x.rank), h("td", {}, x.title), h("td", {}, (x.team || "") + (x.dept ? " · " + x.dept : "")), h("td", { class: "num" }, fmt(x.cents)), h("td", { class: "num" }, x.n))))));
+    })) : h("div", { class: "empty" }, "ยังไม่มีรอบที่สรุปผล")));
+}
+
+/* ---------- members (admin) ---------- */
+function membersCard() {
+  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท" }), nm = h("input", { type: "text", placeholder: "ชื่อที่แสดง" });
+  const rl = h("select", { class: "f" }, h("option", { value: "judge" }, "ผู้ให้คะแนน"), h("option", { value: "admin" }, "ผู้ดูแลระบบ"));
+  return h("div", { class: "card" }, h("h2", {}, "รายชื่อผู้มีสิทธิ์เข้าระบบ"),
+    h("p", { class: "hint" }, "เฉพาะอีเมลในรายชื่อนี้เท่านั้นที่เข้าใช้งานได้ (ล็อกอินด้วยลิงก์ที่ส่งเข้าอีเมล) — ใช้อีเมลตัวพิมพ์เล็กหรือใหญ่ก็ได้"),
+    h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, ""))),
+      h("tbody", {}, ...S.members.map((m) => h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, m.role === "admin" ? "ผู้ดูแลระบบ" : "ผู้ให้คะแนน"),
+        h("td", {}, h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบ")))))),
+    h("div", { class: "grid g2", style: "margin-top:12px" }, h("div", {}, h("label", { class: "fl" }, "อีเมล"), em), h("div", {}, h("label", { class: "fl" }, "ชื่อที่แสดง"), nm)),
+    h("label", { class: "fl" }, "บทบาท"), rl,
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", onclick: async () => {
+      if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) return toast("รูปแบบอีเมลไม่ถูกต้อง");
+      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = ""; toast("เพิ่มสิทธิ์แล้ว"); } catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
+}
+
+/* ---------- CSV export ---------- */
+function dl(name, rows) {
+  const esc = (v) => { v = v == null ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(esc).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportSummary() {
+  const cat = catDef(), ag = agg();
+  dl(S.cat + "_" + S.year + "_summary.csv", [["อันดับ", "ผลงาน", "ทีม", "แผนก", "จำนวนกรรมการ", "คะแนนเฉลี่ย (เต็ม " + ag.maxTotal + ")", ...cat.criteria.map((c) => c.name + " (เฉลี่ย)"), "สถานะ"],
+    ...ag.rows.map((r) => [r.rank || "", r.project.title, r.project.team || "", r.project.dept || "", r.n, fmt(r.cents), ...r.crit.map((c) => fmt(c.cents)), r.status])]);
+}
+function exportRaw() {
+  const cat = catDef(), P = projectsNow(), rows = [["กรรมการ", "ผลงาน", "ทีม", ...cat.criteria.map((c) => c.name), "รวม", "หมายเหตุ", "เวลา"]];
+  Object.entries(S.judges).forEach(([jid, jd]) => P.forEach((p) => { const e = jd.entries && jd.entries[p.id]; if (!e) return; const t = A.entryTotal(cat.criteria, e.s);
+    rows.push([jid, p.title, p.team || "", ...cat.criteria.map((c) => e.s[c.id]), t == null ? "ไม่ครบ" : t, e.note || "", new Date(e.ts).toISOString()]); }));
+  dl(S.cat + "_" + S.year + "_raw_scores.csv", rows);
+}
+
+init();
+})();
+</script>
+</body>
+</html>

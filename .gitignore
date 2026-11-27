@@ -1,0 +1,7 @@
+node_modules/
+*.png
+tests/out.txt
+.DS_Store
+# อย่า commit กุญแจลับ (service_role, รหัสผ่านฐานข้อมูล)
+.env
+*.env
