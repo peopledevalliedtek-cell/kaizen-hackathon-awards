@@ -68,22 +68,26 @@ function showLogin() {
   };
   pw.addEventListener("keydown", (e) => { if (e.key === "Enter") loginPw(); });
   em.addEventListener("keydown", (e) => { if (e.key === "Enter") pw.focus(); });
-  const btn = h("button", { type: "button", class: "lb go", style: "top:63.9%;height:6.3%", onclick: loginPw });
+  const btn = h("button", { type: "button", class: "lb go", style: "top:70%;height:6.5%", onclick: loginPw });
   btn.innerHTML = '<span class="dot">' + svg.arrow + "</span><span>เข้าสู่ระบบ</span>";
-  const link = h("button", { type: "button", class: "lb alt", style: "top:71.6%;height:5.8%", onclick: async () => {
+  const link = h("button", { type: "button", class: "lb alt", style: "top:78%;height:5.9%", onclick: async () => {
     if (!okEmail()) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
     link.disabled = true; msg.textContent = "กำลังส่งลิงก์…";
     try { await Store.signIn(em.value); msg.textContent = "ส่งลิงก์ไปที่ " + em.value.trim() + " แล้ว — เปิดอีเมลและกดลิงก์เพื่อเข้าสู่ระบบ"; }
     catch (e) { msg.textContent = "ส่งลิงก์ไม่สำเร็จ: " + (e.message || e); link.disabled = false; }
   } });
   link.innerHTML = svg.plane + "<span>ส่งลิงก์ทางอีเมลแทน</span>";
-  const f1 = h("div", { class: "lf", style: "top:49.2%;height:5.9%" }, ico("ic", "mail"), em);
-  const f2 = h("div", { class: "lf", style: "top:56.3%;height:5.9%" }, ico("ic", "lock"), pw, eye);
+  const f1 = h("div", { class: "lf", style: "top:54.6%;height:5.9%" }, ico("ic", "mail"), em);
+  const f2 = h("div", { class: "lf", style: "top:62.6%;height:5.6%" }, ico("ic", "lock"), pw, eye);
   const cv = h("canvas", { "aria-hidden": "true" });
+  const vid = h("video", { class: "lvid", autoplay: "", muted: "", loop: "", playsinline: "", preload: "auto", poster: "assets/poster.jpg", "aria-hidden": "true" });
+  vid.muted = true; vid.setAttribute("muted", "");
+  vid.append(h("source", { src: "assets/login.webm", type: "video/webm" }), h("source", { src: "assets/login.mp4", type: "video/mp4" }));
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) vid.removeAttribute("autoplay"); else setTimeout(() => vid.play && vid.play().catch(() => {}), 0);
   const card = h("div", { class: "lcard", style: "display:contents" },
     h("h2", { class: "ltitle" }, "เข้าสู่ระบบ"), h("p", { class: "lhint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น"), f1, f2, btn, link, msg);
   if (matchMedia("(max-width:860px)").matches) card.style.display = "";
-  $("#main").replaceChildren(h("div", { class: "lstage" }, cv, h("div", { class: "lglow" }), h("div", { class: "lsweep" }), card));
+  $("#main").replaceChildren(h("div", { class: "lstage" }, vid, cv, h("div", { class: "lglow" }), h("div", { class: "lsweep" }), card));
   $("#rolelbl").textContent = "ยังไม่ได้เข้าสู่ระบบ";
   // อนุภาคแสงลอย (เบา ๆ)
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !matchMedia("(max-width:860px)").matches) {
