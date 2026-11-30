@@ -3,7 +3,8 @@
 ไฟล์ที่เกี่ยวข้อง
 - `tools/blender_robot_wave.py` — สคริปต์ Blender สร้าง Rig แขนขวา + Animation `Welcome_Wave` แล้ว Export GLB
 - `assets/models/allied-tek-robot-wave.glb` — ผลลัพธ์ (ผ่าน `gltf-transform quantize` เพื่อลดขนาด 19.6 → 13.5 MB)
-- โมเดลต้นฉบับ: "Friendly Robot" โดย fadzleina (Sketchfab) ลิขสิทธิ์ CC-BY-4.0 — **ต้องใส่เครดิตผู้สร้าง** เมื่อใช้งานจริง
+- `tools/recolor_robot_red.py` — ปรับสีใน Texture เป็นแดง-ขาว-เงิน-ดำ (LED ฟ้า→แดงเรืองแสง, ข้อต่อน้ำเงิน→กราไฟต์) ไฟล์ GLB ปัจจุบันผ่านขั้นนี้แล้ว
+- โมเดลต้นฉบับ (ดัดแปลงสีแล้ว — ระบุไว้ในเครดิต): "Friendly Robot" โดย fadzleina (Sketchfab) ลิขสิทธิ์ CC-BY-4.0 — **ต้องใส่เครดิตผู้สร้าง** เมื่อใช้งานจริง
   (https://sketchfab.com/3d-models/friendly-robot-05978e8ee6c84fd296dc8adf5f0a0f7b)
 
 ## วิธีรันใน Blender (GUI)

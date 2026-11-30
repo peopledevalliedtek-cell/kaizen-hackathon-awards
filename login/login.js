@@ -170,5 +170,5 @@ function showLogin() {
   $("#rolelbl").textContent = "ยังไม่ได้เข้าสู่ระบบ";
   if (!reduce) { fit(); window.addEventListener("resize", fit); loop(); }
   /* โมเดล 3D จริง: มีไฟล์ assets/models/robot.glb → แทนภาพแยกชั้นให้อัตโนมัติ (ไม่มี/โหลดไม่ได้ = ใช้ภาพแยกชั้นต่อ) */
-  if (FX.robot3d) RobotScene.init(robot, { reduceMotion: reduce }).then((c) => { if (c) { ctrl3d = c; robot.classList.add("is3d"); const cr = document.createElement("a"); cr.className = "lcredit"; cr.href = "https://sketchfab.com/3d-models/friendly-robot-05978e8ee6c84fd296dc8adf5f0a0f7b"; cr.target = "_blank"; cr.rel = "noopener"; cr.textContent = "3D model: Friendly Robot by fadzleina (CC BY 4.0)"; robot.closest(".lstage").appendChild(cr); } }).catch(() => {});
+  if (FX.robot3d) RobotScene.init(robot, { reduceMotion: reduce }).then((c) => { if (c) { ctrl3d = c; robot.classList.add("is3d"); const cr = document.createElement("a"); cr.className = "lcredit"; cr.href = "https://sketchfab.com/3d-models/friendly-robot-05978e8ee6c84fd296dc8adf5f0a0f7b"; cr.target = "_blank"; cr.rel = "noopener"; cr.textContent = "3D model: Friendly Robot by fadzleina (CC BY 4.0), recolored"; robot.closest(".lstage").appendChild(cr); } }).catch(() => {});
 }
