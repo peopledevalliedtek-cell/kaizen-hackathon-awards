@@ -72,19 +72,56 @@ rep('const S = {', 'const S = {\n  members: [], email: null,')
 
 extra = r'''
 /* ---------- members (admin) ---------- */
+const PINS = { set: new Set(), shown: {}, loaded: false };
+async function loadPins() { try { PINS.set = new Set(await Store.pinStatus()); } catch (e) { PINS.set = new Set(); } PINS.loaded = true; }
+const rndPin = () => { for (;;) { const a = new Uint32Array(1); crypto.getRandomValues(a); const p = String(a[0] % 1000000).padStart(6, "0");
+  if (!/^(\d)\1{5}$/.test(p) && !"0123456789012345".includes(p) && !"9876543210987654".includes(p)) return p; } };
+async function setPinFor(email, pin) {
+  if (pin == null) pin = rndPin();
+  let ok = false;
+  for (let i = 0; i < 6 && !ok; i++) {
+    try { await Store.setPin(email, pin); ok = true; }
+    catch (e) { if (/ถูกใช้แล้ว/.test(e.message || "") && i < 5 && !arguments[2]) { pin = rndPin(); continue; } toast("ตั้ง PIN ไม่สำเร็จ: " + (e.message || "")); return false; }
+  }
+  PINS.set.add(email); PINS.shown[email] = pin; return true;
+}
+function exportPins() {
+  const rows = [["ชื่อ", "อีเมล", "PIN"]];
+  S.members.filter((m) => m.role === "judge" && PINS.shown[m.email]).forEach((m) => rows.push([m.display_name || "", m.email, PINS.shown[m.email]]));
+  if (rows.length === 1) return toast("ยังไม่มี PIN ที่เพิ่งสร้างให้ดาวน์โหลด (PIN เก่าดูย้อนหลังไม่ได้ ให้กด สุ่ม PIN ใหม่)");
+  dl("judge_pins.csv", rows);
+}
 function membersCard() {
+  if (!PINS.loaded) { PINS.loaded = true; loadPins().then(() => { if (S.tab === "judges") render(); }); }
   const em = h("input", { type: "text", placeholder: "อีเมลบริษัท" }), nm = h("input", { type: "text", placeholder: "ชื่อที่แสดง" });
   const rl = h("select", { class: "f" }, h("option", { value: "judge" }, "ผู้ให้คะแนน"), h("option", { value: "admin" }, "ผู้ดูแลระบบ"));
+  const refresh = () => render();
+  const judges = S.members.filter((m) => m.role === "judge");
+  const anyShown = judges.some((m) => PINS.shown[m.email]);
   return h("div", { class: "card" }, h("h2", {}, "รายชื่อผู้มีสิทธิ์เข้าระบบ"),
-    h("p", { class: "hint" }, "เฉพาะอีเมลในรายชื่อนี้เท่านั้นที่เข้าใช้งานได้ (ล็อกอินด้วยลิงก์ที่ส่งเข้าอีเมล) — ใช้อีเมลตัวพิมพ์เล็กหรือใหญ่ก็ได้"),
-    h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, ""))),
-      h("tbody", {}, ...S.members.map((m) => h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, m.role === "admin" ? "ผู้ดูแลระบบ" : "ผู้ให้คะแนน"),
-        h("td", {}, h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบ")))))),
+    h("p", { class: "hint" }, "กรรมการเข้าสู่ระบบด้วย PIN 6 หลัก (กรอกช่องเดียว) · ผู้ดูแลเข้าด้วยอีเมล + รหัสผ่าน · PIN เก็บแบบเข้ารหัส ดูย้อนหลังไม่ได้ จึงแสดงให้เห็นเฉพาะตอนที่เพิ่งตั้ง/สุ่ม"),
+    h("div", { class: "row", style: "margin-bottom:10px" },
+      h("button", { class: "btn primary", onclick: async () => { const todo = judges.filter((m) => !PINS.set.has(m.email)); if (!todo.length) return toast("กรรมการทุกคนมี PIN แล้ว"); for (const m of todo) await setPinFor(m.email); toast("สร้าง PIN ให้ " + todo.length + " คนแล้ว"); refresh(); } }, "🎲 สร้าง PIN ให้ทุกคนที่ยังไม่มี"),
+      anyShown ? h("button", { class: "btn", onclick: exportPins }, "⬇ ดาวน์โหลดรายชื่อ + PIN (CSV)") : null),
+    h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, "PIN"), h("th", {}, ""))),
+      h("tbody", {}, ...S.members.map((m) => {
+        const isJ = m.role === "judge", has = PINS.set.has(m.email), shown = PINS.shown[m.email];
+        return h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, isJ ? "ผู้ให้คะแนน" : "ผู้ดูแลระบบ"),
+          h("td", {}, !isJ ? "–" : shown ? h("b", { style: "font-size:18px;letter-spacing:.14em;color:var(--s1)" }, shown) : has ? "●●●●●● (ตั้งแล้ว)" : h("span", { style: "color:var(--ink2)" }, "ยังไม่ตั้ง")),
+          h("td", { style: "white-space:nowrap" },
+            isJ ? h("button", { class: "btn", onclick: async () => { if (await setPinFor(m.email)) refresh(); } }, has ? "สุ่ม PIN ใหม่" : "สุ่ม PIN") : null, " ",
+            isJ ? h("button", { class: "btn", onclick: async () => { const v = prompt("กำหนด PIN ตัวเลข 6 หลักให้ " + (m.display_name || m.email)); if (v == null) return; if (await setPinFor(m.email, v.trim(), true)) refresh(); } }, "ตั้งเอง") : null, " ",
+            isJ && has ? h("button", { class: "btn danger", onclick: async () => { try { await Store.clearPin(m.email); PINS.set.delete(m.email); delete PINS.shown[m.email]; refresh(); } catch (e) { toast("ลบ PIN ไม่สำเร็จ"); } } }, "ลบ PIN") : null, " ",
+            h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบสิทธิ์")));
+      }))),
     h("div", { class: "grid g2", style: "margin-top:12px" }, h("div", {}, h("label", { class: "fl" }, "อีเมล"), em), h("div", {}, h("label", { class: "fl" }, "ชื่อที่แสดง"), nm)),
     h("label", { class: "fl" }, "บทบาท"), rl,
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", onclick: async () => {
       if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) return toast("รูปแบบอีเมลไม่ถูกต้อง");
-      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = ""; toast("เพิ่มสิทธิ์แล้ว"); } catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
+      const addr = em.value.trim().toLowerCase();
+      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = "";
+        if (rl.value === "judge" && await setPinFor(addr)) toast("เพิ่มแล้ว และสร้าง PIN ให้อัตโนมัติ — ดูในตาราง"); else toast("เพิ่มสิทธิ์แล้ว"); refresh(); }
+      catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
 }
 
 /* ---------- CSV export ---------- */

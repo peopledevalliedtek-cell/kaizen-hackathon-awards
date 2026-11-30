@@ -60,6 +60,15 @@ const Store = (() => {
         return { email, role: me.data ? me.data.role : "none", name: me.data && me.data.display_name };
       },
       async signInPassword(addr, pw) { ck(await sb.auth.signInWithPassword({ email: addr.trim(), password: pw })); },
+      async signInPin(pin) {
+        const r = await fetch(CFG.supabaseUrl + "/functions/v1/pin-login", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseAnonKey }, body: JSON.stringify({ pin: String(pin) }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.token_hash) throw new Error(j.error || "เข้าสู่ระบบด้วย PIN ไม่สำเร็จ");
+        ck(await sb.auth.verifyOtp({ token_hash: j.token_hash, type: "magiclink" }));
+      },
+      async pinStatus() { const r = ck(await sb.rpc("pin_status")); return (r.data || []).map((x) => (typeof x === "string" ? x : Object.values(x)[0])); },
+      async setPin(email, pin) { ck(await sb.rpc("set_member_pin", { p_email: email, p_pin: pin })); },
+      async clearPin(email) { ck(await sb.rpc("clear_member_pin", { p_email: email })); },
       async signIn(addr) { ck(await sb.auth.signInWithOtp({ email: addr.trim(), options: { emailRedirectTo: location.origin + location.pathname } })); },
       async signOut() { await sb.auth.signOut(); location.reload(); },
       subscribe(handlers, role) {
@@ -108,7 +117,10 @@ const Store = (() => {
         ["โครงการลดเวลาเปลี่ยนแม่พิมพ์", "ระบบแจ้งเตือนอัตโนมัติ", "จัดเรียงคลังสินค้าใหม่"].forEach((t, i) => D.projects.push({ id: "m" + i, year: y, type: "KAIZEN", title: t, team: "ทีม " + "ABC"[i], dept: "แผนก " + (i + 1) }));
         return { email: me, role, name: me };
       },
-      async signIn() {}, async signInPassword() {}, async signOut() { location.reload(); },
+      async signIn() {}, async signInPassword() {}, async signInPin() {}, async signOut() { location.reload(); },
+      async pinStatus() { return Object.keys(D.pins || {}); },
+      async setPin(email, pin) { D.pins = D.pins || {}; if (!/^[0-9]{6}$/.test(pin)) throw new Error("PIN ต้องเป็นตัวเลข 6 หลัก"); if (Object.entries(D.pins).some(([e, p]) => e !== email && p === pin)) throw new Error("PIN นี้ถูกใช้แล้ว"); D.pins[email] = pin; },
+      async clearPin(email) { if (D.pins) delete D.pins[email]; },
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },

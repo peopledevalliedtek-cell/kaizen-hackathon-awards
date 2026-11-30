@@ -7,7 +7,7 @@
 const LOGIN_CONTENT = Object.assign({
   title1: "KAIZEN & HACKATHON", title2: "AWARDS", tagline: "Innovate Today for a Better Tomorrow",
   heading: "เข้าสู่ระบบ", hint: "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น",
-  emailPh: "อีเมลผู้ใช้งาน", passPh: "PIN (ตัวเลข 6 หลัก)", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน",
+  emailPh: "อีเมลผู้ใช้งาน", passPh: "รหัสผ่าน", pinPh: "PIN 6 หลัก", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน", swapAdmin: "ผู้ดูแลระบบ? เข้าด้วยอีเมล", swapPin: "กรรมการ? เข้าด้วย PIN",
   brand: "ALLIED-TEK", brandSub: ["GR", "W TOGETHER"],
   pills: [["bulb", "Continuous", "Improvement"], ["users", "Creative", "Innovation"], ["hand", "Together", "Stronger"]]
 }, (window.APP_CONFIG && window.APP_CONFIG.loginText) || {});
@@ -81,7 +81,7 @@ function showLogin() {
 
   /* ---------- LoginCard ---------- */
   const em = h("input", { type: "text", placeholder: T.emailPh, autocomplete: "username", "aria-label": "อีเมล" });
-  const pw = h("input", { type: "password", placeholder: T.passPh, autocomplete: "current-password", "aria-label": "PIN", inputmode: "numeric" });
+  const pw = h("input", { type: "password", placeholder: T.pinPh, autocomplete: "one-time-code", "aria-label": "PIN", inputmode: "numeric", maxlength: "6" });
   const eye = html("button", "eye", LOGIN_ICONS.eyeoff, { type: "button", "aria-label": "แสดง/ซ่อนรหัสผ่าน" });
   eye.onclick = () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; eye.innerHTML = show ? LOGIN_ICONS.eye : LOGIN_ICONS.eyeoff; };
   const msg = h("p", { class: "lmsg", role: "status", "aria-live": "polite" });
@@ -91,30 +91,47 @@ function showLogin() {
   let busy = false;
   const btn = html("button", "lb go", GO, { type: "button", style: "top:65.9%;height:6.1%" });
   const link = html("button", "lb alt", LOGIN_ICONS.plane + "<span>" + T.linkBtn + "</span>", { type: "button", style: "top:73.5%;height:5.6%" });
-  const lock = (on) => { busy = on; btn.disabled = on; link.disabled = on; };
+  const swap = html("button", "lswap", "", { type: "button" });
+  const lock = (on) => { busy = on; btn.disabled = on; link.disabled = on; swap.disabled = on; };
   const f1 = h("div", { class: "lf", style: "top:50.8%;height:5.5%" }, ico("ic", "mail"), em);
   const f2 = h("div", { class: "lf", style: "top:58.2%;height:5.7%" }, ico("ic", "lock"), pw, eye);
+  /* โหมดเข้าสู่ระบบ: pin = กรอก PIN ช่องเดียว (กรรมการ) · admin = อีเมล + รหัสผ่าน (ผู้ดูแล) */
+  let mode = "pin";
+  const at = (el, top, h2) => { el.style.top = top + "%"; if (h2) el.style.height = h2 + "%"; };
+  const setMode = (m) => {
+    mode = m; const pinMode = m === "pin";
+    f1.style.display = link.style.display = pinMode ? "none" : "";
+    pw.placeholder = pinMode ? T.pinPh : T.passPh; pw.maxLength = pinMode ? 6 : 128; pw.inputMode = pinMode ? "numeric" : "text";
+    pw.autocomplete = pinMode ? "one-time-code" : "current-password"; pw.setAttribute("aria-label", pinMode ? "PIN" : "รหัสผ่าน"); pw.value = "";
+    if (pinMode) { at(f2, 52.5, 6.2); at(btn, 60.8, 6.3); at(swap, 69.2, 4); at(msg, 74.6); }
+    else { at(f1, 49.4, 5.3); at(f2, 55.6, 5.5); at(btn, 62, 5.8); at(link, 68.5, 5.2); at(swap, 75.2, 3.4); at(msg, 79.6); }
+    swap.textContent = pinMode ? T.swapAdmin : T.swapPin; say("");
+  };
+  swap.onclick = () => { if (!busy) { setMode(mode === "pin" ? "admin" : "pin"); (mode === "pin" ? pw : em).focus(); } };
   const ltop = h("div", { class: "ltop" }, h("img", { src: "assets/trophy.webp", alt: "" }));
   const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" }, ltop,
-    h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, msg);
+    h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, swap, msg);
   const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, pills, robot, h("div", { class: "lcbox" }), trophy, ...sparks, card, cv, flash);
 
   /* ---------- ล็อกอินจริง (Supabase เดิม ไม่เปลี่ยน) ---------- */
   const loginPw = async () => {
     if (busy) return;
-    if (!okEmail()) { say("รูปแบบอีเมลไม่ถูกต้อง", "err"); em.focus(); return; }
-    if (!pw.value) { say("กรุณากรอก PIN", "err"); pw.focus(); return; }
+    if (mode === "admin" && !okEmail()) { say("รูปแบบอีเมลไม่ถูกต้อง", "err"); em.focus(); return; }
+    if (mode === "pin" && !/^[0-9]{6}$/.test(pw.value)) { say("กรุณากรอก PIN ตัวเลข 6 หลัก", "err"); pw.focus(); return; }
+    if (!pw.value) { say("กรุณากรอกรหัสผ่าน", "err"); pw.focus(); return; }
     lock(true); btn.innerHTML = '<span class="spin"></span><span>กำลังเข้าสู่ระบบ…</span>'; say("");
     pose("wait"); ctrl3d && ctrl3d.setState("wait");                                        // หุ่นยนต์ท่าทางลุ้น
-    try { await Store.signInPassword(em.value, pw.value); robot.classList.remove("wait"); celebrate(); }
+    try { await (mode === "pin" ? Store.signInPin(pw.value) : Store.signInPassword(em.value, pw.value)); robot.classList.remove("wait"); celebrate(); }
     catch (e) {
       robot.classList.remove("wait"); fail();
-      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือ PIN ไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e), "err");
+      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : (e.message || "เข้าสู่ระบบไม่สำเร็จ"), "err");
       lock(false); btn.innerHTML = GO; pw.select();
     }
   };
   btn.onclick = loginPw;
   pw.addEventListener("keydown", (e) => { if (e.key === "Enter") loginPw(); });
+  pw.addEventListener("input", () => { if (mode === "pin") { pw.value = pw.value.replace(/\D/g, "").slice(0, 6); if (pw.value.length === 6) loginPw(); } });
+  setMode("pin");
   em.addEventListener("keydown", (e) => { if (e.key === "Enter") pw.focus(); });
   link.onclick = async () => {
     if (busy) return;

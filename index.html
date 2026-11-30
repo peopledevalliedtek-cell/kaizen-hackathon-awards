@@ -298,6 +298,10 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
 .lrbt.sad .arm{animation:none}
 @media (prefers-reduced-motion:reduce){.lrbt .arm,.lrbt .hd,.lrbt .tl,.lrbt .eyes{animation:none}}
 
+.lstage .lswap{position:absolute;left:60.7%;width:26%;z-index:5;background:none;border:0;padding:0;color:#d71935;font:inherit;font-size:.98cqw;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:.25cqw;cursor:pointer;animation:lcard 1s 1s ease both}
+.lstage .lswap:hover{color:#8e1025}.lstage .lswap:disabled{opacity:.5;cursor:default}
+@media (max-width:860px){.lstage .lswap{left:auto!important;top:auto!important;width:100%;height:auto!important;font-size:14px;padding:6px 0;animation:none}}
+
 /* ===== ALLIED-TEK RED & WHITE theme + animation (ทุกหน้านอกจากหน้า Login) ===== */
 :root{
   --page:#faf5f6; --surface:#ffffff; --ink:#1d1517; --ink2:#6e6165; --grid:#f1e7e9; --axis:#dccfd3;
@@ -759,6 +763,15 @@ const Store = (() => {
         return { email, role: me.data ? me.data.role : "none", name: me.data && me.data.display_name };
       },
       async signInPassword(addr, pw) { ck(await sb.auth.signInWithPassword({ email: addr.trim(), password: pw })); },
+      async signInPin(pin) {
+        const r = await fetch(CFG.supabaseUrl + "/functions/v1/pin-login", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseAnonKey }, body: JSON.stringify({ pin: String(pin) }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.token_hash) throw new Error(j.error || "เข้าสู่ระบบด้วย PIN ไม่สำเร็จ");
+        ck(await sb.auth.verifyOtp({ token_hash: j.token_hash, type: "magiclink" }));
+      },
+      async pinStatus() { const r = ck(await sb.rpc("pin_status")); return (r.data || []).map((x) => (typeof x === "string" ? x : Object.values(x)[0])); },
+      async setPin(email, pin) { ck(await sb.rpc("set_member_pin", { p_email: email, p_pin: pin })); },
+      async clearPin(email) { ck(await sb.rpc("clear_member_pin", { p_email: email })); },
       async signIn(addr) { ck(await sb.auth.signInWithOtp({ email: addr.trim(), options: { emailRedirectTo: location.origin + location.pathname } })); },
       async signOut() { await sb.auth.signOut(); location.reload(); },
       subscribe(handlers, role) {
@@ -807,7 +820,10 @@ const Store = (() => {
         ["โครงการลดเวลาเปลี่ยนแม่พิมพ์", "ระบบแจ้งเตือนอัตโนมัติ", "จัดเรียงคลังสินค้าใหม่"].forEach((t, i) => D.projects.push({ id: "m" + i, year: y, type: "KAIZEN", title: t, team: "ทีม " + "ABC"[i], dept: "แผนก " + (i + 1) }));
         return { email: me, role, name: me };
       },
-      async signIn() {}, async signInPassword() {}, async signOut() { location.reload(); },
+      async signIn() {}, async signInPassword() {}, async signInPin() {}, async signOut() { location.reload(); },
+      async pinStatus() { return Object.keys(D.pins || {}); },
+      async setPin(email, pin) { D.pins = D.pins || {}; if (!/^[0-9]{6}$/.test(pin)) throw new Error("PIN ต้องเป็นตัวเลข 6 หลัก"); if (Object.entries(D.pins).some(([e, p]) => e !== email && p === pin)) throw new Error("PIN นี้ถูกใช้แล้ว"); D.pins[email] = pin; },
+      async clearPin(email) { if (D.pins) delete D.pins[email]; },
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },
@@ -957,7 +973,7 @@ function showMsg(title, text) {
 const LOGIN_CONTENT = Object.assign({
   title1: "KAIZEN & HACKATHON", title2: "AWARDS", tagline: "Innovate Today for a Better Tomorrow",
   heading: "เข้าสู่ระบบ", hint: "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น",
-  emailPh: "อีเมลผู้ใช้งาน", passPh: "PIN (ตัวเลข 6 หลัก)", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน",
+  emailPh: "อีเมลผู้ใช้งาน", passPh: "รหัสผ่าน", pinPh: "PIN 6 หลัก", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน", swapAdmin: "ผู้ดูแลระบบ? เข้าด้วยอีเมล", swapPin: "กรรมการ? เข้าด้วย PIN",
   brand: "ALLIED-TEK", brandSub: ["GR", "W TOGETHER"],
   pills: [["bulb", "Continuous", "Improvement"], ["users", "Creative", "Innovation"], ["hand", "Together", "Stronger"]]
 }, (window.APP_CONFIG && window.APP_CONFIG.loginText) || {});
@@ -1031,7 +1047,7 @@ function showLogin() {
 
   /* ---------- LoginCard ---------- */
   const em = h("input", { type: "text", placeholder: T.emailPh, autocomplete: "username", "aria-label": "อีเมล" });
-  const pw = h("input", { type: "password", placeholder: T.passPh, autocomplete: "current-password", "aria-label": "PIN", inputmode: "numeric" });
+  const pw = h("input", { type: "password", placeholder: T.pinPh, autocomplete: "one-time-code", "aria-label": "PIN", inputmode: "numeric", maxlength: "6" });
   const eye = html("button", "eye", LOGIN_ICONS.eyeoff, { type: "button", "aria-label": "แสดง/ซ่อนรหัสผ่าน" });
   eye.onclick = () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; eye.innerHTML = show ? LOGIN_ICONS.eye : LOGIN_ICONS.eyeoff; };
   const msg = h("p", { class: "lmsg", role: "status", "aria-live": "polite" });
@@ -1041,30 +1057,47 @@ function showLogin() {
   let busy = false;
   const btn = html("button", "lb go", GO, { type: "button", style: "top:65.9%;height:6.1%" });
   const link = html("button", "lb alt", LOGIN_ICONS.plane + "<span>" + T.linkBtn + "</span>", { type: "button", style: "top:73.5%;height:5.6%" });
-  const lock = (on) => { busy = on; btn.disabled = on; link.disabled = on; };
+  const swap = html("button", "lswap", "", { type: "button" });
+  const lock = (on) => { busy = on; btn.disabled = on; link.disabled = on; swap.disabled = on; };
   const f1 = h("div", { class: "lf", style: "top:50.8%;height:5.5%" }, ico("ic", "mail"), em);
   const f2 = h("div", { class: "lf", style: "top:58.2%;height:5.7%" }, ico("ic", "lock"), pw, eye);
+  /* โหมดเข้าสู่ระบบ: pin = กรอก PIN ช่องเดียว (กรรมการ) · admin = อีเมล + รหัสผ่าน (ผู้ดูแล) */
+  let mode = "pin";
+  const at = (el, top, h2) => { el.style.top = top + "%"; if (h2) el.style.height = h2 + "%"; };
+  const setMode = (m) => {
+    mode = m; const pinMode = m === "pin";
+    f1.style.display = link.style.display = pinMode ? "none" : "";
+    pw.placeholder = pinMode ? T.pinPh : T.passPh; pw.maxLength = pinMode ? 6 : 128; pw.inputMode = pinMode ? "numeric" : "text";
+    pw.autocomplete = pinMode ? "one-time-code" : "current-password"; pw.setAttribute("aria-label", pinMode ? "PIN" : "รหัสผ่าน"); pw.value = "";
+    if (pinMode) { at(f2, 52.5, 6.2); at(btn, 60.8, 6.3); at(swap, 69.2, 4); at(msg, 74.6); }
+    else { at(f1, 49.4, 5.3); at(f2, 55.6, 5.5); at(btn, 62, 5.8); at(link, 68.5, 5.2); at(swap, 75.2, 3.4); at(msg, 79.6); }
+    swap.textContent = pinMode ? T.swapAdmin : T.swapPin; say("");
+  };
+  swap.onclick = () => { if (!busy) { setMode(mode === "pin" ? "admin" : "pin"); (mode === "pin" ? pw : em).focus(); } };
   const ltop = h("div", { class: "ltop" }, h("img", { src: "assets/trophy.webp", alt: "" }));
   const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" }, ltop,
-    h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, msg);
+    h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, swap, msg);
   const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, pills, robot, h("div", { class: "lcbox" }), trophy, ...sparks, card, cv, flash);
 
   /* ---------- ล็อกอินจริง (Supabase เดิม ไม่เปลี่ยน) ---------- */
   const loginPw = async () => {
     if (busy) return;
-    if (!okEmail()) { say("รูปแบบอีเมลไม่ถูกต้อง", "err"); em.focus(); return; }
-    if (!pw.value) { say("กรุณากรอก PIN", "err"); pw.focus(); return; }
+    if (mode === "admin" && !okEmail()) { say("รูปแบบอีเมลไม่ถูกต้อง", "err"); em.focus(); return; }
+    if (mode === "pin" && !/^[0-9]{6}$/.test(pw.value)) { say("กรุณากรอก PIN ตัวเลข 6 หลัก", "err"); pw.focus(); return; }
+    if (!pw.value) { say("กรุณากรอกรหัสผ่าน", "err"); pw.focus(); return; }
     lock(true); btn.innerHTML = '<span class="spin"></span><span>กำลังเข้าสู่ระบบ…</span>'; say("");
     pose("wait"); ctrl3d && ctrl3d.setState("wait");                                        // หุ่นยนต์ท่าทางลุ้น
-    try { await Store.signInPassword(em.value, pw.value); robot.classList.remove("wait"); celebrate(); }
+    try { await (mode === "pin" ? Store.signInPin(pw.value) : Store.signInPassword(em.value, pw.value)); robot.classList.remove("wait"); celebrate(); }
     catch (e) {
       robot.classList.remove("wait"); fail();
-      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือ PIN ไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e), "err");
+      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : (e.message || "เข้าสู่ระบบไม่สำเร็จ"), "err");
       lock(false); btn.innerHTML = GO; pw.select();
     }
   };
   btn.onclick = loginPw;
   pw.addEventListener("keydown", (e) => { if (e.key === "Enter") loginPw(); });
+  pw.addEventListener("input", () => { if (mode === "pin") { pw.value = pw.value.replace(/\D/g, "").slice(0, 6); if (pw.value.length === 6) loginPw(); } });
+  setMode("pin");
   em.addEventListener("keydown", (e) => { if (e.key === "Enter") pw.focus(); });
   link.onclick = async () => {
     if (busy) return;
@@ -1723,19 +1756,56 @@ function viewArchive(m) {
 }
 
 /* ---------- members (admin) ---------- */
+const PINS = { set: new Set(), shown: {}, loaded: false };
+async function loadPins() { try { PINS.set = new Set(await Store.pinStatus()); } catch (e) { PINS.set = new Set(); } PINS.loaded = true; }
+const rndPin = () => { for (;;) { const a = new Uint32Array(1); crypto.getRandomValues(a); const p = String(a[0] % 1000000).padStart(6, "0");
+  if (!/^(\d)\1{5}$/.test(p) && !"0123456789012345".includes(p) && !"9876543210987654".includes(p)) return p; } };
+async function setPinFor(email, pin) {
+  if (pin == null) pin = rndPin();
+  let ok = false;
+  for (let i = 0; i < 6 && !ok; i++) {
+    try { await Store.setPin(email, pin); ok = true; }
+    catch (e) { if (/ถูกใช้แล้ว/.test(e.message || "") && i < 5 && !arguments[2]) { pin = rndPin(); continue; } toast("ตั้ง PIN ไม่สำเร็จ: " + (e.message || "")); return false; }
+  }
+  PINS.set.add(email); PINS.shown[email] = pin; return true;
+}
+function exportPins() {
+  const rows = [["ชื่อ", "อีเมล", "PIN"]];
+  S.members.filter((m) => m.role === "judge" && PINS.shown[m.email]).forEach((m) => rows.push([m.display_name || "", m.email, PINS.shown[m.email]]));
+  if (rows.length === 1) return toast("ยังไม่มี PIN ที่เพิ่งสร้างให้ดาวน์โหลด (PIN เก่าดูย้อนหลังไม่ได้ ให้กด สุ่ม PIN ใหม่)");
+  dl("judge_pins.csv", rows);
+}
 function membersCard() {
+  if (!PINS.loaded) { PINS.loaded = true; loadPins().then(() => { if (S.tab === "judges") render(); }); }
   const em = h("input", { type: "text", placeholder: "อีเมลบริษัท" }), nm = h("input", { type: "text", placeholder: "ชื่อที่แสดง" });
   const rl = h("select", { class: "f" }, h("option", { value: "judge" }, "ผู้ให้คะแนน"), h("option", { value: "admin" }, "ผู้ดูแลระบบ"));
+  const refresh = () => render();
+  const judges = S.members.filter((m) => m.role === "judge");
+  const anyShown = judges.some((m) => PINS.shown[m.email]);
   return h("div", { class: "card" }, h("h2", {}, "รายชื่อผู้มีสิทธิ์เข้าระบบ"),
-    h("p", { class: "hint" }, "เฉพาะอีเมลในรายชื่อนี้เท่านั้นที่เข้าใช้งานได้ (ล็อกอินด้วยลิงก์ที่ส่งเข้าอีเมล) — ใช้อีเมลตัวพิมพ์เล็กหรือใหญ่ก็ได้"),
-    h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, ""))),
-      h("tbody", {}, ...S.members.map((m) => h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, m.role === "admin" ? "ผู้ดูแลระบบ" : "ผู้ให้คะแนน"),
-        h("td", {}, h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบ")))))),
+    h("p", { class: "hint" }, "กรรมการเข้าสู่ระบบด้วย PIN 6 หลัก (กรอกช่องเดียว) · ผู้ดูแลเข้าด้วยอีเมล + รหัสผ่าน · PIN เก็บแบบเข้ารหัส ดูย้อนหลังไม่ได้ จึงแสดงให้เห็นเฉพาะตอนที่เพิ่งตั้ง/สุ่ม"),
+    h("div", { class: "row", style: "margin-bottom:10px" },
+      h("button", { class: "btn primary", onclick: async () => { const todo = judges.filter((m) => !PINS.set.has(m.email)); if (!todo.length) return toast("กรรมการทุกคนมี PIN แล้ว"); for (const m of todo) await setPinFor(m.email); toast("สร้าง PIN ให้ " + todo.length + " คนแล้ว"); refresh(); } }, "🎲 สร้าง PIN ให้ทุกคนที่ยังไม่มี"),
+      anyShown ? h("button", { class: "btn", onclick: exportPins }, "⬇ ดาวน์โหลดรายชื่อ + PIN (CSV)") : null),
+    h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, "PIN"), h("th", {}, ""))),
+      h("tbody", {}, ...S.members.map((m) => {
+        const isJ = m.role === "judge", has = PINS.set.has(m.email), shown = PINS.shown[m.email];
+        return h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, isJ ? "ผู้ให้คะแนน" : "ผู้ดูแลระบบ"),
+          h("td", {}, !isJ ? "–" : shown ? h("b", { style: "font-size:18px;letter-spacing:.14em;color:var(--s1)" }, shown) : has ? "●●●●●● (ตั้งแล้ว)" : h("span", { style: "color:var(--ink2)" }, "ยังไม่ตั้ง")),
+          h("td", { style: "white-space:nowrap" },
+            isJ ? h("button", { class: "btn", onclick: async () => { if (await setPinFor(m.email)) refresh(); } }, has ? "สุ่ม PIN ใหม่" : "สุ่ม PIN") : null, " ",
+            isJ ? h("button", { class: "btn", onclick: async () => { const v = prompt("กำหนด PIN ตัวเลข 6 หลักให้ " + (m.display_name || m.email)); if (v == null) return; if (await setPinFor(m.email, v.trim(), true)) refresh(); } }, "ตั้งเอง") : null, " ",
+            isJ && has ? h("button", { class: "btn danger", onclick: async () => { try { await Store.clearPin(m.email); PINS.set.delete(m.email); delete PINS.shown[m.email]; refresh(); } catch (e) { toast("ลบ PIN ไม่สำเร็จ"); } } }, "ลบ PIN") : null, " ",
+            h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบสิทธิ์")));
+      }))),
     h("div", { class: "grid g2", style: "margin-top:12px" }, h("div", {}, h("label", { class: "fl" }, "อีเมล"), em), h("div", {}, h("label", { class: "fl" }, "ชื่อที่แสดง"), nm)),
     h("label", { class: "fl" }, "บทบาท"), rl,
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", onclick: async () => {
       if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) return toast("รูปแบบอีเมลไม่ถูกต้อง");
-      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = ""; toast("เพิ่มสิทธิ์แล้ว"); } catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
+      const addr = em.value.trim().toLowerCase();
+      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = "";
+        if (rl.value === "judge" && await setPinFor(addr)) toast("เพิ่มแล้ว และสร้าง PIN ให้อัตโนมัติ — ดูในตาราง"); else toast("เพิ่มสิทธิ์แล้ว"); refresh(); }
+      catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
 }
 
 /* ---------- CSV export ---------- */
