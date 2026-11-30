@@ -8,7 +8,7 @@ def rep(a, b, count=1):
 rep('<script>\n/*CALC*/\n</script>', '<script src="config.js"></script>\n<script>\n/*CALC*/\n</script>\n<script>\n/*STORE*/\n</script>')
 
 # --- header: sign-out button ---
-rep('<span class="role"><i class="live"></i>', '<button class="pill" id="signout" style="display:none">ออกจากระบบ</button>\n    <span class="role"><i class="live"></i>')
+rep('<!--SIGNOUT-->', '<button class="pill" id="signout" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span>ออกจากระบบ</span></button>')
 
 # --- init(): replace db/user setup through subscriptions ---
 a = s.index('  let db = null, user = null;')
@@ -99,6 +99,11 @@ function exportSummary() {
   dl(S.cat + "_" + S.year + "_summary.csv", [["อันดับ", "ผลงาน", "ทีม", "แผนก", "จำนวนกรรมการ", "คะแนนเฉลี่ย (เต็ม " + ag.maxTotal + ")", ...cat.criteria.map((c) => c.name + " (เฉลี่ย)"), "สถานะ"],
     ...ag.rows.map((r) => [r.rank || "", r.project.title, r.project.team || "", r.project.dept || "", r.n, fmt(r.cents), ...r.crit.map((c) => fmt(c.cents)), r.status])]);
 }
+async function clearTrial() {
+  const ids = realProjectsNow().map((p) => p.id);
+  if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return;
+  try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); }
+}
 function exportRaw() {
   const cat = catDef(), P = projectsNow(), rows = [["กรรมการ", "ผลงาน", "ทีม", ...cat.criteria.map((c) => c.name), "รวม", "หมายเหตุ", "เวลา"]];
   Object.entries(S.judges).forEach(([jid, jd]) => P.forEach((p) => { const e = jd.entries && jd.entries[p.id]; if (!e) return; const t = A.entryTotal(cat.criteria, e.s);
@@ -107,8 +112,6 @@ function exportRaw() {
 }
 '''
 rep('\ninit();\n})();', extra + '\ninit();\n})();')
-rep('h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: startDemo }, "▶ ลองโหมดสาธิต (ข้อมูลจำลอง + แอนิเมชัน)")),',
-    'h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ"), h("button", { class: "btn", style: "color:#c0392b", onclick: async () => { const ids = realProjectsNow().map((p) => p.id); if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return; try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); } } }, "🗑 ล้างคะแนนทดสอบ")),')
 
 # category labels: DB gives Thai name as `thai`; keep English `label` from defaults (cats() merges)
 assert 'S.db' not in s and 'claude.use' not in s, "leftover"

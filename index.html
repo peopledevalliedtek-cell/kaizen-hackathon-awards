@@ -304,7 +304,7 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
   --border:rgba(142,16,37,.14);
   --s1:#D71935; --s2:#D4AF37; --s3:#299B50;
   --seq100:#fbd5da; --seq250:#ef8a97; --seq450:#D71935; --seq700:#5E0B19;
-  --hero:linear-gradient(118deg,#4a0814 0%,#8E1025 42%,#D71935 100%);
+  --hero:linear-gradient(112deg,#5c0a19 0%,#8f0f26 34%,#c8102e 70%,#e0213f 100%);
   --gold:#D4AF37; --silver:#C8CDD3; --bronze:#b8693a; --neon:#FF1838; --red2:#8E1025;
 }
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
@@ -323,16 +323,15 @@ body:not(.loginmode)::before{content:"";position:fixed;inset:-10%;z-index:-1;poi
 @keyframes tdrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;box-shadow:0 12px 34px -14px rgba(142,16,37,.6)}
+.hero{position:relative;overflow:hidden}
 .hero>*{position:relative;z-index:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.16) 46%,transparent 60%);transform:translateX(-130%);animation:tsweep 7s ease-in-out 1s infinite}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;background:linear-gradient(90deg,transparent,#FF1838 20%,#fff 50%,#FF1838 80%,transparent);background-size:200% 100%;animation:tneon 3.6s linear infinite;box-shadow:0 0 14px 1px rgba(255,24,56,.9)}
 @keyframes tsweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
 @keyframes tneon{from{background-position:0 0}to{background-position:-200% 0}}
-.hero h1{display:flex;align-items:center;gap:.5em;text-shadow:0 2px 14px rgba(0,0,0,.28);animation:trise .7s cubic-bezier(.2,.8,.2,1) both}
-.hero h1::before{content:"";flex:none;width:1.25em;height:1.1em;background:url("data:image/svg+xml,%3Csvg viewBox='40 45 640 560' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke-linejoin='round' stroke-width='14' stroke='%23fff' fill='%23fff'%3E%3Cpolygon points='215,55 500,55 415,230 300,230' fill-opacity='.95'/%3E%3Cpolygon points='215,55 300,230 245,325 45,325' fill-opacity='.8'/%3E%3Cpolygon points='500,55 670,325 470,325 415,230' fill-opacity='.8'/%3E%3Cpolygon points='45,325 245,325 140,490' fill-opacity='.6'/%3E%3Cpolygon points='470,325 670,325 575,490' fill-opacity='.6'/%3E%3Cpolygon points='358,322 414,408 302,408' fill-opacity='.75'/%3E%3Cpolygon points='255,495 468,495 508,572 212,572' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(255,255,255,.35));animation:tpulse 3.2s ease-in-out infinite}
+.hero h1{text-shadow:0 2px 14px rgba(0,0,0,.28);animation:trise .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tpulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
-.hero .sub,.hero .bar,.hero .tabs{animation:trise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub,.hero .bar,.hero .tabs,.hero .logo{animation:trise .7s .12s cubic-bezier(.2,.8,.2,1) both}
 .pill{transition:transform .2s,background .2s,box-shadow .2s}
 .pill:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
 .pill[aria-pressed="true"]{background:#fff;color:var(--red2);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px -4px rgba(0,0,0,.35)}
@@ -362,8 +361,6 @@ main.enter .pl>*:nth-child(2n){animation-delay:.22s}main.enter .pl>*:nth-child(3
 .kpi:hover,.pc:hover{transform:translateY(-4px);border-color:rgba(215,25,53,.4);box-shadow:0 16px 32px -16px rgba(142,16,37,.45)}
 .kpi{background-image:linear-gradient(135deg,transparent 60%,rgba(215,25,53,.07));overflow:hidden}
 .kpi .v{background:linear-gradient(135deg,var(--red2),var(--s1) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
-:root[data-theme="dark"] .kpi .v{background-image:linear-gradient(135deg,#ff8a9a,#ff3b55 70%)}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .kpi .v{background-image:linear-gradient(135deg,#ff8a9a,#ff3b55 70%)}}
 .card h2{letter-spacing:.01em}
 
 /* ปุ่ม / ฟอร์ม */
@@ -411,20 +408,193 @@ th{border-bottom:2px solid rgba(215,25,53,.25)}
 .live{background:#53ec6b}
 .empty{animation:tfade 1s both}@keyframes tfade{from{opacity:0}}
 .note{border-left-color:var(--s2);background:color-mix(in srgb,var(--s2) 14%,transparent)}
-@media (prefers-reduced-motion:reduce){body::before,.hero::before,.hero::after,.hero h1::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body::before,.hero::before,.hero::after,.hero .logo{animation:none!important}}
+
+/* ================= DASHBOARD — ตามแบบต้นฉบับ ================= */
+.hero{padding:20px 34px 0;min-height:196px}
+.hero .hero-art{position:absolute;left:0;top:0;width:100%;height:calc(100% + 3px);z-index:0;pointer-events:none}
+.hero .hero-art .edge{fill:var(--page)}
+.hero::before{z-index:0}
+.brandrow{display:flex;align-items:center;gap:18px}
+.logo{flex:none;width:64px;height:58px;background:url("data:image/svg+xml,%3Csvg viewBox='40 45 640 560' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke-linejoin='round' stroke-width='14' stroke='%23fff' fill='%23fff'%3E%3Cpolygon points='215,55 500,55 415,230 300,230' fill-opacity='.95'/%3E%3Cpolygon points='215,55 300,230 245,325 45,325' fill-opacity='.8'/%3E%3Cpolygon points='500,55 670,325 470,325 415,230' fill-opacity='.8'/%3E%3Cpolygon points='45,325 245,325 140,490' fill-opacity='.6'/%3E%3Cpolygon points='470,325 670,325 575,490' fill-opacity='.6'/%3E%3Cpolygon points='358,322 414,408 302,408' fill-opacity='.75'/%3E%3Cpolygon points='255,495 468,495 508,572 212,572' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 4px 10px rgba(0,0,0,.25));animation:tpulse 3.2s ease-in-out infinite}
+.brandtxt{min-width:0}
+.hero h1{font-size:clamp(22px,3vw,36px);letter-spacing:.015em;line-height:1.08;font-weight:800}
+.hero h1 span{opacity:.9;font-weight:700}
+.hero h1 b{background:linear-gradient(180deg,#fff1b8,#f3c445 55%,#d4a017);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.hero .sub{opacity:.95;font-size:clamp(12px,1.25vw,15px);margin-top:3px}
+.brandrow .role{margin-left:auto;align-self:flex-start;font-size:13px;font-weight:600;background:rgba(80,4,16,.55);border:1px solid rgba(255,255,255,.14);padding:7px 14px}
+.bar{margin-top:16px;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border:1px solid rgba(255,255,255,.16);background:rgba(90,5,20,.38);backdrop-filter:blur(3px)}
+.pill[aria-pressed="true"]{background:#fff;color:#c8102e;border-color:#fff;box-shadow:0 0 0 3px rgba(255,24,56,.55),0 0 20px rgba(255,24,56,.6)}
+.pill:hover{background:rgba(255,255,255,.22)}
+.pill[aria-pressed="true"]:hover{background:#fff}
+.yearwrap{position:relative;display:inline-flex;align-items:center}
+.yearwrap svg{position:absolute;left:14px;color:#7b0f22;pointer-events:none;z-index:1}
+.yearwrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid #444;border-bottom:2px solid #444;transform:rotate(45deg);pointer-events:none}
+.sel{appearance:none;-webkit-appearance:none;border-radius:999px;padding:8px 36px 8px 40px;background:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 14px -6px rgba(0,0,0,.4)}
+.tabs{margin-top:16px;gap:6px;padding-bottom:12px}
+.tab{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 20px;color:rgba(255,255,255,.92);font-size:15px}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#e8243f,#c20f2c);color:#fff;box-shadow:0 8px 18px -6px rgba(60,0,10,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.ico{display:inline-flex;line-height:0;flex:none}
+main{max-width:1680px;padding:18px 34px 60px}
+main[data-tab="dash"] .card::before{display:none}
+.card{border-radius:18px;padding:18px 22px;box-shadow:0 10px 30px -18px rgba(142,16,37,.28);border-color:rgba(142,16,37,.08)}
+.card h2{font-size:18px;font-weight:800}
+.h2i{display:flex;align-items:center;gap:9px;color:var(--ink)}.h2i .ico{color:var(--s1)}
+
+/* KPI */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:18px}
+.kpi{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background-image:none;box-shadow:0 10px 30px -18px rgba(142,16,37,.3);border-color:rgba(142,16,37,.07)}
+.kpi .ki{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 8px 16px -6px var(--c2),inset 0 2px 0 rgba(255,255,255,.35)}
+.kpi .kt{min-width:0;flex:1}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.1;background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+.kpi .l{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kpi .kb{flex:none;display:flex;align-items:flex-end;gap:5px;height:44px;margin-left:auto}
+.kpi .kb i{display:block;width:8px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--c1),var(--c3));opacity:.7;transform-origin:bottom;animation:tgrow .9s cubic-bezier(.2,.8,.2,1) both}
+.kpi .kb i:nth-child(1){height:38%;animation-delay:.05s}.kpi .kb i:nth-child(2){height:58%;animation-delay:.12s}.kpi .kb i:nth-child(3){height:78%;animation-delay:.19s}.kpi .kb i:nth-child(4){height:100%;animation-delay:.26s}
+@keyframes tgrow{from{transform:scaleY(.15);opacity:0}}
+.kpi.c-red{--c1:#f0405a;--c2:#c20f2c;--c3:#f9c3cb}
+.kpi.c-blue{--c1:#4f9bff;--c2:#2563eb;--c3:#c3dafc}
+.kpi.c-green{--c1:#34d27b;--c2:#16a34a;--c3:#bdf0d1}
+.kpi.c-purple{--c1:#9b6dff;--c2:#6d28d9;--c3:#d9cbfb}
+.kpi.c-orange{--c1:#ffa04d;--c2:#ea580c;--c3:#fcd3b4}
+
+/* แถวหลัก: อันดับ + Top 3 */
+.dgrid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:stretch}
+.dgrid>.card,.dgrid3>.card{margin-bottom:0}
+.lbtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip-a,.tbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.chip-a{background:rgba(224,32,61,.1);color:var(--s1);cursor:default;box-shadow:0 0 0 1px rgba(215,25,53,.18)}
+.dotr{width:11px;height:11px;border-radius:50%;background:#e0203d;box-shadow:0 0 0 0 rgba(224,32,61,.6);animation:tlive 1.8s infinite}
+@keyframes tlive{70%{box-shadow:0 0 0 8px rgba(224,32,61,0)}100%{box-shadow:0 0 0 0 rgba(224,32,61,0)}}
+.tbtn{background:rgba(120,96,104,.1);color:var(--ink)}
+.tbtn:hover{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgba(142,16,37,.5);background:var(--surface);border-color:rgba(215,25,53,.3)}
+.tbtn.danger{background:rgba(224,32,61,.1);color:#d4142f}
+.tbtn.ghost{margin-left:auto;background:transparent;border-color:var(--axis);color:var(--ink2)}
+.lbhint{display:flex;align-items:center;gap:8px;margin:14px 0 12px;font-size:13px}
+.lbhint .ico{color:#e0203d}
+.lbhead,.lbrow{display:grid;grid-template-columns:76px minmax(0,1.6fr) 84px minmax(120px,1.3fr) 132px;column-gap:14px;align-items:center}
+.lbhead{background:rgba(215,25,53,.07);border-radius:10px;height:36px;padding:0 6px;font-size:13px;font-weight:700;color:var(--ink)}
+.lbhead .c,.lbrow .sc,.lbrow .st{text-align:center}
+.lbhead span:first-child,.lbrow .rk{text-align:center}
+.lbrow{height:52px;padding:0 6px;border-radius:0;border-bottom:1px solid var(--grid)}
+.lbrow:hover,.lbrow.sel{background:rgba(215,25,53,.05)}
+.lbrow .rk{font-weight:700;font-size:17px;justify-self:center}
+.lbrow.r1 .rk,.lbrow.r2 .rk,.lbrow.r3 .rk{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.14),0 4px 10px -4px rgba(0,0,0,.45);animation:none}
+.lbrow.r1 .rk{background:radial-gradient(circle at 35% 28%,#ffe9a3,#e6aa27 58%,#b9800f);outline:3px solid #f6d77d}
+.lbrow.r2 .rk{background:radial-gradient(circle at 35% 28%,#f3f5f8,#b4bcc7 58%,#8d96a3);outline:3px solid #dfe3e8}
+.lbrow.r3 .rk{background:radial-gradient(circle at 35% 28%,#f6c49a,#d08044 58%,#a05a26);outline:3px solid #efc9a6}
+.lbrow .nm{white-space:normal;line-height:1.25;min-width:0}
+.lbrow .nm b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrow .nm small{display:block;margin:1px 0 0;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrow .sc{font-size:16px;font-weight:700}
+.lbrow .track{height:12px;border-radius:6px;background:rgba(120,90,98,.16);margin:0;position:relative;overflow:hidden}
+.lbrow .track .fill,.lbrow.r1 .track .fill,.lbrow.r2 .track .fill,.lbrow.r3 .track .fill{background:linear-gradient(90deg,#c2162f,#e0203d 70%,#f2566b);box-shadow:none;border-radius:6px}
+.lbrow .thr{border-left:2px dashed rgba(29,21,23,.55)}
+.lbrow .st{justify-self:stretch;display:flex;justify-content:center}
+.sbadge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.sbadge.ok{background:rgba(52,196,113,.15);color:#1f9d57}.sbadge.no{background:rgba(224,32,61,.12);color:#d4142f}.sbadge.sc{background:rgba(242,166,0,.16);color:#b27800}
+.sbadge.wait{background:rgba(120,130,150,.16);color:var(--ink2)}
+
+/* Top 3 */
+.top3{background:radial-gradient(120% 70% at 85% 0,#fff2d6 0,transparent 55%),linear-gradient(180deg,#fff,#fff7f8);overflow:hidden;display:flex;flex-direction:column}
+.top3 .t3h{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.top3 .t3h img{width:54px;height:36px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(212,175,55,.5))}
+.top3 .t3h h2{font-size:26px;margin:0;letter-spacing:.01em}
+.cf{position:absolute;display:block;border-radius:1.5px;opacity:.75;transform:rotate(var(--r,0deg));animation:tcf 5s ease-in-out infinite;pointer-events:none}
+@keyframes tcf{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-7px) rotate(calc(var(--r,0deg) + 25deg))}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:0;height:auto;flex:1;margin-top:8px;position:relative;z-index:1}
+.pod{width:33%;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pod .tro{display:block;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));margin-bottom:-4px;animation:tfloat 4.5s ease-in-out infinite}
+.pod.p1 .tro{width:150px;height:98px}.pod.p2 .tro,.pod.p3 .tro{width:112px;height:73px}
+.pod.p2 .tro{animation-delay:.6s}.pod.p3 .tro{animation-delay:1.2s}
+@keyframes tfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pod .blk{width:100%;border-radius:10px 10px 0 0;color:#fff;font-size:40px;font-weight:800;padding-top:4px;align-items:center;text-shadow:0 2px 5px rgba(0,0,0,.25);box-shadow:inset 0 3px 0 rgba(255,255,255,.4)}
+.pod.p1 .blk{background:linear-gradient(180deg,#ffd86b,#f2b52a)}
+.pod.p2 .blk{background:linear-gradient(180deg,#d9dde3,#aeb6c1)}
+.pod.p3 .blk{background:linear-gradient(180deg,#eab07c,#c9854f)}
+.pod .t{font-size:14px;font-weight:700;margin:10px 4px 2px;min-height:40px;display:flex;align-items:flex-start;justify-content:center;line-height:1.25}
+.pod .s{font-size:19px;font-weight:800;color:var(--s1);min-height:26px}
+.pod.none .tro,.pod.none .blk{opacity:.4}
+
+/* แถวสาม */
+.dgrid3{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr) minmax(0,1.1fr);gap:18px}
+.donutrow{display:flex;align-items:center;gap:24px;margin-top:6px;flex-wrap:wrap}
+.donut{width:158px;height:158px;flex:none;overflow:visible}
+.donut .dbg{stroke:var(--grid)}
+.donut .ds{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1),stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.donut .s0{stroke:#34c471}.donut .s1{stroke:#ffaa1f}.donut .s2{stroke:#cfd4dc}
+.donut .dp{font-size:27px;font-weight:800;fill:var(--ink)}.donut .dl{font-size:11px;fill:var(--ink2)}
+.dleg{list-style:none;margin:0;padding:0;flex:1;min-width:140px;display:grid;gap:14px}
+.dleg li{display:flex;align-items:center;gap:10px;font-size:14px}
+.dleg li b{margin-left:auto;font-weight:700}
+.ld{width:12px;height:12px;border-radius:50%;flex:none}.ld.s0{background:#34c471}.ld.s1{background:#ffaa1f}.ld.s2{background:#cfd4dc}
+.trend svg{width:100%;height:auto;display:block;overflow:visible}
+.tipcard{display:flex;align-items:center;gap:8px;min-height:190px;background:radial-gradient(90% 120% at 100% 100%,#ffc9d2,transparent 60%),linear-gradient(120deg,#fff8f9,#ffe7ec)}
+.tipcard::after{display:none}
+.tipcard .tipbody{position:relative;z-index:1;flex:1.25;min-width:0}
+.tipcard h2{margin:0 0 10px}
+.tipcard .bulb{color:#f2a600;display:inline-flex}.tipcard .bulb svg{fill:rgba(242,166,0,.2)}
+.tipcard p{margin:0 0 16px;color:var(--ink2);font-size:14px;line-height:1.55}
+.tipbtn{border:0;cursor:pointer;color:#fff;font-weight:700;border-radius:999px;padding:10px 22px;background:linear-gradient(135deg,#e0203d,#a80f26);box-shadow:0 10px 20px -8px rgba(215,25,53,.8);transition:transform .2s,box-shadow .2s}
+.tipbtn:hover{transform:translateY(-2px);box-shadow:0 14px 24px -8px rgba(215,25,53,.9)}
+.tipcard .tipimg{flex:1;min-width:0;max-width:210px;position:relative;z-index:1;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(160,20,50,.3));animation:tfloat 5s ease-in-out infinite}
+.tipcard::before{content:"";display:block!important;position:absolute;right:-8%;bottom:-38%;width:70%;height:90%;border-radius:50%;border:26px solid rgba(255,255,255,.55);transform:rotate(-18deg);height:90%;background:none;box-shadow:none;left:auto;top:auto}
+@media (max-width:1180px){.dgrid,.dgrid3{grid-template-columns:1fr}}
+@media (max-width:760px){.hero{padding:16px 16px 0}.brandrow{flex-wrap:wrap}.brandrow .role{margin-left:0}.logo{width:48px;height:44px}main{padding:14px 12px 50px}
+  .lbhead,.lbrow{grid-template-columns:48px minmax(0,1fr) 64px 100px}.lbhead span:nth-child(4),.lbrow .track{display:none}.kpi .kb{display:none}}
+@media (prefers-reduced-motion:reduce){.cf,.pod .tro,.tipimg,.dotr,.kpi .kb i{animation:none!important}}
+
+/* ปรับหลังตรวจภาพ */
+.hero::after{display:none}
+.hero{padding-bottom:4px}
+.tabs{padding-bottom:16px}
+.lbscroll{max-height:300px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#e7b5bd transparent}
+.kpi{gap:14px;padding:16px 18px}
+.kpi .ki{width:52px;height:52px}
+.kpi .l{font-size:12px}
+.kpi .kb{gap:3.5px}.kpi .kb i{width:6px}
+
+#rad svg{max-width:500px;margin:0 auto;display:block}
+.donut .dp.sm{font-size:21px}
+/* โหมดมืด */
+:root[data-theme="dark"] .top3,:root[data-theme="dark"] .tipcard{background:linear-gradient(180deg,#2b1a20,#1e1316)}
+:root[data-theme="dark"] .hero .hero-art .edge{fill:var(--page)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .top3,:root:where(:not([data-theme="light"])) .tipcard{background:linear-gradient(180deg,#2b1a20,#1e1316)}}
+
+:root[data-theme="dark"] .tipcard::before{border-color:rgba(255,110,130,.1)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .tipcard::before{border-color:rgba(255,110,130,.1)}}
+@media (max-width:760px){.hero{border-radius:0 0 22px 22px}.hero .hero-art{display:none}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <h1>KAIZEN <span>&amp;</span> HACKATHON AWARDS</h1>
-  <div class="sub">ระบบประเมินผลงานพนักงาน · คำนวณคะแนนอัตโนมัติ · อัปเดตแบบเรียลไทม์</div>
+  <svg class="hero-art" viewBox="0 0 1600 230" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="hg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5a72" stop-opacity="0"/><stop offset=".6" stop-color="#ff5a72" stop-opacity=".45"/><stop offset="1" stop-color="#ff9aa9" stop-opacity=".3"/></linearGradient>
+    </defs>
+    <path d="M520 230C800 236 1090 190 1600 52V132C1180 232 880 250 520 230Z" fill="url(#hg2)"/>
+    <path d="M820 230C1060 214 1330 150 1600 66V92C1340 176 1090 238 820 230Z" fill="#fff" fill-opacity=".1"/>
+    <path d="M300 236C700 222 1100 170 1600 26" fill="none" stroke="url(#hg1)" stroke-width="2.2"/>
+    <path d="M560 238C900 234 1240 180 1600 78" fill="none" stroke="url(#hg1)" stroke-width="1.4"/>
+    <path class="edge" d="M0 230V226C500 228 900 220 1180 196C1380 180 1500 134 1600 82V230Z"/>
+    <path d="M1180 196C1380 180 1500 134 1600 82" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.4"/>
+  </svg>
+  <div class="brandrow">
+    <span class="logo" aria-hidden="true"></span>
+    <div class="brandtxt">
+      <h1>KAIZEN <span>&amp;</span> HACKATHON <b>AWARDS</b></h1>
+      <div class="sub">ร่วมประเมินผลงานนวัตกรรม สร้างสรรค์พัฒนาองค์กรสู่อนาคต</div>
+    </div>
+    <span class="role"><i class="live"></i><span id="rolelbl">กำลังเชื่อมต่อ…</span></span>
+  </div>
   <div class="bar">
-    <select class="sel" id="year" aria-label="ปี"></select>
+    <label class="yearwrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><select class="sel" id="year" aria-label="ปี"></select></label>
     <button class="pill" data-cat="KAIZEN" aria-pressed="true">KAIZEN</button>
     <button class="pill" data-cat="HACKATHON" aria-pressed="false">HACKATHON</button>
-    <button class="pill" id="theme" aria-label="สลับธีม">◐ ธีม</button>
-    <button class="pill" id="signout" style="display:none">ออกจากระบบ</button>
-    <span class="role"><i class="live"></i><span id="rolelbl">กำลังเชื่อมต่อ…</span></span>
+    <button class="pill" id="theme" aria-label="สลับธีม"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span>ธีม</span></button>
+    <button class="pill" id="signout" style="display:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg><span>ออกจากระบบ</span></button>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
 </header>
@@ -671,6 +841,31 @@ const h = (tag, attrs, ...kids) => {
 };
 const fmt = (c) => (c == null ? "–" : (c / 100).toFixed(2));
 const NOW_YEAR = new Date().getFullYear();
+/* ไอคอนเส้น (static SVG ภายในโค้ด ไม่รับข้อมูลภายนอก) */
+const IC = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 13v4M8 20h8M10 17h4"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  users: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.2c2.8-.4 5 1.3 5 4.3"/>',
+  team: '<circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M6.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path d="M1.8 17.5c.2-2 1.5-3.3 3.7-3.5M22.2 17.5c-.2-2-1.5-3.3-3.7-3.5"/>',
+  chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  star: '<path fill="currentColor" d="m12 3.4 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"/>',
+  percent: '<path d="M18 5 6 19"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+  check: '<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="m7.8 12.3 3 3 5.6-6" stroke="#fff" stroke-width="2.2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  trend: '<path d="m3.5 17 5-5.5 4 3.5 7.5-8.5"/><path d="M15 6.5h5V11"/>'
+};
+function ico(name, size = 18) {
+  const s = document.createElement("span"); s.className = "ico";
+  s.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[name] + "</svg>";
+  return s;
+}
 
 /* ---------- state ---------- */
 const S = {
@@ -1153,11 +1348,11 @@ function render(soft) {
   if (ysel.dataset.k !== ys.join()) { ysel.replaceChildren(...ys.map((y) => h("option", { value: y }, "ปี " + y))); ysel.dataset.k = ys.join(); }
   ysel.value = S.year;
   document.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
-  $("#rolelbl").textContent = { admin: "ผู้ดูแลระบบ · Realtime", judge: "ผู้ให้คะแนน", viewer: "ดูอย่างเดียว", none: "ออฟไลน์", loading: "กำลังเชื่อมต่อ…" }[S.role] + (S.demo ? " · โหมดสาธิต" : "");
-  const tabs = S.role === "admin" || S.demo ? [["dash", "📊 Dashboard"], ["reveal", "🏆 ประกาศผล"], ["score", "📝 ให้คะแนน"], ["projects", "📁 ผลงาน"], ["criteria", "⚙️ เกณฑ์"], ["judges", "👥 กรรมการ"], ["archive", "🗄️ ประวัติ"]] : [["score", "📝 ให้คะแนน"], ["archive", "🗄️ ผลปีก่อน"]];
+  $("#rolelbl").textContent = { admin: "ผู้ดูแลระบบ - Realtime", judge: "ผู้ให้คะแนน", viewer: "ดูอย่างเดียว", none: "ออฟไลน์", loading: "กำลังเชื่อมต่อ…" }[S.role] + (S.demo ? " · โหมดสาธิต" : "");
+  const tabs = S.role === "admin" || S.demo ? [["dash", "Dashboard", "home"], ["reveal", "ประกาศผล", "trophy"], ["score", "ให้คะแนน", "doc"], ["projects", "ผลงาน", "image"], ["criteria", "เกณฑ์", "gear"], ["judges", "กรรมการ", "users"], ["archive", "ประวัติ", "chart"]] : [["score", "ให้คะแนน", "doc"], ["archive", "ผลปีก่อน", "chart"]];
   const tv = $("#tabs");
   if (tv.dataset.k !== tabs.join() + S.tab) {
-    tv.replaceChildren(...tabs.map(([k, l]) => h("button", { class: "tab", role: "tab", "aria-selected": S.tab === k, onclick: () => { if (k === "reveal") return startReveal(); S.tab = k; S.scoring = null; render(); } }, l)));
+    tv.replaceChildren(...tabs.map(([k, l, ic]) => h("button", { class: "tab", role: "tab", "aria-selected": String(S.tab === k), onclick: () => { if (k === "reveal") return startReveal(); S.tab = k; S.scoring = null; render(); } }, ico(ic, 18), h("span", {}, l))));
     tv.dataset.k = tabs.join() + S.tab;
   }
   const m = $("#main");
@@ -1173,36 +1368,74 @@ function render(soft) {
 
 /* ================= DASHBOARD ================= */
 let D = {}, simTimer = null;
+const TH_MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const TRO = ["assets/trophy-silver.webp", "assets/trophy.webp", "assets/trophy-bronze.webp"];
+const DR = 54, DC = 2 * Math.PI * DR, SVGNS = "http://www.w3.org/2000/svg";
+const svgEl = (t, a, txt) => { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 function viewDash(m) {
   D = {};
-  const kp = (id, label) => h("div", { class: "kpi" }, h("div", { class: "v", id }, "0"), h("div", { class: "l" }, label));
+  const kp = (id, label, cls, icon) => h("div", { class: "kpi " + cls }, h("span", { class: "ki" }, ico(icon, 26)), h("div", { class: "kt" }, h("div", { class: "v", id }, "0"), h("div", { class: "l" }, label)), h("span", { class: "kb", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i")));
+  const CF = [[7, 24, "#e0203d", 7, 20], [16, 62, "#6d4aff", 6, 45], [29, 14, "#ffb020", 5, 10], [45, 7, "#e0203d", 6, 60], [60, 26, "#3b82f6", 5, 30], [71, 10, "#ffb020", 6, 15], [83, 33, "#e0203d", 6, 50], [91, 17, "#6d4aff", 7, 25], [94, 58, "#ffb020", 5, 40], [5, 74, "#3b82f6", 6, 35], [24, 38, "#ffb020", 4, 0], [77, 57, "#e0203d", 4, 0]];
+  /* โดนัท */
+  const dsvg = svgEl("svg", { viewBox: "0 0 140 140", class: "donut", role: "img", "aria-label": "สัดส่วนสถานะผลงาน" });
+  dsvg.append(svgEl("circle", { cx: 70, cy: 70, r: DR, fill: "none", "stroke-width": 15, class: "dbg" }));
+  D.seg = [0, 1, 2].map((i) => { const c = svgEl("circle", { cx: 70, cy: 70, r: DR, fill: "none", "stroke-width": 15, class: "ds s" + i, transform: "rotate(-90 70 70)" }); dsvg.append(c); return c; });
+  D.dpct = svgEl("text", { x: 70, y: 77, "text-anchor": "middle", class: "dp" }); D.dlbl = svgEl("text", { x: 70, y: 96, "text-anchor": "middle", class: "dl" });
+  dsvg.append(D.dpct, D.dlbl);
   m.replaceChildren(
-    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด"), kp("k2", "กรรมการที่ให้คะแนนแล้ว"), kp("k3", "ใบคะแนนที่ส่งแล้ว"), kp("k4", "คะแนนเฉลี่ย (%)"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ → ฝ่ายบริหาร" : "ผลงานที่ได้คะแนนแล้ว")),
-    S.demo ? h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
-      h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต")) :
-      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ"), h("button", { class: "btn", style: "color:#c0392b", onclick: async () => { const ids = realProjectsNow().map((p) => p.id); if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return; try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); } } }, "🗑 ล้างคะแนนทดสอบ")),
-    h("div", { class: "grid g2" },
-      h("div", { class: "card", style: "grid-column:1/-1" }, h("h2", {}, "อันดับคะแนน (Live)"), h("p", { class: "hint", id: "lbhint" }), h("div", { class: "lb", id: "lb" })),
-      h("div", { class: "card" }, h("h2", {}, "โพเดียม Top 3"), h("div", { class: "podium", id: "pod" })),
+    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด", "c-red", "trophy"), kp("k2", "กรรมการที่ให้คะแนนแล้ว", "c-blue", "users"), kp("k3", "คะแนนเฉลี่ย (จาก 5)", "c-green", "star"), kp("k4", "คะแนนเฉลี่ย (%)", "c-purple", "percent"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ - ผ่านบริหาร" : "ผลงานที่ได้คะแนนแล้ว", "c-orange", "team")),
+    ...(S.demo ? [h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
+      h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต"))] : []),
+    h("div", { class: "dgrid" },
+      h("div", { class: "card lbcard" },
+        h("div", { class: "lbtools" },
+          h("span", { class: "chip-a" }, h("i", { class: "dotr" }), "อันดับคะแนน (Live)"),
+          S.demo ? null : h("button", { class: "tbtn", onclick: exportSummary }, "CSV สรุปผล"),
+          S.demo ? null : h("button", { class: "tbtn", onclick: exportRaw }, "CSV คะแนนรายใบ"),
+          S.demo ? null : h("button", { class: "tbtn danger", onclick: clearTrial }, ico("trash", 16), "ล้างคะแนนทดลอง"),
+          S.demo ? null : h("button", { class: "tbtn ghost", onclick: startDemo, title: "ข้อมูลจำลอง + แอนิเมชัน" }, "▶ โหมดสาธิต")),
+        h("p", { class: "hint lbhint" }, ico("refresh", 15), h("span", { id: "lbhint" })),
+        h("div", { class: "lbhead" }, h("span", {}, "อันดับ"), h("span", {}, "ชื่อผลงาน"), h("span", { class: "c" }, "คะแนน"), h("span", {}, "คะแนนรวม"), h("span", { class: "c" }, "สถานะ")),
+        h("div", { class: "lbscroll" }, h("div", { class: "lb", id: "lb" }))),
+      h("div", { class: "card top3" }, ...CF.map(([x, y, c, s, r], i) => h("i", { class: "cf", style: "left:" + x + "%;top:" + y + "%;width:" + s + "px;height:" + s + "px;background:" + c + ";--r:" + r + "deg;animation-delay:" + (i % 6) * 0.45 + "s" })),
+        h("div", { class: "t3h" }, h("img", { src: "assets/trophy.webp", alt: "", draggable: "false" }), h("h2", {}, "Top 3")),
+        h("div", { class: "podium", id: "pod" }))),
+    h("div", { class: "dgrid3" },
+      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("chart", 20), "สถิติภาพรวม"), h("div", { class: "donutrow" }, dsvg, h("ul", { class: "dleg", id: "dleg" }))),
+      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("trend", 20), "แนวโน้มคะแนนเฉลี่ย"), h("div", { class: "trend", id: "trend" })),
+      h("div", { class: "card tipcard" },
+        h("div", { class: "tipbody" }, h("h2", { class: "h2i" }, h("span", { class: "bulb" }, ico("bulb", 24)), "เคล็ดลับการประเมิน"),
+          h("p", {}, "ร่วมเป็นส่วนหนึ่งในการผลักดันนวัตกรรมและความคิดสร้างสรรค์ขององค์กร"),
+          h("button", { class: "tipbtn", onclick: () => { S.tab = "criteria"; S.scoring = null; render(); } }, "ดูรายละเอียด →")),
+        h("img", { class: "tipimg", src: "assets/trophy-pink.webp", alt: "", draggable: "false" }))),
+    h("div", { class: "grid g2", style: "margin-top:16px" },
       h("div", { class: "card" }, h("h2", {}, "จุดแข็ง–จุดอ่อนรายเกณฑ์"), h("p", { class: "hint", id: "radhint" }, "คลิกผลงานในอันดับเพื่อเทียบกับค่าเฉลี่ยทุกผลงาน"), h("div", { id: "rad" })),
-      h("div", { class: "card", style: "grid-column:1/-1;overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
+      h("div", { class: "card", style: "overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
     ));
   updateDash();
 }
+const stBadge = (r) => {
+  const t = { pass: ["ok", "check", "ผ่านเกณฑ์"], return: ["no", "undo", "ส่งกลับ"], scored: ["sc", "star", "มีคะแนนแล้ว"], pending: ["wait", "clock", "รอพิจารณา"] }[r.status] || ["wait", "clock", "รอพิจารณา"];
+  return h("span", { class: "sbadge " + t[0] }, ico(t[1], 15), t[2]);
+};
 function updateDash() {
   const cat = catDef(), ag = agg(), js = Object.entries(judgesNow()), rows = ag.rows, scored = ag.scored;
   const slots = projectsNow().length * Math.max(1, Math.max(js.length, cycCfg().expected || 0));
   const sheets = rows.reduce((a, r) => a + r.n, 0);
   const jActive = js.filter(([, jd]) => Object.keys((jd && jd.entries) || {}).some((pid) => projectsNow().some((p) => p.id === pid))).length;
   const avgPct = scored.length ? scored.reduce((a, r) => a + r.pct, 0) / scored.length : 0;
+  const maxC = Math.max(1, ...cat.criteria.map((c) => c.max || 5));
+  const avgCrit = scored.length ? scored.reduce((a, r) => a + r.cents / 100 / cat.criteria.length, 0) / scored.length : 0;
   countUp($("#k1"), projectsNow().length); countUp($("#k2"), jActive);
-  countUp($("#k3"), sheets); countUp($("#k4"), avgPct, 1);
+  countUp($("#k3"), avgCrit, 2); countUp($("#k4"), avgPct, 1);
   countUp($("#k5"), cat.returnMax == null ? scored.length : rows.filter((r) => r.status === "pass").length);
-  $("#k3").nextSibling.textContent = "ใบคะแนนที่ส่งแล้ว" + (slots ? " (จาก " + slots + ")" : "");
+  $("#k3").nextSibling.textContent = "คะแนนเฉลี่ย (จาก " + maxC + ")";
   /* leaderboard (FLIP via transform) */
-  const lb = $("#lb"), ROW = 46, shown = rows.slice(0, 30);
+  const lb = $("#lb"), ROW = 52, shown = rows.slice(0, 30);
   lb.style.height = shown.length * ROW + 4 + "px";
-  $("#lbhint").textContent = cat.returnMax == null ? "เรียงจากคะแนนเฉลี่ยสูงสุด (เต็ม " + ag.maxTotal + ")" : "เต็ม " + ag.maxTotal + " · เส้นประแดง = เกณฑ์ " + cat.returnMax.toFixed(2) + " (เฉลี่ย ≤ " + cat.returnMax.toFixed(2) + " ส่งกลับ, ≥ " + (cat.returnMax + 0.01).toFixed(2) + " ส่งฝ่ายบริหาร)";
+  const last = Math.max(0, ...rows.map((r) => r.lastTs || 0)), when = last ? new Date(last) : new Date();
+  const hintTxt = cat.returnMax == null ? "เรียงจากคะแนนเฉลี่ยสูงสุด (เต็ม " + ag.maxTotal + ")" : "เต็ม " + ag.maxTotal + " · เส้นประแดง = เกณฑ์ " + cat.returnMax.toFixed(2) + " (เฉลี่ย ≤ " + cat.returnMax.toFixed(2) + " ส่งกลับ, ≥ " + (cat.returnMax + 0.01).toFixed(2) + " ส่งฝ่ายบริหาร)";
+  $("#lbhint").textContent = "อัปเดตล่าสุด : " + when.toLocaleDateString("th-TH", { day: "2-digit", month: "2-digit", year: "numeric" }) + " เวลา " + when.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false }) + " น. | ใบคะแนน " + sheets + (slots ? " / " + slots : "") + " | " + hintTxt;
   if (!shown.length) { lb.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีผลงานในหมวดนี้")); }
   else if (lb.firstChild && lb.firstChild.classList && lb.firstChild.classList.contains("empty")) lb.replaceChildren();
   D.rows = D.rows || {};
@@ -1211,37 +1444,82 @@ function updateDash() {
   shown.forEach((r, i) => {
     let el = D.rows[r.id];
     if (!el) {
-      el = h("div", { class: "lbrow", onclick: () => { S.sel = r.id; updateDash(); } }, h("div", { class: "rk" }), h("div", {}, h("div", { class: "nm" }), h("div", { class: "track" }, h("div", { class: "fill" }))), h("div", { class: "sc" }));
+      el = h("div", { class: "lbrow", onclick: () => { S.sel = r.id; updateDash(); } }, h("div", { class: "rk" }), h("div", { class: "nm" }), h("div", { class: "sc" }), h("div", { class: "track" }, h("div", { class: "fill" })), h("div", { class: "st" }));
       el.style.transform = "translateY(" + shown.length * ROW + "px)"; lb.append(el); D.rows[r.id] = el; el.dataset.v = "0";
       requestAnimationFrame(() => requestAnimationFrame(() => (el.style.transform = "translateY(" + (+el.dataset.i) * ROW + "px)")));
     } else el.style.transform = "translateY(" + i * ROW + "px)";
     el.dataset.i = i;
     el.className = "lbrow" + (r.rank && r.rank <= 3 ? " r" + r.rank : "") + (S.sel === r.id ? " sel" : "");
-    el.firstChild.textContent = r.rank ? r.rank : "–";
-    const nm = el.children[1].firstChild; nm.replaceChildren(r.project.title, h("small", {}, [r.project.team, r.project.dept].filter(Boolean).join(" · ")));
-    el.children[1].lastChild.firstChild.style.width = (r.pct == null ? 0 : r.pct) + "%";
-    const sc = el.lastChild; if (r.cents != null) countUp(sc, r.avg, 2, 700); else sc.textContent = "–";
+    const [rk, nm, sc, track, st] = el.children;
+    rk.textContent = r.rank ? r.rank : "–";
+    nm.replaceChildren(h("b", {}, r.project.title), h("small", {}, [r.project.team, r.project.dept].filter(Boolean).join(" - ")));
+    track.firstChild.style.width = (r.pct == null ? 0 : r.pct) + "%";
+    if (r.cents != null) countUp(sc, r.avg, 2, 700); else sc.textContent = "–";
+    st.replaceChildren(stBadge(r));
     el.title = r.n + " กรรมการ" + (r.tie ? " · คะแนนเท่ากัน" : "") + (cat.returnMax != null && r.n ? " · " + (r.status === "pass" ? "ผ่านเกณฑ์" : "ส่งกลับต้นสังกัด") : "");
     if (S.flash === r.id) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     // threshold line (Kaizen)
-    let th = el.querySelector(".thr");
-    if (cat.returnMax != null && !th) { th = h("div", { class: "thr" }); el.children[1].lastChild.style.position = "relative"; el.children[1].lastChild.append(th); }
+    let th = track.querySelector(".thr");
+    if (cat.returnMax != null && !th) { th = h("div", { class: "thr" }); track.append(th); }
     if (th) th.style.left = (cat.returnMax / ag.maxTotal * 100) + "%";
   });
   S.flash = null;
   /* podium */
   const pod = $("#pod"), top = scored.filter((r) => r.rank <= 3).slice(0, 3);
-  const order = [top.find((r) => r.rank === 2), top.find((r) => r.rank === 1), top.find((r) => r.rank === 3)];
-  const colors = ["var(--silver)", "var(--gold)", "var(--bronze)"], hs = [110, 160, 80], nums = [2, 1, 3];
-  if (!pod.children.length) pod.replaceChildren(...[0, 1, 2].map((i) => h("div", { class: "pod" }, h("div", { class: "t" }), h("div", { class: "s" }), h("div", { class: "blk" }))));
+  const order = [top.find((r) => r.rank === 2), top.find((r) => r.rank === 1), top.find((r) => r.rank === 3)], hs = [64, 104, 64], nums = [2, 1, 3];
+  if (!pod.children.length) pod.replaceChildren(...[0, 1, 2].map((i) => h("div", { class: "pod p" + nums[i] }, h("img", { class: "tro", src: TRO[i], alt: "", draggable: "false" }), h("div", { class: "blk" }), h("div", { class: "t" }), h("div", { class: "s" }))));
   [0, 1, 2].forEach((i) => {
     const p = pod.children[i], r = order[i];
-    p.firstChild.textContent = r ? r.project.title : ""; p.children[1].textContent = r ? fmt(r.cents) : "";
-    const b = p.lastChild; b.style.background = colors[i]; b.textContent = r ? nums[i] : ""; b.style.height = r ? hs[i] + "px" : "0px";
+    p.classList.toggle("none", !r);
+    p.querySelector(".t").textContent = r ? r.project.title : "–"; p.querySelector(".s").textContent = r ? fmt(r.cents) : "";
+    const b = p.querySelector(".blk"); b.textContent = nums[i]; b.style.height = hs[i] + "px";
   });
-  /* radar */
+  updDonut(rows, cat);
+  drawTrend(cat);
   drawRadar(ag);
   drawHeat(ag, js);
+}
+function updDonut(rows, cat) {
+  const total = rows.length, thr = cat.returnMax != null;
+  const a = thr ? rows.filter((r) => r.status === "pass").length : rows.filter((r) => r.n > 0).length;
+  const b = thr ? rows.filter((r) => r.status === "return").length : 0;
+  const vals = [a, b, total - a - b], labels = thr ? ["ผ่านเกณฑ์", "ไม่ผ่านเกณฑ์", "รอพิจารณา"] : ["ให้คะแนนแล้ว", null, "รอคะแนน"];
+  const pc = vals.map((v) => (total ? Math.round(v / total * 100) : 0));
+  const diff = total ? 100 - pc.reduce((x, y) => x + y, 0) : 0; if (diff) pc[pc.indexOf(Math.max(...pc))] += diff;
+  const gap = vals.filter((v) => v > 0).length > 1 ? 3 : 0; let acc = 0;
+  vals.forEach((v, i) => { const len = total ? v / total * DC : 0, d = Math.max(0, len - gap); D.seg[i].style.strokeDasharray = d + " " + (DC - d); D.seg[i].style.strokeDashoffset = -(acc + gap / 2); acc += len; });
+  D.dpct.textContent = total ? pc[0] + "%" : "–"; D.dpct.setAttribute("class", "dp" + (pc[0] >= 100 ? " sm" : "")); D.dlbl.textContent = labels[0];
+  $("#dleg").replaceChildren(...[0, 1, 2].filter((i) => labels[i]).map((i) => h("li", {}, h("i", { class: "ld s" + i }), h("span", {}, labels[i]), h("b", {}, pc[i] + "%"))));
+}
+function drawTrend(cat) {
+  const host = $("#trend"), W = 640, Hh = 214, L = 44, Rr = 618, T = 38, B = 166;
+  const maxC = Math.max(1, ...cat.criteria.map((c) => c.max || 5)), yOf = (v) => B - (v / maxC) * (B - T);
+  const ents = [];
+  for (const jd of Object.values(judgesNow())) for (const p of projectsNow()) { const e = jd && jd.entries && jd.entries[p.id]; if (!e) continue; const t = A.entryTotal(cat.criteria, e.s); if (t != null) ents.push({ ts: e.ts || 0, v: t / cat.criteria.length }); }
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const pts = [...Array(6)].map((_, i) => {
+    const d = new Date(d0); d.setDate(d.getDate() - (5 - i)); const end = new Date(d); end.setDate(end.getDate() + 1);
+    const es = ents.filter((x) => x.ts < end.getTime());
+    return { d, n: es.length, v: es.length ? es.reduce((s, x) => s + x.v, 0) / es.length : null };
+  });
+  pts.forEach((p, i) => (p.x = L + 28 + i * ((Rr - L - 56) / 5)));
+  const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": "แนวโน้มคะแนนเฉลี่ยต่อเกณฑ์ย้อนหลัง 6 วัน" });
+  const defs = svgEl("defs", {}); const g = svgEl("linearGradient", { id: "tg", x1: 0, y1: 0, x2: 0, y2: 1 });
+  g.append(svgEl("stop", { offset: 0, style: "stop-color:var(--s1);stop-opacity:.28" }), svgEl("stop", { offset: 1, style: "stop-color:var(--s1);stop-opacity:0" })); defs.append(g); svg.append(defs);
+  for (let k = 0; k <= maxC; k++) { svg.append(svgEl("line", { x1: L, x2: Rr, y1: yOf(k), y2: yOf(k), stroke: "var(--grid)", "stroke-width": 1 })); svg.append(svgEl("text", { x: L - 12, y: yOf(k) + 4.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 13 }, k)); }
+  pts.forEach((p) => svg.append(svgEl("text", { x: p.x, y: Hh - 12, "text-anchor": "middle", fill: "var(--ink2)", "font-size": 13 }, p.d.getDate() + " " + TH_MON[p.d.getMonth()])));
+  const have = pts.filter((p) => p.v != null);
+  if (!have.length) svg.append(svgEl("text", { x: (L + Rr) / 2, y: (T + B) / 2, "text-anchor": "middle", fill: "var(--ink2)", "font-size": 15 }, "ยังไม่มีคะแนนใน 6 วันที่ผ่านมา"));
+  else {
+    const path = have.map((p, i) => (i ? "L" : "M") + p.x.toFixed(1) + " " + yOf(p.v).toFixed(1)).join(" ");
+    svg.append(svgEl("path", { d: path + " L" + have[have.length - 1].x + " " + B + " L" + have[0].x + " " + B + " Z", fill: "url(#tg)" }));
+    svg.append(svgEl("path", { d: path, fill: "none", stroke: "var(--s1)", "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    have.forEach((p) => { const c = svgEl("circle", { cx: p.x, cy: yOf(p.v), r: 5, fill: "var(--surface)", stroke: "var(--s1)", "stroke-width": 2.6 }); tipOn(c, p.d.getDate() + " " + TH_MON[p.d.getMonth()] + ": เฉลี่ย " + p.v.toFixed(2) + " / " + maxC + " (สะสม " + p.n + " ใบคะแนน)"); svg.append(c); });
+    const lp = have[have.length - 1], bx = Math.min(Rr - 52, lp.x - 26), by = yOf(lp.v) - 40;
+    svg.append(svgEl("rect", { x: bx, y: by, width: 52, height: 26, rx: 8, fill: "var(--s1)" }), svgEl("path", { d: "M" + (lp.x - 6) + " " + (by + 26) + "L" + lp.x + " " + (by + 33) + "L" + (lp.x + 6) + " " + (by + 26) + "Z", fill: "var(--s1)" }),
+      svgEl("text", { x: bx + 26, y: by + 18, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 700 }, lp.v.toFixed(2)));
+  }
+  host.replaceChildren(svg);
 }
 function drawRadar(ag) {
   const cat = catDef(), c = cat.criteria, host = $("#rad");
@@ -1293,7 +1571,7 @@ function startDemo() {
     const q = queue.shift(); if (!q) { clearInterval(simTimer); return; }
     const [pid, jid] = q, pi = +pid.slice(4), s = {};
     cat.criteria.forEach((c) => (s[c.id] = Math.max(1, Math.min(c.max, Math.round(c.max * (bias[pi] + (Math.random() - 0.5) * 0.35))))));
-    S.demoData.judges[jid].entries[pid] = { s, ts: Date.now() }; S.flash = pid;
+    const back = Math.floor((queue.length / (projects.length * 5)) * 5.99); S.demoData.judges[jid].entries[pid] = { s, ts: Date.now() - back * 864e5 }; S.flash = pid;
     S.names[jid] = "กรรมการ " + (+jid.slice(2) + 1); render(true);
   }, 1100);
   tabsReset(); render();
@@ -1354,7 +1632,7 @@ function viewScoreForm(m) {
     locked ? h("div", { class: "note" }, "🔒 ปิดรับคะแนนรอบนี้แล้ว แก้ไขไม่ได้") : null,
     ...cat.criteria.map((c, ci) => {
       const sc = h("div", { class: "scale" });
-      for (let v = 1; v <= c.max; v++) sc.append(h("button", { "aria-pressed": s[c.id] === v, disabled: locked, onclick: (e) => { s[c.id] = v; sc.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === v)); upd(); } }, v));
+      for (let v = 1; v <= c.max; v++) sc.append(h("button", { "aria-pressed": String(s[c.id] === v), disabled: locked, onclick: (e) => { s[c.id] = v; sc.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === v)); upd(); } }, v));
       return h("div", { class: "crit" }, h("div", { class: "cn" }, (ci + 1) + ". " + c.name + "  (เต็ม " + c.max + ")"), h("div", { class: "cd" }, c.desc || ""), sc);
     }),
     h("label", { class: "fl" }, "หมายเหตุ/ข้อเสนอแนะ (ไม่บังคับ)"), h("textarea", { oninput: (e) => (note = e.target.value), disabled: locked }, note),
@@ -1471,6 +1749,11 @@ function exportSummary() {
   const cat = catDef(), ag = agg();
   dl(S.cat + "_" + S.year + "_summary.csv", [["อันดับ", "ผลงาน", "ทีม", "แผนก", "จำนวนกรรมการ", "คะแนนเฉลี่ย (เต็ม " + ag.maxTotal + ")", ...cat.criteria.map((c) => c.name + " (เฉลี่ย)"), "สถานะ"],
     ...ag.rows.map((r) => [r.rank || "", r.project.title, r.project.team || "", r.project.dept || "", r.n, fmt(r.cents), ...r.crit.map((c) => fmt(c.cents)), r.status])]);
+}
+async function clearTrial() {
+  const ids = realProjectsNow().map((p) => p.id);
+  if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return;
+  try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); }
 }
 function exportRaw() {
   const cat = catDef(), P = projectsNow(), rows = [["กรรมการ", "ผลงาน", "ทีม", ...cat.criteria.map((c) => c.name), "รวม", "หมายเหตุ", "เวลา"]];

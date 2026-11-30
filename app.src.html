@@ -121,14 +121,32 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header class="hero">
-  <h1>KAIZEN <span>&amp;</span> HACKATHON AWARDS</h1>
-  <div class="sub">ระบบประเมินผลงานพนักงาน · คำนวณคะแนนอัตโนมัติ · อัปเดตแบบเรียลไทม์</div>
+  <svg class="hero-art" viewBox="0 0 1600 230" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="hg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5a72" stop-opacity="0"/><stop offset=".6" stop-color="#ff5a72" stop-opacity=".45"/><stop offset="1" stop-color="#ff9aa9" stop-opacity=".3"/></linearGradient>
+    </defs>
+    <path d="M520 230C800 236 1090 190 1600 52V132C1180 232 880 250 520 230Z" fill="url(#hg2)"/>
+    <path d="M820 230C1060 214 1330 150 1600 66V92C1340 176 1090 238 820 230Z" fill="#fff" fill-opacity=".1"/>
+    <path d="M300 236C700 222 1100 170 1600 26" fill="none" stroke="url(#hg1)" stroke-width="2.2"/>
+    <path d="M560 238C900 234 1240 180 1600 78" fill="none" stroke="url(#hg1)" stroke-width="1.4"/>
+    <path class="edge" d="M0 230V226C500 228 900 220 1180 196C1380 180 1500 134 1600 82V230Z"/>
+    <path d="M1180 196C1380 180 1500 134 1600 82" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.4"/>
+  </svg>
+  <div class="brandrow">
+    <span class="logo" aria-hidden="true"></span>
+    <div class="brandtxt">
+      <h1>KAIZEN <span>&amp;</span> HACKATHON <b>AWARDS</b></h1>
+      <div class="sub">ร่วมประเมินผลงานนวัตกรรม สร้างสรรค์พัฒนาองค์กรสู่อนาคต</div>
+    </div>
+    <span class="role"><i class="live"></i><span id="rolelbl">กำลังเชื่อมต่อ…</span></span>
+  </div>
   <div class="bar">
-    <select class="sel" id="year" aria-label="ปี"></select>
+    <label class="yearwrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><select class="sel" id="year" aria-label="ปี"></select></label>
     <button class="pill" data-cat="KAIZEN" aria-pressed="true">KAIZEN</button>
     <button class="pill" data-cat="HACKATHON" aria-pressed="false">HACKATHON</button>
-    <button class="pill" id="theme" aria-label="สลับธีม">◐ ธีม</button>
-    <span class="role"><i class="live"></i><span id="rolelbl">กำลังเชื่อมต่อ…</span></span>
+    <button class="pill" id="theme" aria-label="สลับธีม"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span>ธีม</span></button>
+    <!--SIGNOUT-->
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
 </header>
@@ -156,6 +174,31 @@ const h = (tag, attrs, ...kids) => {
 };
 const fmt = (c) => (c == null ? "–" : (c / 100).toFixed(2));
 const NOW_YEAR = new Date().getFullYear();
+/* ไอคอนเส้น (static SVG ภายในโค้ด ไม่รับข้อมูลภายนอก) */
+const IC = {
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 13v4M8 20h8M10 17h4"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  users: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.2c2.8-.4 5 1.3 5 4.3"/>',
+  team: '<circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M6.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path d="M1.8 17.5c.2-2 1.5-3.3 3.7-3.5M22.2 17.5c-.2-2-1.5-3.3-3.7-3.5"/>',
+  chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  star: '<path fill="currentColor" d="m12 3.4 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"/>',
+  percent: '<path d="M18 5 6 19"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+  check: '<circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="m7.8 12.3 3 3 5.6-6" stroke="#fff" stroke-width="2.2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  trend: '<path d="m3.5 17 5-5.5 4 3.5 7.5-8.5"/><path d="M15 6.5h5V11"/>'
+};
+function ico(name, size = 18) {
+  const s = document.createElement("span"); s.className = "ico";
+  s.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[name] + "</svg>";
+  return s;
+}
 
 /* ---------- state ---------- */
 const S = {
@@ -260,11 +303,11 @@ function render(soft) {
   if (ysel.dataset.k !== ys.join()) { ysel.replaceChildren(...ys.map((y) => h("option", { value: y }, "ปี " + y))); ysel.dataset.k = ys.join(); }
   ysel.value = S.year;
   document.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
-  $("#rolelbl").textContent = { admin: "ผู้ดูแลระบบ · Realtime", judge: "ผู้ให้คะแนน", viewer: "ดูอย่างเดียว", none: "ออฟไลน์", loading: "กำลังเชื่อมต่อ…" }[S.role] + (S.demo ? " · โหมดสาธิต" : "");
-  const tabs = S.role === "admin" || S.demo ? [["dash", "📊 Dashboard"], ["reveal", "🏆 ประกาศผล"], ["score", "📝 ให้คะแนน"], ["projects", "📁 ผลงาน"], ["criteria", "⚙️ เกณฑ์"], ["judges", "👥 กรรมการ"], ["archive", "🗄️ ประวัติ"]] : [["score", "📝 ให้คะแนน"], ["archive", "🗄️ ผลปีก่อน"]];
+  $("#rolelbl").textContent = { admin: "ผู้ดูแลระบบ - Realtime", judge: "ผู้ให้คะแนน", viewer: "ดูอย่างเดียว", none: "ออฟไลน์", loading: "กำลังเชื่อมต่อ…" }[S.role] + (S.demo ? " · โหมดสาธิต" : "");
+  const tabs = S.role === "admin" || S.demo ? [["dash", "Dashboard", "home"], ["reveal", "ประกาศผล", "trophy"], ["score", "ให้คะแนน", "doc"], ["projects", "ผลงาน", "image"], ["criteria", "เกณฑ์", "gear"], ["judges", "กรรมการ", "users"], ["archive", "ประวัติ", "chart"]] : [["score", "ให้คะแนน", "doc"], ["archive", "ผลปีก่อน", "chart"]];
   const tv = $("#tabs");
   if (tv.dataset.k !== tabs.join() + S.tab) {
-    tv.replaceChildren(...tabs.map(([k, l]) => h("button", { class: "tab", role: "tab", "aria-selected": S.tab === k, onclick: () => { if (k === "reveal") return startReveal(); S.tab = k; S.scoring = null; render(); } }, l)));
+    tv.replaceChildren(...tabs.map(([k, l, ic]) => h("button", { class: "tab", role: "tab", "aria-selected": String(S.tab === k), onclick: () => { if (k === "reveal") return startReveal(); S.tab = k; S.scoring = null; render(); } }, ico(ic, 18), h("span", {}, l))));
     tv.dataset.k = tabs.join() + S.tab;
   }
   const m = $("#main");
@@ -280,36 +323,74 @@ function render(soft) {
 
 /* ================= DASHBOARD ================= */
 let D = {}, simTimer = null;
+const TH_MON = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+const TRO = ["assets/trophy-silver.webp", "assets/trophy.webp", "assets/trophy-bronze.webp"];
+const DR = 54, DC = 2 * Math.PI * DR, SVGNS = "http://www.w3.org/2000/svg";
+const svgEl = (t, a, txt) => { const e = document.createElementNS(SVGNS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
 function viewDash(m) {
   D = {};
-  const kp = (id, label) => h("div", { class: "kpi" }, h("div", { class: "v", id }, "0"), h("div", { class: "l" }, label));
+  const kp = (id, label, cls, icon) => h("div", { class: "kpi " + cls }, h("span", { class: "ki" }, ico(icon, 26)), h("div", { class: "kt" }, h("div", { class: "v", id }, "0"), h("div", { class: "l" }, label)), h("span", { class: "kb", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i")));
+  const CF = [[7, 24, "#e0203d", 7, 20], [16, 62, "#6d4aff", 6, 45], [29, 14, "#ffb020", 5, 10], [45, 7, "#e0203d", 6, 60], [60, 26, "#3b82f6", 5, 30], [71, 10, "#ffb020", 6, 15], [83, 33, "#e0203d", 6, 50], [91, 17, "#6d4aff", 7, 25], [94, 58, "#ffb020", 5, 40], [5, 74, "#3b82f6", 6, 35], [24, 38, "#ffb020", 4, 0], [77, 57, "#e0203d", 4, 0]];
+  /* โดนัท */
+  const dsvg = svgEl("svg", { viewBox: "0 0 140 140", class: "donut", role: "img", "aria-label": "สัดส่วนสถานะผลงาน" });
+  dsvg.append(svgEl("circle", { cx: 70, cy: 70, r: DR, fill: "none", "stroke-width": 15, class: "dbg" }));
+  D.seg = [0, 1, 2].map((i) => { const c = svgEl("circle", { cx: 70, cy: 70, r: DR, fill: "none", "stroke-width": 15, class: "ds s" + i, transform: "rotate(-90 70 70)" }); dsvg.append(c); return c; });
+  D.dpct = svgEl("text", { x: 70, y: 77, "text-anchor": "middle", class: "dp" }); D.dlbl = svgEl("text", { x: 70, y: 96, "text-anchor": "middle", class: "dl" });
+  dsvg.append(D.dpct, D.dlbl);
   m.replaceChildren(
-    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด"), kp("k2", "กรรมการที่ให้คะแนนแล้ว"), kp("k3", "ใบคะแนนที่ส่งแล้ว"), kp("k4", "คะแนนเฉลี่ย (%)"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ → ฝ่ายบริหาร" : "ผลงานที่ได้คะแนนแล้ว")),
-    S.demo ? h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
-      h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต")) :
-      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: startDemo }, "▶ ลองโหมดสาธิต (ข้อมูลจำลอง + แอนิเมชัน)")),
-    h("div", { class: "grid g2" },
-      h("div", { class: "card", style: "grid-column:1/-1" }, h("h2", {}, "อันดับคะแนน (Live)"), h("p", { class: "hint", id: "lbhint" }), h("div", { class: "lb", id: "lb" })),
-      h("div", { class: "card" }, h("h2", {}, "โพเดียม Top 3"), h("div", { class: "podium", id: "pod" })),
+    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด", "c-red", "trophy"), kp("k2", "กรรมการที่ให้คะแนนแล้ว", "c-blue", "users"), kp("k3", "คะแนนเฉลี่ย (จาก 5)", "c-green", "star"), kp("k4", "คะแนนเฉลี่ย (%)", "c-purple", "percent"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ - ผ่านบริหาร" : "ผลงานที่ได้คะแนนแล้ว", "c-orange", "team")),
+    ...(S.demo ? [h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
+      h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต"))] : []),
+    h("div", { class: "dgrid" },
+      h("div", { class: "card lbcard" },
+        h("div", { class: "lbtools" },
+          h("span", { class: "chip-a" }, h("i", { class: "dotr" }), "อันดับคะแนน (Live)"),
+          S.demo ? null : h("button", { class: "tbtn", onclick: exportSummary }, "CSV สรุปผล"),
+          S.demo ? null : h("button", { class: "tbtn", onclick: exportRaw }, "CSV คะแนนรายใบ"),
+          S.demo ? null : h("button", { class: "tbtn danger", onclick: clearTrial }, ico("trash", 16), "ล้างคะแนนทดลอง"),
+          S.demo ? null : h("button", { class: "tbtn ghost", onclick: startDemo, title: "ข้อมูลจำลอง + แอนิเมชัน" }, "▶ โหมดสาธิต")),
+        h("p", { class: "hint lbhint" }, ico("refresh", 15), h("span", { id: "lbhint" })),
+        h("div", { class: "lbhead" }, h("span", {}, "อันดับ"), h("span", {}, "ชื่อผลงาน"), h("span", { class: "c" }, "คะแนน"), h("span", {}, "คะแนนรวม"), h("span", { class: "c" }, "สถานะ")),
+        h("div", { class: "lbscroll" }, h("div", { class: "lb", id: "lb" }))),
+      h("div", { class: "card top3" }, ...CF.map(([x, y, c, s, r], i) => h("i", { class: "cf", style: "left:" + x + "%;top:" + y + "%;width:" + s + "px;height:" + s + "px;background:" + c + ";--r:" + r + "deg;animation-delay:" + (i % 6) * 0.45 + "s" })),
+        h("div", { class: "t3h" }, h("img", { src: "assets/trophy.webp", alt: "", draggable: "false" }), h("h2", {}, "Top 3")),
+        h("div", { class: "podium", id: "pod" }))),
+    h("div", { class: "dgrid3" },
+      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("chart", 20), "สถิติภาพรวม"), h("div", { class: "donutrow" }, dsvg, h("ul", { class: "dleg", id: "dleg" }))),
+      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("trend", 20), "แนวโน้มคะแนนเฉลี่ย"), h("div", { class: "trend", id: "trend" })),
+      h("div", { class: "card tipcard" },
+        h("div", { class: "tipbody" }, h("h2", { class: "h2i" }, h("span", { class: "bulb" }, ico("bulb", 24)), "เคล็ดลับการประเมิน"),
+          h("p", {}, "ร่วมเป็นส่วนหนึ่งในการผลักดันนวัตกรรมและความคิดสร้างสรรค์ขององค์กร"),
+          h("button", { class: "tipbtn", onclick: () => { S.tab = "criteria"; S.scoring = null; render(); } }, "ดูรายละเอียด →")),
+        h("img", { class: "tipimg", src: "assets/trophy-pink.webp", alt: "", draggable: "false" }))),
+    h("div", { class: "grid g2", style: "margin-top:16px" },
       h("div", { class: "card" }, h("h2", {}, "จุดแข็ง–จุดอ่อนรายเกณฑ์"), h("p", { class: "hint", id: "radhint" }, "คลิกผลงานในอันดับเพื่อเทียบกับค่าเฉลี่ยทุกผลงาน"), h("div", { id: "rad" })),
-      h("div", { class: "card", style: "grid-column:1/-1;overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
+      h("div", { class: "card", style: "overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
     ));
   updateDash();
 }
+const stBadge = (r) => {
+  const t = { pass: ["ok", "check", "ผ่านเกณฑ์"], return: ["no", "undo", "ส่งกลับ"], scored: ["sc", "star", "มีคะแนนแล้ว"], pending: ["wait", "clock", "รอพิจารณา"] }[r.status] || ["wait", "clock", "รอพิจารณา"];
+  return h("span", { class: "sbadge " + t[0] }, ico(t[1], 15), t[2]);
+};
 function updateDash() {
   const cat = catDef(), ag = agg(), js = Object.entries(judgesNow()), rows = ag.rows, scored = ag.scored;
   const slots = projectsNow().length * Math.max(1, Math.max(js.length, cycCfg().expected || 0));
   const sheets = rows.reduce((a, r) => a + r.n, 0);
   const jActive = js.filter(([, jd]) => Object.keys((jd && jd.entries) || {}).some((pid) => projectsNow().some((p) => p.id === pid))).length;
   const avgPct = scored.length ? scored.reduce((a, r) => a + r.pct, 0) / scored.length : 0;
+  const maxC = Math.max(1, ...cat.criteria.map((c) => c.max || 5));
+  const avgCrit = scored.length ? scored.reduce((a, r) => a + r.cents / 100 / cat.criteria.length, 0) / scored.length : 0;
   countUp($("#k1"), projectsNow().length); countUp($("#k2"), jActive);
-  countUp($("#k3"), sheets); countUp($("#k4"), avgPct, 1);
+  countUp($("#k3"), avgCrit, 2); countUp($("#k4"), avgPct, 1);
   countUp($("#k5"), cat.returnMax == null ? scored.length : rows.filter((r) => r.status === "pass").length);
-  $("#k3").nextSibling.textContent = "ใบคะแนนที่ส่งแล้ว" + (slots ? " (จาก " + slots + ")" : "");
+  $("#k3").nextSibling.textContent = "คะแนนเฉลี่ย (จาก " + maxC + ")";
   /* leaderboard (FLIP via transform) */
-  const lb = $("#lb"), ROW = 46, shown = rows.slice(0, 30);
+  const lb = $("#lb"), ROW = 52, shown = rows.slice(0, 30);
   lb.style.height = shown.length * ROW + 4 + "px";
-  $("#lbhint").textContent = cat.returnMax == null ? "เรียงจากคะแนนเฉลี่ยสูงสุด (เต็ม " + ag.maxTotal + ")" : "เต็ม " + ag.maxTotal + " · เส้นประแดง = เกณฑ์ " + cat.returnMax.toFixed(2) + " (เฉลี่ย ≤ " + cat.returnMax.toFixed(2) + " ส่งกลับ, ≥ " + (cat.returnMax + 0.01).toFixed(2) + " ส่งฝ่ายบริหาร)";
+  const last = Math.max(0, ...rows.map((r) => r.lastTs || 0)), when = last ? new Date(last) : new Date();
+  const hintTxt = cat.returnMax == null ? "เรียงจากคะแนนเฉลี่ยสูงสุด (เต็ม " + ag.maxTotal + ")" : "เต็ม " + ag.maxTotal + " · เส้นประแดง = เกณฑ์ " + cat.returnMax.toFixed(2) + " (เฉลี่ย ≤ " + cat.returnMax.toFixed(2) + " ส่งกลับ, ≥ " + (cat.returnMax + 0.01).toFixed(2) + " ส่งฝ่ายบริหาร)";
+  $("#lbhint").textContent = "อัปเดตล่าสุด : " + when.toLocaleDateString("th-TH", { day: "2-digit", month: "2-digit", year: "numeric" }) + " เวลา " + when.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false }) + " น. | ใบคะแนน " + sheets + (slots ? " / " + slots : "") + " | " + hintTxt;
   if (!shown.length) { lb.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีผลงานในหมวดนี้")); }
   else if (lb.firstChild && lb.firstChild.classList && lb.firstChild.classList.contains("empty")) lb.replaceChildren();
   D.rows = D.rows || {};
@@ -318,37 +399,82 @@ function updateDash() {
   shown.forEach((r, i) => {
     let el = D.rows[r.id];
     if (!el) {
-      el = h("div", { class: "lbrow", onclick: () => { S.sel = r.id; updateDash(); } }, h("div", { class: "rk" }), h("div", {}, h("div", { class: "nm" }), h("div", { class: "track" }, h("div", { class: "fill" }))), h("div", { class: "sc" }));
+      el = h("div", { class: "lbrow", onclick: () => { S.sel = r.id; updateDash(); } }, h("div", { class: "rk" }), h("div", { class: "nm" }), h("div", { class: "sc" }), h("div", { class: "track" }, h("div", { class: "fill" })), h("div", { class: "st" }));
       el.style.transform = "translateY(" + shown.length * ROW + "px)"; lb.append(el); D.rows[r.id] = el; el.dataset.v = "0";
       requestAnimationFrame(() => requestAnimationFrame(() => (el.style.transform = "translateY(" + (+el.dataset.i) * ROW + "px)")));
     } else el.style.transform = "translateY(" + i * ROW + "px)";
     el.dataset.i = i;
     el.className = "lbrow" + (r.rank && r.rank <= 3 ? " r" + r.rank : "") + (S.sel === r.id ? " sel" : "");
-    el.firstChild.textContent = r.rank ? r.rank : "–";
-    const nm = el.children[1].firstChild; nm.replaceChildren(r.project.title, h("small", {}, [r.project.team, r.project.dept].filter(Boolean).join(" · ")));
-    el.children[1].lastChild.firstChild.style.width = (r.pct == null ? 0 : r.pct) + "%";
-    const sc = el.lastChild; if (r.cents != null) countUp(sc, r.avg, 2, 700); else sc.textContent = "–";
+    const [rk, nm, sc, track, st] = el.children;
+    rk.textContent = r.rank ? r.rank : "–";
+    nm.replaceChildren(h("b", {}, r.project.title), h("small", {}, [r.project.team, r.project.dept].filter(Boolean).join(" - ")));
+    track.firstChild.style.width = (r.pct == null ? 0 : r.pct) + "%";
+    if (r.cents != null) countUp(sc, r.avg, 2, 700); else sc.textContent = "–";
+    st.replaceChildren(stBadge(r));
     el.title = r.n + " กรรมการ" + (r.tie ? " · คะแนนเท่ากัน" : "") + (cat.returnMax != null && r.n ? " · " + (r.status === "pass" ? "ผ่านเกณฑ์" : "ส่งกลับต้นสังกัด") : "");
     if (S.flash === r.id) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     // threshold line (Kaizen)
-    let th = el.querySelector(".thr");
-    if (cat.returnMax != null && !th) { th = h("div", { class: "thr" }); el.children[1].lastChild.style.position = "relative"; el.children[1].lastChild.append(th); }
+    let th = track.querySelector(".thr");
+    if (cat.returnMax != null && !th) { th = h("div", { class: "thr" }); track.append(th); }
     if (th) th.style.left = (cat.returnMax / ag.maxTotal * 100) + "%";
   });
   S.flash = null;
   /* podium */
   const pod = $("#pod"), top = scored.filter((r) => r.rank <= 3).slice(0, 3);
-  const order = [top.find((r) => r.rank === 2), top.find((r) => r.rank === 1), top.find((r) => r.rank === 3)];
-  const colors = ["var(--silver)", "var(--gold)", "var(--bronze)"], hs = [110, 160, 80], nums = [2, 1, 3];
-  if (!pod.children.length) pod.replaceChildren(...[0, 1, 2].map((i) => h("div", { class: "pod" }, h("div", { class: "t" }), h("div", { class: "s" }), h("div", { class: "blk" }))));
+  const order = [top.find((r) => r.rank === 2), top.find((r) => r.rank === 1), top.find((r) => r.rank === 3)], hs = [64, 104, 64], nums = [2, 1, 3];
+  if (!pod.children.length) pod.replaceChildren(...[0, 1, 2].map((i) => h("div", { class: "pod p" + nums[i] }, h("img", { class: "tro", src: TRO[i], alt: "", draggable: "false" }), h("div", { class: "blk" }), h("div", { class: "t" }), h("div", { class: "s" }))));
   [0, 1, 2].forEach((i) => {
     const p = pod.children[i], r = order[i];
-    p.firstChild.textContent = r ? r.project.title : ""; p.children[1].textContent = r ? fmt(r.cents) : "";
-    const b = p.lastChild; b.style.background = colors[i]; b.textContent = r ? nums[i] : ""; b.style.height = r ? hs[i] + "px" : "0px";
+    p.classList.toggle("none", !r);
+    p.querySelector(".t").textContent = r ? r.project.title : "–"; p.querySelector(".s").textContent = r ? fmt(r.cents) : "";
+    const b = p.querySelector(".blk"); b.textContent = nums[i]; b.style.height = hs[i] + "px";
   });
-  /* radar */
+  updDonut(rows, cat);
+  drawTrend(cat);
   drawRadar(ag);
   drawHeat(ag, js);
+}
+function updDonut(rows, cat) {
+  const total = rows.length, thr = cat.returnMax != null;
+  const a = thr ? rows.filter((r) => r.status === "pass").length : rows.filter((r) => r.n > 0).length;
+  const b = thr ? rows.filter((r) => r.status === "return").length : 0;
+  const vals = [a, b, total - a - b], labels = thr ? ["ผ่านเกณฑ์", "ไม่ผ่านเกณฑ์", "รอพิจารณา"] : ["ให้คะแนนแล้ว", null, "รอคะแนน"];
+  const pc = vals.map((v) => (total ? Math.round(v / total * 100) : 0));
+  const diff = total ? 100 - pc.reduce((x, y) => x + y, 0) : 0; if (diff) pc[pc.indexOf(Math.max(...pc))] += diff;
+  const gap = vals.filter((v) => v > 0).length > 1 ? 3 : 0; let acc = 0;
+  vals.forEach((v, i) => { const len = total ? v / total * DC : 0, d = Math.max(0, len - gap); D.seg[i].style.strokeDasharray = d + " " + (DC - d); D.seg[i].style.strokeDashoffset = -(acc + gap / 2); acc += len; });
+  D.dpct.textContent = total ? pc[0] + "%" : "–"; D.dpct.setAttribute("class", "dp" + (pc[0] >= 100 ? " sm" : "")); D.dlbl.textContent = labels[0];
+  $("#dleg").replaceChildren(...[0, 1, 2].filter((i) => labels[i]).map((i) => h("li", {}, h("i", { class: "ld s" + i }), h("span", {}, labels[i]), h("b", {}, pc[i] + "%"))));
+}
+function drawTrend(cat) {
+  const host = $("#trend"), W = 640, Hh = 214, L = 44, Rr = 618, T = 38, B = 166;
+  const maxC = Math.max(1, ...cat.criteria.map((c) => c.max || 5)), yOf = (v) => B - (v / maxC) * (B - T);
+  const ents = [];
+  for (const jd of Object.values(judgesNow())) for (const p of projectsNow()) { const e = jd && jd.entries && jd.entries[p.id]; if (!e) continue; const t = A.entryTotal(cat.criteria, e.s); if (t != null) ents.push({ ts: e.ts || 0, v: t / cat.criteria.length }); }
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const pts = [...Array(6)].map((_, i) => {
+    const d = new Date(d0); d.setDate(d.getDate() - (5 - i)); const end = new Date(d); end.setDate(end.getDate() + 1);
+    const es = ents.filter((x) => x.ts < end.getTime());
+    return { d, n: es.length, v: es.length ? es.reduce((s, x) => s + x.v, 0) / es.length : null };
+  });
+  pts.forEach((p, i) => (p.x = L + 28 + i * ((Rr - L - 56) / 5)));
+  const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": "แนวโน้มคะแนนเฉลี่ยต่อเกณฑ์ย้อนหลัง 6 วัน" });
+  const defs = svgEl("defs", {}); const g = svgEl("linearGradient", { id: "tg", x1: 0, y1: 0, x2: 0, y2: 1 });
+  g.append(svgEl("stop", { offset: 0, style: "stop-color:var(--s1);stop-opacity:.28" }), svgEl("stop", { offset: 1, style: "stop-color:var(--s1);stop-opacity:0" })); defs.append(g); svg.append(defs);
+  for (let k = 0; k <= maxC; k++) { svg.append(svgEl("line", { x1: L, x2: Rr, y1: yOf(k), y2: yOf(k), stroke: "var(--grid)", "stroke-width": 1 })); svg.append(svgEl("text", { x: L - 12, y: yOf(k) + 4.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 13 }, k)); }
+  pts.forEach((p) => svg.append(svgEl("text", { x: p.x, y: Hh - 12, "text-anchor": "middle", fill: "var(--ink2)", "font-size": 13 }, p.d.getDate() + " " + TH_MON[p.d.getMonth()])));
+  const have = pts.filter((p) => p.v != null);
+  if (!have.length) svg.append(svgEl("text", { x: (L + Rr) / 2, y: (T + B) / 2, "text-anchor": "middle", fill: "var(--ink2)", "font-size": 15 }, "ยังไม่มีคะแนนใน 6 วันที่ผ่านมา"));
+  else {
+    const path = have.map((p, i) => (i ? "L" : "M") + p.x.toFixed(1) + " " + yOf(p.v).toFixed(1)).join(" ");
+    svg.append(svgEl("path", { d: path + " L" + have[have.length - 1].x + " " + B + " L" + have[0].x + " " + B + " Z", fill: "url(#tg)" }));
+    svg.append(svgEl("path", { d: path, fill: "none", stroke: "var(--s1)", "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    have.forEach((p) => { const c = svgEl("circle", { cx: p.x, cy: yOf(p.v), r: 5, fill: "var(--surface)", stroke: "var(--s1)", "stroke-width": 2.6 }); tipOn(c, p.d.getDate() + " " + TH_MON[p.d.getMonth()] + ": เฉลี่ย " + p.v.toFixed(2) + " / " + maxC + " (สะสม " + p.n + " ใบคะแนน)"); svg.append(c); });
+    const lp = have[have.length - 1], bx = Math.min(Rr - 52, lp.x - 26), by = yOf(lp.v) - 40;
+    svg.append(svgEl("rect", { x: bx, y: by, width: 52, height: 26, rx: 8, fill: "var(--s1)" }), svgEl("path", { d: "M" + (lp.x - 6) + " " + (by + 26) + "L" + lp.x + " " + (by + 33) + "L" + (lp.x + 6) + " " + (by + 26) + "Z", fill: "var(--s1)" }),
+      svgEl("text", { x: bx + 26, y: by + 18, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 700 }, lp.v.toFixed(2)));
+  }
+  host.replaceChildren(svg);
 }
 function drawRadar(ag) {
   const cat = catDef(), c = cat.criteria, host = $("#rad");
@@ -400,7 +526,7 @@ function startDemo() {
     const q = queue.shift(); if (!q) { clearInterval(simTimer); return; }
     const [pid, jid] = q, pi = +pid.slice(4), s = {};
     cat.criteria.forEach((c) => (s[c.id] = Math.max(1, Math.min(c.max, Math.round(c.max * (bias[pi] + (Math.random() - 0.5) * 0.35))))));
-    S.demoData.judges[jid].entries[pid] = { s, ts: Date.now() }; S.flash = pid;
+    const back = Math.floor((queue.length / (projects.length * 5)) * 5.99); S.demoData.judges[jid].entries[pid] = { s, ts: Date.now() - back * 864e5 }; S.flash = pid;
     S.names[jid] = "กรรมการ " + (+jid.slice(2) + 1); render(true);
   }, 1100);
   tabsReset(); render();
@@ -461,7 +587,7 @@ function viewScoreForm(m) {
     locked ? h("div", { class: "note" }, "🔒 ปิดรับคะแนนรอบนี้แล้ว แก้ไขไม่ได้") : null,
     ...cat.criteria.map((c, ci) => {
       const sc = h("div", { class: "scale" });
-      for (let v = 1; v <= c.max; v++) sc.append(h("button", { "aria-pressed": s[c.id] === v, disabled: locked, onclick: (e) => { s[c.id] = v; sc.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === v)); upd(); } }, v));
+      for (let v = 1; v <= c.max; v++) sc.append(h("button", { "aria-pressed": String(s[c.id] === v), disabled: locked, onclick: (e) => { s[c.id] = v; sc.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === v)); upd(); } }, v));
       return h("div", { class: "crit" }, h("div", { class: "cn" }, (ci + 1) + ". " + c.name + "  (เต็ม " + c.max + ")"), h("div", { class: "cd" }, c.desc || ""), sc);
     }),
     h("label", { class: "fl" }, "หมายเหตุ/ข้อเสนอแนะ (ไม่บังคับ)"), h("textarea", { oninput: (e) => (note = e.target.value), disabled: locked }, note),
