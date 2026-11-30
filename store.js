@@ -74,6 +74,7 @@ const Store = (() => {
       },
       async saveScore(pid, e) { ck(await sb.from("scores").upsert({ project_id: pid, judge_email: email, scores: e.s, note: e.note || null }, { onConflict: "project_id,judge_email" })); later("scores"); },
       async addProject(p) { ck(await sb.from("projects").insert({ year: p.year, category: p.type, title: p.title, team: p.team || null, dept: p.dept || null, month: p.month || null })); later("projects"); },
+      async clearScores(ids) { if (ids.length) ck(await sb.from("scores").delete().in("project_id", ids)); later("scores"); },
       async deleteProject(id) { ck(await sb.from("projects").delete().eq("id", id)); later("projects"); later("scores"); },
       async saveCategory(code, v) { ck(await sb.from("categories").update({ criteria: v.criteria, return_max: v.returnMax, updated_at: new Date().toISOString() }).eq("code", code)); later("config"); },
       async setCycle(year, cat, f) {
@@ -111,6 +112,7 @@ const Store = (() => {
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },
+      async clearScores(ids) { Object.values(D.scores).forEach((u) => ids.forEach((i) => delete u.entries[i])); emit("scores"); },
       async deleteProject(id) { D.projects = D.projects.filter((p) => p.id !== id); emit("projects"); },
       async saveCategory(code, v) { D.config.categories[code] = { ...(D.config.categories[code] || {}), ...v }; emit("config"); },
       async setCycle(y, c, f) { const k = keyOf(y, c); D.config.cycles[k] = { ...(D.config.cycles[k] || {}), ...f }; emit("config"); },

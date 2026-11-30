@@ -132,7 +132,7 @@ function exportRaw() {
 '''
 rep('\ninit();\n})();', extra + '\ninit();\n})();')
 rep('h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: startDemo }, "▶ ลองโหมดสาธิต (ข้อมูลจำลอง + แอนิเมชัน)")),',
-    'h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ")),')
+    'h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ"), h("button", { class: "btn", style: "color:#c0392b", onclick: async () => { const ids = realProjectsNow().map((p) => p.id); if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return; try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); } } }, "🗑 ล้างคะแนนทดสอบ")),')
 
 # category labels: DB gives Thai name as `thai`; keep English `label` from defaults (cats() merges)
 assert 'S.db' not in s and 'claude.use' not in s, "leftover"

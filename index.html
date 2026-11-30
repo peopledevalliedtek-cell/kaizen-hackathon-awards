@@ -306,6 +306,7 @@ const Store = (() => {
       },
       async saveScore(pid, e) { ck(await sb.from("scores").upsert({ project_id: pid, judge_email: email, scores: e.s, note: e.note || null }, { onConflict: "project_id,judge_email" })); later("scores"); },
       async addProject(p) { ck(await sb.from("projects").insert({ year: p.year, category: p.type, title: p.title, team: p.team || null, dept: p.dept || null, month: p.month || null })); later("projects"); },
+      async clearScores(ids) { if (ids.length) ck(await sb.from("scores").delete().in("project_id", ids)); later("scores"); },
       async deleteProject(id) { ck(await sb.from("projects").delete().eq("id", id)); later("projects"); later("scores"); },
       async saveCategory(code, v) { ck(await sb.from("categories").update({ criteria: v.criteria, return_max: v.returnMax, updated_at: new Date().toISOString() }).eq("code", code)); later("config"); },
       async setCycle(year, cat, f) {
@@ -343,6 +344,7 @@ const Store = (() => {
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },
+      async clearScores(ids) { Object.values(D.scores).forEach((u) => ids.forEach((i) => delete u.entries[i])); emit("scores"); },
       async deleteProject(id) { D.projects = D.projects.filter((p) => p.id !== id); emit("projects"); },
       async saveCategory(code, v) { D.config.categories[code] = { ...(D.config.categories[code] || {}), ...v }; emit("config"); },
       async setCycle(y, c, f) { const k = keyOf(y, c); D.config.cycles[k] = { ...(D.config.cycles[k] || {}), ...f }; emit("config"); },
@@ -526,7 +528,7 @@ function viewDash(m) {
     h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด"), kp("k2", "กรรมการที่ให้คะแนนแล้ว"), kp("k3", "ใบคะแนนที่ส่งแล้ว"), kp("k4", "คะแนนเฉลี่ย (%)"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ → ฝ่ายบริหาร" : "ผลงานที่ได้คะแนนแล้ว")),
     S.demo ? h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
       h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต")) :
-      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ")),
+      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ"), h("button", { class: "btn", style: "color:#c0392b", onclick: async () => { const ids = realProjectsNow().map((p) => p.id); if (!confirm("ล้างคะแนนทั้งหมดของ " + S.cat + " ปี " + S.year + " ?\nผลงานยังอยู่ แต่คะแนนทุกใบจะถูกลบและกู้คืนไม่ได้")) return; try { await Store.clearScores(ids); toast("ล้างคะแนนแล้ว"); } catch (e) { toast("ล้างไม่สำเร็จ: " + (e.message || e)); } } }, "🗑 ล้างคะแนนทดสอบ")),
     h("div", { class: "grid g2" },
       h("div", { class: "card", style: "grid-column:1/-1" }, h("h2", {}, "อันดับคะแนน (Live)"), h("p", { class: "hint", id: "lbhint" }), h("div", { class: "lb", id: "lb" })),
       h("div", { class: "card" }, h("h2", {}, "โพเดียม Top 3"), h("div", { class: "podium", id: "pod" })),
