@@ -115,6 +115,53 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .chip{border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:13px}
 .note{background:color-mix(in srgb,var(--warnfill) 18%,transparent);border-left:4px solid var(--warnfill);padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Login stage (ตามแบบ mockup) ===== */
+body.loginmode{background:#050b2a}
+body.loginmode header.hero{display:none}
+body.loginmode main{max-width:none;padding:0;margin:0;width:100%}
+.lstage{position:relative;container-type:inline-size;width:min(100vw,calc(100vh*1672/941));aspect-ratio:1672/941;margin:0 auto;background:url(assets/login-bg.jpg) center/100% 100% no-repeat;overflow:hidden;font-size:.96cqw}
+body.loginmode{display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+.lstage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lglow{position:absolute;left:50.4%;top:28.4%;width:31.4%;height:52.8%;border-radius:3.4cqw;pointer-events:none;animation:lglow 3.2s ease-in-out infinite alternate}
+@keyframes lglow{0%{box-shadow:0 0 1.4cqw .2cqw rgba(255,40,60,.55),0 0 4cqw rgba(255,40,60,.25)}100%{box-shadow:0 0 1.6cqw .3cqw rgba(60,150,255,.65),0 0 4.5cqw rgba(60,150,255,.3)}}
+.lsweep{position:absolute;left:51%;top:29%;width:30.4%;height:51.6%;border-radius:3cqw;overflow:hidden;pointer-events:none}
+.lsweep::after{content:"";position:absolute;top:-10%;bottom:-10%;width:18%;left:-30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:lsweep 5.5s ease-in-out infinite}
+@keyframes lsweep{0%,55%{left:-30%}100%{left:130%}}
+.lcard .ltitle,.lcard .lhint{display:none}
+.lstage .lf{position:absolute;left:52.6%;width:27%;box-sizing:border-box}
+.lstage .lf input{width:100%;height:100%;box-sizing:border-box;border:1px solid rgba(120,130,170,.25);border-radius:1.5cqw;background:#eceef6;color:#1a2140;font:inherit;font-size:1.05cqw;padding:0 4.6cqw 0 4.2cqw;outline:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.lstage .lf input:focus{border-color:#d4181f;box-shadow:0 0 0 .25cqw rgba(212,24,31,.25)}
+.lstage .lf .ic{position:absolute;left:1.5cqw;top:50%;transform:translateY(-50%);width:1.9cqw;height:1.9cqw;color:#1f2644;pointer-events:none}
+.lstage .lf .eye{position:absolute;right:1.2cqw;top:50%;transform:translateY(-50%);width:2.4cqw;height:2.4cqw;border:0;background:none;cursor:pointer;color:#1f2644;padding:0}
+.lstage .lf .ic svg,.lstage .lf .eye svg{width:100%;height:100%}
+.lstage .lb{position:absolute;left:52.5%;width:27.2%;border-radius:3.2cqw;font:inherit;font-weight:700;font-size:1.25cqw;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1.1cqw;box-sizing:border-box}
+.lstage .lb.go{color:#fff;border:0;background:linear-gradient(180deg,#e0262a,#b50f12);box-shadow:0 0 1.6cqw rgba(255,40,40,.6),inset 0 .15cqw .3cqw rgba(255,255,255,.45)}
+.lstage .lb.go .dot{width:2.8cqw;height:2.8cqw;border-radius:50%;background:#fff;color:#c4141a;display:flex;align-items:center;justify-content:center}
+.lstage .lb.go .dot svg{width:1.6cqw;height:1.6cqw}
+.lstage .lb.alt{color:#1f2644;background:#eceef6;border:1px solid rgba(60,70,110,.45)}
+.lstage .lb.alt svg{width:1.8cqw;height:1.8cqw}
+.lstage .lb:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+.lstage .lb:disabled{opacity:.6;cursor:wait}
+.lstage .lmsg{position:absolute;left:52.6%;top:78.3%;width:27%;margin:0;text-align:center;font-size:.95cqw;line-height:1.35;color:#fff;text-shadow:0 0 .6cqw #000,0 0 1.2cqw #000}
+.lstage .lmsg:empty{display:none}
+@media (max-width:860px){
+  body.loginmode{background:radial-gradient(120% 80% at 50% 0%,#14307a,#050b2a 70%)}
+  .lstage{width:100%;aspect-ratio:auto;min-height:100vh;background:none;display:flex;align-items:center;justify-content:center;font-size:16px;container-type:normal}
+  .lstage::before{content:"";position:absolute;inset:0;background:url(assets/login-bg.jpg) 22% center/cover no-repeat;opacity:.28}
+  .lglow,.lsweep{display:none}
+  .lcard{position:relative;width:min(92vw,420px);padding:24px 20px 20px;border-radius:22px;background:rgba(240,243,252,.96);box-shadow:0 0 28px rgba(60,150,255,.5),0 0 0 2px rgba(255,60,70,.55);display:flex;flex-direction:column;gap:10px}
+  .lcard .ltitle{display:block;margin:0;text-align:center;font-size:22px;color:#1a2140}
+  .lcard .lhint{display:block;margin:0 0 4px;text-align:center;font-size:13px;color:#4a5272}
+  .lstage .lf,.lstage .lb,.lstage .lmsg{position:relative;left:auto;top:auto;width:100%;height:auto!important}
+  .lstage .lf{height:48px!important}
+  .lstage .lf input{font-size:15px;border-radius:14px;padding:0 44px 0 44px}
+  .lstage .lf .ic{left:14px;width:20px;height:20px}.lstage .lf .eye{right:12px;width:24px;height:24px}
+  .lstage .lb{height:48px!important;font-size:16px;border-radius:26px;gap:10px}
+  .lstage .lb.go .dot{width:26px;height:26px}.lstage .lb.go .dot svg{width:15px;height:15px}.lstage .lb.alt svg{width:18px;height:18px}
+  .lstage .lmsg{font-size:13px;color:#b0171c;text-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.lglow,.lsweep::after{animation:none}}
 </style>
 </head>
 <body>

@@ -41,11 +41,24 @@ function showMsg(title, text) {
     S.email ? h("button", { class: "btn", onclick: () => Store.signOut() }, "ออกจากระบบ") : null));
 }
 function showLogin() {
+  document.body.classList.add("loginmode");
   $("#tabs").replaceChildren();
-  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท เช่น name@company.com", autocomplete: "username" });
-  const pw = h("input", { type: "password", placeholder: "รหัสผ่าน", autocomplete: "current-password", style: "margin-top:8px" });
-  const msg = h("p", { class: "hint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น — กรอกอีเมลและรหัสผ่าน หรือกดส่งลิงก์เข้าสู่ระบบทางอีเมล");
-  const okEmail = () => /^\\S+@\\S+\\.\\S+$/.test(em.value.trim());
+  const svg = {
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm2 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeoff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4.4-1"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>'
+  };
+  const ico = (cls, key) => { const e = h("span", { class: cls }); e.innerHTML = svg[key]; return e; };
+  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท", autocomplete: "username", "aria-label": "อีเมล" });
+  const pw = h("input", { type: "password", placeholder: "รหัสผ่าน", autocomplete: "current-password", "aria-label": "รหัสผ่าน" });
+  const eye = h("button", { type: "button", class: "eye", "aria-label": "แสดง/ซ่อนรหัสผ่าน" });
+  eye.innerHTML = svg.eyeoff;
+  eye.onclick = () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; eye.innerHTML = show ? svg.eye : svg.eyeoff; };
+  const msg = h("p", { class: "lmsg" });
+  const okEmail = () => em.value.trim().includes("@") && em.value.trim().includes(".");
   const loginPw = async () => {
     if (!okEmail()) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
     if (!pw.value) { msg.textContent = "กรุณากรอกรหัสผ่าน"; return; }
@@ -53,16 +66,42 @@ function showLogin() {
     try { await Store.signInPassword(em.value, pw.value); location.reload(); }
     catch (e) { msg.textContent = /invalid login/i.test(e.message || "") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e); btn.disabled = false; }
   };
-  pw.addEventListener("keydown", e => { if (e.key === "Enter") loginPw(); });
-  const btn = h("button", { class: "btn primary", onclick: loginPw }, "เข้าสู่ระบบ");
-  const link = h("button", { class: "btn", onclick: async () => {
+  pw.addEventListener("keydown", (e) => { if (e.key === "Enter") loginPw(); });
+  em.addEventListener("keydown", (e) => { if (e.key === "Enter") pw.focus(); });
+  const btn = h("button", { type: "button", class: "lb go", style: "top:63.9%;height:6.3%", onclick: loginPw });
+  btn.innerHTML = '<span class="dot">' + svg.arrow + "</span><span>เข้าสู่ระบบ</span>";
+  const link = h("button", { type: "button", class: "lb alt", style: "top:71.6%;height:5.8%", onclick: async () => {
     if (!okEmail()) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
     link.disabled = true; msg.textContent = "กำลังส่งลิงก์…";
-    try { await Store.signIn(em.value); msg.textContent = "ส่งลิงก์ไปที่ " + em.value.trim() + " แล้ว — เปิดอีเมลและกดลิงก์เพื่อเข้าสู่ระบบ (ตรวจโฟลเดอร์สแปมด้วย)"; }
+    try { await Store.signIn(em.value); msg.textContent = "ส่งลิงก์ไปที่ " + em.value.trim() + " แล้ว — เปิดอีเมลและกดลิงก์เพื่อเข้าสู่ระบบ"; }
     catch (e) { msg.textContent = "ส่งลิงก์ไม่สำเร็จ: " + (e.message || e); link.disabled = false; }
-  } }, "ส่งลิงก์ทางอีเมลแทน");
-  $("#main").replaceChildren(h("div", { class: "card", style: "max-width:460px;margin:30px auto" }, h("h2", {}, "เข้าสู่ระบบ"), msg, em, pw, h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" }, btn, link)));
+  } });
+  link.innerHTML = svg.plane + "<span>ส่งลิงก์ทางอีเมลแทน</span>";
+  const f1 = h("div", { class: "lf", style: "top:49.2%;height:5.9%" }, ico("ic", "mail"), em);
+  const f2 = h("div", { class: "lf", style: "top:56.3%;height:5.9%" }, ico("ic", "lock"), pw, eye);
+  const cv = h("canvas", { "aria-hidden": "true" });
+  const card = h("div", { class: "lcard", style: "display:contents" },
+    h("h2", { class: "ltitle" }, "เข้าสู่ระบบ"), h("p", { class: "lhint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น"), f1, f2, btn, link, msg);
+  if (matchMedia("(max-width:860px)").matches) card.style.display = "";
+  $("#main").replaceChildren(h("div", { class: "lstage" }, cv, h("div", { class: "lglow" }), h("div", { class: "lsweep" }), card));
   $("#rolelbl").textContent = "ยังไม่ได้เข้าสู่ระบบ";
+  // อนุภาคแสงลอย (เบา ๆ)
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !matchMedia("(max-width:860px)").matches) {
+    const c = cv.getContext("2d"); let W = 0, H = 0;
+    const fit = () => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; };
+    fit(); window.addEventListener("resize", fit);
+    const P = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.00008 + Math.random() * 0.00022, c: Math.random() < 0.5 ? "255,70,80" : "90,170,255", a: 0.25 + Math.random() * 0.5 }));
+    (function loop() {
+      if (!cv.isConnected) return;
+      c.clearRect(0, 0, W, H);
+      for (const p of P) {
+        p.y -= p.v * 16; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        c.beginPath(); c.fillStyle = "rgba(" + p.c + "," + p.a + ")"; c.shadowBlur = 8; c.shadowColor = "rgba(" + p.c + ",.9)";
+        c.arc(p.x * W, p.y * H, p.r * W / 1000, 0, 6.2832); c.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
 }
 
 '''
