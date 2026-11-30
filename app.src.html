@@ -376,13 +376,13 @@ function drawHeat(ag, js) {
   const cat = catDef(), host = $("#heat"), P = ag.rows.filter((r) => r.n > 0 || true).slice(0, 25);
   if (!P.length || !js.length) { host.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีกรรมการให้คะแนน")); return; }
   const mt = ag.maxTotal;
-  const shade = (p) => { const t = Math.max(0, Math.min(1, (p - 0.4) / 0.6)); const a = [204, 227, 253], b = [14, 61, 126]; return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")"; };
+  const shade = (p) => { const t = Math.max(0, Math.min(1, (p - 0.4) / 0.6)); const a = [251, 213, 218], b = [142, 16, 37]; return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")"; };
   const tb = h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}, "กรรมการ"), ...P.map((r) => h("th", { class: "num", title: r.project.title }, r.project.title.length > 8 ? r.project.title.slice(0, 7) + "…" : r.project.title)), h("th", { class: "num" }, "เฉลี่ยที่ให้"))),
     h("tbody", {}, ...js.map(([jid], ji) => {
       const tots = P.map((r) => r.perJudge[jid]).filter((v) => v != null);
       return h("tr", {}, h("td", {}, jname(jid, ji)), ...P.map((r) => {
         const v = r.perJudge[jid]; const td = h("td", { class: "c" + (v == null ? " empty" : "") }, v == null ? "" : v);
-        if (v != null) { td.style.background = shade(v / mt); td.style.color = v / mt > 0.7 ? "#fff" : "#0e3d7e"; tipOn(td, jname(jid, ji) + " → " + r.project.title + ": " + v + "/" + mt); }
+        if (v != null) { td.style.background = shade(v / mt); td.style.color = v / mt > 0.7 ? "#fff" : "#5E0B19"; tipOn(td, jname(jid, ji) + " → " + r.project.title + ": " + v + "/" + mt); }
         return td; }), h("td", { class: "num" }, tots.length ? (tots.reduce((a, b) => a + b, 0) / tots.length).toFixed(2) : "–"));
     })));
   host.replaceChildren(tb);
@@ -427,7 +427,7 @@ function closeReveal() { clearTimeout(rvTimer); $("#reveal").classList.remove("o
 function confetti() {
   const cv = $("#cv"), ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cols = ["#f2a600", "#257de0", "#00b894", "#ee7fac", "#ffffff"], ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, v: 2 + Math.random() * 4, r: 4 + Math.random() * 5, c: cols[(Math.random() * 5) | 0], a: Math.random() * 6 }));
+  const cols = ["#D4AF37", "#D71935", "#FF1838", "#C8CDD3", "#ffffff"], ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, v: 2 + Math.random() * 4, r: 4 + Math.random() * 5, c: cols[(Math.random() * 5) | 0], a: Math.random() * 6 }));
   const f = () => { ctx.clearRect(0, 0, cv.width, cv.height); ps.forEach((p) => { p.y += p.v; p.a += 0.08; p.x += Math.sin(p.a) * 1.5; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 0.6); }); if (ps.some((p) => p.y < cv.height)) D.cf = requestAnimationFrame(f); };
   f();
 }

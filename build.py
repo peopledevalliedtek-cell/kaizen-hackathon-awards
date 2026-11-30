@@ -112,7 +112,7 @@ rep('h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class
 
 # category labels: DB gives Thai name as `thai`; keep English `label` from defaults (cats() merges)
 assert 'S.db' not in s and 'claude.use' not in s, "leftover"
-s = s.replace('</style>', open('login/login.css', encoding='utf-8').read() + '</style>', 1)
-out = s.replace('/*LOGIN_JS*/', open('login/login.js', encoding='utf-8').read() + '\n' + open('login/robot3d.js', encoding='utf-8').read()).replace('/*CALC*/', open('calc.js', encoding='utf-8').read()).replace('/*STORE*/', open('store.js', encoding='utf-8').read())
+s = s.replace('</style>', open('login/login.css', encoding='utf-8').read() + '\n' + open('theme/theme.css', encoding='utf-8').read() + '</style>', 1)
+out = s.replace('/*LOGIN_JS*/', open('login/login.js', encoding='utf-8').read() + '\n' + open('login/robot3d.js', encoding='utf-8').read() + '\n' + open('theme/theme.js', encoding='utf-8').read()).replace('/*CALC*/', open('calc.js', encoding='utf-8').read()).replace('/*STORE*/', open('store.js', encoding='utf-8').read())
 open('index.html', 'w', encoding='utf-8').write(out)
 print("built", len(out))

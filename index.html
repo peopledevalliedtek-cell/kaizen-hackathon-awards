@@ -276,6 +276,121 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
 @keyframes lwavearm{0%,5%{rotate:0deg}9%{rotate:13deg}13%{rotate:-10deg}17%{rotate:13deg}21%{rotate:-10deg}25%{rotate:13deg}29%{rotate:-10deg}34%,100%{rotate:0deg}}
 .lrbt.win .arm{animation-duration:1.2s;animation-delay:0s}
 @media (prefers-reduced-motion:reduce){.lrbt .arm{animation:none}}
+
+/* ===== ALLIED-TEK RED & WHITE theme + animation (ทุกหน้านอกจากหน้า Login) ===== */
+:root{
+  --page:#faf5f6; --surface:#ffffff; --ink:#1d1517; --ink2:#6e6165; --grid:#f1e7e9; --axis:#dccfd3;
+  --border:rgba(142,16,37,.14);
+  --s1:#D71935; --s2:#D4AF37; --s3:#299B50;
+  --seq100:#fbd5da; --seq250:#ef8a97; --seq450:#D71935; --seq700:#5E0B19;
+  --hero:linear-gradient(118deg,#4a0814 0%,#8E1025 42%,#D71935 100%);
+  --gold:#D4AF37; --silver:#C8CDD3; --bronze:#b8693a; --neon:#FF1838; --red2:#8E1025;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  --page:#12090b; --surface:#1e1316; --ink:#f7eef0; --ink2:#b8a6ab; --grid:#34232a; --axis:#4a343b; --border:rgba(255,120,140,.16);
+  --s1:#ff3b55; --seq100:#5E0B19; --seq250:#a8132b; --seq450:#ff3b55; --seq700:#fbd5da;}}
+:root[data-theme="dark"]{
+  --page:#12090b; --surface:#1e1316; --ink:#f7eef0; --ink2:#b8a6ab; --grid:#34232a; --axis:#4a343b; --border:rgba(255,120,140,.16);
+  --s1:#ff3b55; --seq100:#5E0B19; --seq250:#a8132b; --seq450:#ff3b55; --seq700:#fbd5da;}
+:root[data-theme="light"]{--page:#faf5f6}
+
+/* พื้นหลังเคลื่อนไหวช้า ๆ */
+body:not(.loginmode){background:var(--page)}
+body:not(.loginmode)::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(55vmax 38vmax at 6% -4%,rgba(215,25,53,.13),transparent 62%),radial-gradient(48vmax 36vmax at 102% 96%,rgba(142,16,37,.11),transparent 62%),radial-gradient(30vmax 24vmax at 70% 12%,rgba(255,24,56,.05),transparent 60%);
+  animation:tdrift 20s ease-in-out infinite alternate}
+@keyframes tdrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;box-shadow:0 12px 34px -14px rgba(142,16,37,.6)}
+.hero>*{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.16) 46%,transparent 60%);transform:translateX(-130%);animation:tsweep 7s ease-in-out 1s infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;background:linear-gradient(90deg,transparent,#FF1838 20%,#fff 50%,#FF1838 80%,transparent);background-size:200% 100%;animation:tneon 3.6s linear infinite;box-shadow:0 0 14px 1px rgba(255,24,56,.9)}
+@keyframes tsweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes tneon{from{background-position:0 0}to{background-position:-200% 0}}
+.hero h1{display:flex;align-items:center;gap:.5em;text-shadow:0 2px 14px rgba(0,0,0,.28);animation:trise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero h1::before{content:"";flex:none;width:1.25em;height:1.1em;background:url("data:image/svg+xml,%3Csvg viewBox='40 45 640 560' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke-linejoin='round' stroke-width='14' stroke='%23fff' fill='%23fff'%3E%3Cpolygon points='215,55 500,55 415,230 300,230' fill-opacity='.95'/%3E%3Cpolygon points='215,55 300,230 245,325 45,325' fill-opacity='.8'/%3E%3Cpolygon points='500,55 670,325 470,325 415,230' fill-opacity='.8'/%3E%3Cpolygon points='45,325 245,325 140,490' fill-opacity='.6'/%3E%3Cpolygon points='470,325 670,325 575,490' fill-opacity='.6'/%3E%3Cpolygon points='358,322 414,408 302,408' fill-opacity='.75'/%3E%3Cpolygon points='255,495 468,495 508,572 212,572' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(255,255,255,.35));animation:tpulse 3.2s ease-in-out infinite}
+@keyframes tpulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 14px rgba(255,255,255,.7))}}
+.hero .sub,.hero .bar,.hero .tabs{animation:trise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+.pill{transition:transform .2s,background .2s,box-shadow .2s}
+.pill:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+.pill[aria-pressed="true"]{background:#fff;color:var(--red2);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px -4px rgba(0,0,0,.35)}
+.sel{transition:box-shadow .2s}.sel:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.role{background:rgba(0,0,0,.28);backdrop-filter:blur(4px)}
+.tab{position:relative;transition:background .2s,color .2s,transform .2s}
+.tab:hover{background:rgba(255,255,255,.14);color:#fff}
+.tab[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--s1);color:var(--ink)}
+
+/* เนื้อหา: เข้าฉากเป็นลำดับ */
+main.enter>*{animation:trise .6s cubic-bezier(.2,.8,.2,1) both}
+main.enter>*:nth-child(2){animation-delay:.06s}main.enter>*:nth-child(3){animation-delay:.12s}main.enter>*:nth-child(4){animation-delay:.18s}
+main.enter>*:nth-child(5){animation-delay:.24s}main.enter>*:nth-child(n+6){animation-delay:.3s}
+main.enter .kpis>*{animation:trise .55s cubic-bezier(.2,.8,.2,1) both}
+main.enter .kpis>*:nth-child(2){animation-delay:.07s}main.enter .kpis>*:nth-child(3){animation-delay:.14s}main.enter .kpis>*:nth-child(4){animation-delay:.21s}main.enter .kpis>*:nth-child(5){animation-delay:.28s}
+main.enter .grid>*,main.enter .pl>*{animation:trise .55s .15s cubic-bezier(.2,.8,.2,1) both}
+main.enter .pl>*:nth-child(2n){animation-delay:.22s}main.enter .pl>*:nth-child(3n){animation-delay:.3s}
+@keyframes trise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* การ์ด */
+.card,.kpi,.pc{position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.card{overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;height:3px;width:56px;border-radius:0 0 4px 0;background:linear-gradient(90deg,var(--s1),var(--neon));box-shadow:0 0 10px rgba(255,24,56,.6)}
+.card::after,.kpi::after,.pc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(215,25,53,.11),transparent 70%)}
+.card:hover::after,.kpi:hover::after,.pc:hover::after{opacity:1}
+.card:hover{border-color:rgba(215,25,53,.3)}
+.kpi:hover,.pc:hover{transform:translateY(-4px);border-color:rgba(215,25,53,.4);box-shadow:0 16px 32px -16px rgba(142,16,37,.45)}
+.kpi{background-image:linear-gradient(135deg,transparent 60%,rgba(215,25,53,.07));overflow:hidden}
+.kpi .v{background:linear-gradient(135deg,var(--red2),var(--s1) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .kpi .v{background-image:linear-gradient(135deg,#ff8a9a,#ff3b55 70%)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .kpi .v{background-image:linear-gradient(135deg,#ff8a9a,#ff3b55 70%)}}
+.card h2{letter-spacing:.01em}
+
+/* ปุ่ม / ฟอร์ม */
+.btn{transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(215,25,53,.45);background:var(--surface);box-shadow:0 8px 18px -10px rgba(142,16,37,.5)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn.primary{position:relative;overflow:hidden;background:linear-gradient(135deg,#D71935,#8E1025);box-shadow:0 8px 20px -8px rgba(215,25,53,.75);border-color:transparent}
+.btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#e21d3b,#9a1229);filter:none;box-shadow:0 12px 26px -8px rgba(215,25,53,.9)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.btn.primary:hover::after{transform:translateX(120%)}
+.btn.danger:hover:not(:disabled){background:rgba(179,38,42,.08)}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+input[type=text],input[type=number],textarea,select.f{transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=number]:focus,textarea:focus,select.f:focus{outline:none;border-color:var(--s1);box-shadow:0 0 0 3px rgba(215,25,53,.18)}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(215,25,53,.05)}
+th{border-bottom:2px solid rgba(215,25,53,.25)}
+.chip{transition:border-color .2s,background .2s}.chip:hover{border-color:var(--s1);background:rgba(215,25,53,.06)}
+
+/* ปุ่มให้คะแนน */
+.scale button{transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.scale button:hover{border-color:var(--s1);transform:translateY(-2px)}
+.scale button[aria-pressed="true"]{background:linear-gradient(135deg,#D71935,#8E1025);box-shadow:0 8px 18px -6px rgba(215,25,53,.75);animation:tpop .3s}
+@keyframes tpop{from{transform:scale(.85)}60%{transform:scale(1.16)}}
+.tot{background:linear-gradient(135deg,var(--red2),var(--s1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sticky{backdrop-filter:blur(8px)}
+
+/* อันดับ Live */
+.lbrow{border-radius:10px}
+.lbrow .fill{position:relative;overflow:hidden;background:linear-gradient(90deg,#8E1025,#D71935 62%,#FF1838)}
+.lbrow .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-110%);animation:tshimmer 3s ease-in-out infinite}
+@keyframes tshimmer{0%{transform:translateX(-110%)}60%,100%{transform:translateX(110%)}}
+.lbrow.r1 .fill{background:linear-gradient(90deg,#a8841c,#D4AF37 60%,#f3d56b);box-shadow:0 0 12px rgba(212,175,55,.6)}
+.lbrow.r2 .fill{background:linear-gradient(90deg,#9ca3ab,#C8CDD3 60%,#eef0f2)}
+.lbrow.r3 .fill{background:linear-gradient(90deg,#8d4e26,#b8693a 60%,#dc9467)}
+.lbrow.r1 .rk{animation:tcrown 2.4s ease-in-out infinite}
+@keyframes tcrown{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-4deg)}}
+.thr{border-left-color:var(--ink);opacity:.7}
+.pod .blk{box-shadow:0 -8px 24px -10px rgba(0,0,0,.35)}
+
+/* ประกาศผล / Toast */
+.reveal{background:radial-gradient(circle at 50% 28%,#D71935,#5E0B19 52%,#16030a)}
+.reveal .big{text-shadow:0 0 30px rgba(255,24,56,.8)}
+.reveal .who{text-shadow:0 0 28px rgba(255,200,80,.8)}
+.toast div{border-left:4px solid var(--s1);backdrop-filter:blur(6px)}
+.live{background:#53ec6b}
+.empty{animation:tfade 1s both}@keyframes tfade{from{opacity:0}}
+.note{border-left-color:var(--s2);background:color-mix(in srgb,var(--s2) 14%,transparent)}
+@media (prefers-reduced-motion:reduce){body::before,.hero::before,.hero::after,.hero h1::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -945,6 +1060,56 @@ const RobotScene = (() => {
   return { init, MODEL_URL, CLIPS };
 })();
 
+/* ===== ALLIED-TEK theme: animation helpers (ไม่แตะ Auth/Supabase/ข้อมูล — แค่เอฟเฟกต์แสดงผล) ===== */
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const boot = () => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    /* 1) เนื้อหาเข้าฉากเมื่อสลับแท็บ/โหลดใหม่ */
+    let enterT = 0, last = 0;
+    new MutationObserver(() => {
+      const now = Date.now();
+      if (document.body.classList.contains("loginmode") || now - last < 900) return;
+      last = now; main.classList.add("enter"); clearTimeout(enterT); enterT = setTimeout(() => main.classList.remove("enter"), 1300);
+    }).observe(main, { childList: true });
+
+    /* 2) แสงตามเมาส์บนการ์ด */
+    document.addEventListener("pointermove", (e) => {
+      const t = e.target.closest && e.target.closest(".card,.kpi,.pc"); if (!t) return;
+      const r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+
+    /* 3) ตัวเลข KPI นับขึ้น */
+    if (reduce) return;
+    const busy = new WeakSet(), shown = new WeakMap();
+    const animate = (el) => {
+      if (busy.has(el)) return;
+      const txt = el.textContent.trim(), m = /^(-?\d+(?:\.\d+)?)(.*)$/.exec(txt); if (!m) return;
+      const to = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, suf = m[2], from = shown.has(el) ? shown.get(el) : 0;
+      shown.set(el, to); if (from === to) return;
+      busy.add(el); const t0 = performance.now(), dur = 750;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (from + (to - from) * e).toFixed(dec) + suf;
+        if (k < 1) requestAnimationFrame(step); else { el.textContent = to.toFixed(dec) + suf; busy.delete(el); }
+      };
+      requestAnimationFrame(step);
+    };
+    new MutationObserver((ms) => {
+      const seen = new Set();
+      ms.forEach((m) => {
+        const n = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+        const v = n && n.closest ? n.closest(".kpi .v") : null;
+        if (v && !busy.has(v)) seen.add(v);
+        if (m.addedNodes) m.addedNodes.forEach((a) => { if (a.querySelectorAll) a.querySelectorAll(".kpi .v").forEach((x) => !busy.has(x) && seen.add(x)); });
+      });
+      seen.forEach(animate);
+    }).observe(main, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+
 /* realtime "someone just scored" feed (admin) */
 function detectNew(next) {
   const first = Object.keys(S.lastTs).length === 0 && Object.keys(S.judges).length === 0;
@@ -1081,13 +1246,13 @@ function drawHeat(ag, js) {
   const cat = catDef(), host = $("#heat"), P = ag.rows.filter((r) => r.n > 0 || true).slice(0, 25);
   if (!P.length || !js.length) { host.replaceChildren(h("div", { class: "empty" }, "ยังไม่มีกรรมการให้คะแนน")); return; }
   const mt = ag.maxTotal;
-  const shade = (p) => { const t = Math.max(0, Math.min(1, (p - 0.4) / 0.6)); const a = [204, 227, 253], b = [14, 61, 126]; return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")"; };
+  const shade = (p) => { const t = Math.max(0, Math.min(1, (p - 0.4) / 0.6)); const a = [251, 213, 218], b = [142, 16, 37]; return "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",") + ")"; };
   const tb = h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}, "กรรมการ"), ...P.map((r) => h("th", { class: "num", title: r.project.title }, r.project.title.length > 8 ? r.project.title.slice(0, 7) + "…" : r.project.title)), h("th", { class: "num" }, "เฉลี่ยที่ให้"))),
     h("tbody", {}, ...js.map(([jid], ji) => {
       const tots = P.map((r) => r.perJudge[jid]).filter((v) => v != null);
       return h("tr", {}, h("td", {}, jname(jid, ji)), ...P.map((r) => {
         const v = r.perJudge[jid]; const td = h("td", { class: "c" + (v == null ? " empty" : "") }, v == null ? "" : v);
-        if (v != null) { td.style.background = shade(v / mt); td.style.color = v / mt > 0.7 ? "#fff" : "#0e3d7e"; tipOn(td, jname(jid, ji) + " → " + r.project.title + ": " + v + "/" + mt); }
+        if (v != null) { td.style.background = shade(v / mt); td.style.color = v / mt > 0.7 ? "#fff" : "#5E0B19"; tipOn(td, jname(jid, ji) + " → " + r.project.title + ": " + v + "/" + mt); }
         return td; }), h("td", { class: "num" }, tots.length ? (tots.reduce((a, b) => a + b, 0) / tots.length).toFixed(2) : "–"));
     })));
   host.replaceChildren(tb);
@@ -1132,7 +1297,7 @@ function closeReveal() { clearTimeout(rvTimer); $("#reveal").classList.remove("o
 function confetti() {
   const cv = $("#cv"), ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const cols = ["#f2a600", "#257de0", "#00b894", "#ee7fac", "#ffffff"], ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, v: 2 + Math.random() * 4, r: 4 + Math.random() * 5, c: cols[(Math.random() * 5) | 0], a: Math.random() * 6 }));
+  const cols = ["#D4AF37", "#D71935", "#FF1838", "#C8CDD3", "#ffffff"], ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6, v: 2 + Math.random() * 4, r: 4 + Math.random() * 5, c: cols[(Math.random() * 5) | 0], a: Math.random() * 6 }));
   const f = () => { ctx.clearRect(0, 0, cv.width, cv.height); ps.forEach((p) => { p.y += p.v; p.a += 0.08; p.x += Math.sin(p.a) * 1.5; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 0.6); }); if (ps.some((p) => p.y < cv.height)) D.cf = requestAnimationFrame(f); };
   f();
 }
