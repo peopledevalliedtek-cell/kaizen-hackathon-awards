@@ -152,8 +152,29 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
 .lstage .lcredit{position:absolute;left:1.2%;bottom:1%;z-index:6;font-size:.62cqw;color:rgba(255,255,255,.7);text-decoration:none}
 @media (max-width:860px){.lstage .lcredit{position:static;display:block;text-align:center;font-size:10px;margin-top:6px}}
 
-/* แขนขวาโบกมือ 3 ครั้ง ทุก ~7 วินาที (หมุนรอบข้อศอก) */
-.lrbt .arm{transform-origin:65.54% 43.44%;animation:lwavearm 7s ease-in-out .9s infinite}
-@keyframes lwavearm{0%,5%{rotate:0deg}9%{rotate:13deg}13%{rotate:-10deg}17%{rotate:13deg}21%{rotate:-10deg}25%{rotate:13deg}29%{rotate:-10deg}34%,100%{rotate:0deg}}
-.lrbt.win .arm{animation-duration:1.2s;animation-delay:0s}
-@media (prefers-reduced-motion:reduce){.lrbt .arm{animation:none}}
+/* ===== ท่าทางหุ่นยนต์ต่อเนื่อง ~24 วินาทีต่อรอบ: โบกมือ → มองฟอร์ม → พยักหน้า → โบกช้า → มองซ้าย-ขวา → โบกเร็ว+กระโดด ===== */
+.lrbt .hd{position:absolute;inset:0;transform-origin:45.2% 29.51%;animation:lhead 24s ease-in-out .9s infinite}
+.lrbt .arm{transform-origin:65.54% 43.44%;animation:lwavearm 24s ease-in-out .9s infinite}
+.lrbt .tl{animation:lbody 24s ease-in-out .9s infinite}
+.lrbt .eyes{animation:lblink 5.2s infinite,lglance 24s ease-in-out .9s infinite}
+@keyframes lwavearm{
+  0%,4%{rotate:0deg}5.5%{rotate:13deg}7.2%{rotate:-10deg}8.9%{rotate:13deg}10.6%{rotate:-10deg}12.3%{rotate:13deg}14%{rotate:-10deg}16%,50%{rotate:0deg}
+  52%{rotate:20deg}56.5%{rotate:-16deg}61%{rotate:20deg}65.5%{rotate:-16deg}69%,83%{rotate:0deg}
+  84.5%{rotate:8deg}86%{rotate:-7deg}87.5%{rotate:8deg}89%{rotate:-7deg}90.5%{rotate:8deg}92%{rotate:-7deg}93.5%{rotate:8deg}95%,100%{rotate:0deg}}
+@keyframes lhead{
+  0%,3%{rotate:0deg;translate:0 0}6%,15%{rotate:2deg}18%,20%{rotate:0deg}
+  23%,32%{rotate:5deg;translate:.4% 0}35%{rotate:0deg;translate:0 0}
+  38%{translate:0 .9%}40.5%{translate:0 -.15%}43%{translate:0 .9%}45.5%{translate:0 0}
+  52%,66%{rotate:3.5deg}69%{rotate:0deg}
+  73%,76%{rotate:-5deg;translate:-.4% 0}79%,81%{rotate:4deg;translate:.3% 0}83%{rotate:0deg;translate:0 0}
+  85%{translate:0 .5%}87%{translate:0 -.2%}89%{translate:0 .5%}91%{translate:0 -.2%}93%,100%{rotate:0deg;translate:0 0}}
+@keyframes lglance{
+  0%,20%{translate:0 0}23%,32%{translate:1.6% 0}35%,70%{translate:0 0}73%,76%{translate:-1.8% 0}79%,81%{translate:1.6% 0}83%,100%{translate:0 0}}
+@keyframes lbody{
+  0%,50%{translate:0 0;rotate:0deg}54%,66%{rotate:1.1deg}70%,84%{rotate:0deg}
+  85%{translate:0 -1.8%}87%{translate:0 0}89%{translate:0 -1.8%}91%{translate:0 0}100%{translate:0 0;rotate:0deg}}
+.lrbt.win .arm{animation:lwavearm 1.2s ease-in-out infinite}
+.lrbt.win .hd{animation:lhead 1.2s ease-in-out infinite}
+.lrbt.sad .hd{animation:none;rotate:-3deg;translate:0 1.4%;transition:rotate .5s,translate .5s}
+.lrbt.sad .arm{animation:none}
+@media (prefers-reduced-motion:reduce){.lrbt .arm,.lrbt .hd,.lrbt .tl,.lrbt .eyes{animation:none}}

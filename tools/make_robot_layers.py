@@ -60,6 +60,16 @@ vis = np.array([14, 14, 18], np.float32)
 m = eye_soft[..., None]
 body[..., :3] = (body[..., :3] * (1 - m) + vis * m).astype(np.uint8)
 
+# ---------- แยกหัว (หมุน/พยักหน้าได้): แถวที่สูงกว่าคางและอยู่ในช่วงหัว ----------
+HEAD_Y, HEAD_X0, HEAD_X1 = 388, 280, 600
+NECK_X0, NECK_X1 = 400, 468
+headm = np.zeros((H, W), bool); headm[:HEAD_Y, HEAD_X0:HEAD_X1] = True
+head = body.copy(); head[..., 3] = np.where(headm, body[..., 3], 0)
+body[..., 3] = np.where(headm, 0, body[..., 3])
+# ต่อคอ (ใต้คาง) ขึ้นไปอีกเล็กน้อย กันช่องโหว่ตอนหัวเอียง
+for yy in range(HEAD_Y - 14, HEAD_Y):
+    body[yy, NECK_X0:NECK_X1] = body[HEAD_Y, NECK_X0:NECK_X1]
+
 arm = im.copy(); arm[..., 3] = np.where(arm_d > 0, im[..., 3], 0)
 # ถมช่วง "ใต้ข้อต่อศอก" ด้วยสีเทาของปลอกแขน เพื่อให้หมุนแล้วไม่เห็นรอยขาด (ชั้นนี้อยู่หลังตัวหุ่น)
 sleeve = arm[int(PIVOT[1] - 45):int(PIVOT[1] - 5), int(PIVOT[0] + 15):int(PIVOT[0] + 55)]
@@ -98,11 +108,13 @@ def save(layer, name, **kw):
 
 
 save(body, "robot.webp", quality=92, method=6)
+save(head, "head.webp", quality=92, method=6)
 save(arm, "arm.webp", quality=92, method=6)
 save(eyes, "eyes.png", optimize=True)
 px = lambda p: (p[0] * s + ox, p[1] * s + oy)
 css = {
     "pivot_pct": [round(px(PIVOT)[0] / CW * 100, 2), round(px(PIVOT)[1] / CH * 100, 2)],
+    "head_pivot_pct": [round(px((433.0, 392.0))[0] / CW * 100, 2), round(px((433.0, 392.0))[1] / CH * 100, 2)],
     "eyes_pct": [round(px((ecx, ecy))[0] / CW * 100, 2), round(px((ecx, ecy))[1] / CH * 100, 2)],
     "scale": s, "off": [ox, oy],
 }
