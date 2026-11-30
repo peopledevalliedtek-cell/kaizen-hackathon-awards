@@ -80,9 +80,9 @@ function showLogin() {
   const f1 = h("div", { class: "lf", style: "top:54.6%;height:5.9%" }, ico("ic", "mail"), em);
   const f2 = h("div", { class: "lf", style: "top:62.6%;height:5.6%" }, ico("ic", "lock"), pw, eye);
   const cv = h("canvas", { "aria-hidden": "true" });
-  const vid = h("video", { class: "lvid", autoplay: "", muted: "", loop: "", playsinline: "", preload: "auto", poster: "assets/poster.jpg", "aria-hidden": "true" });
+  const vid = h("video", { class: "lvid", autoplay: "", muted: "", loop: "", playsinline: "", preload: "auto", poster: "assets/poster.jpg?v=2", "aria-hidden": "true" });
   vid.muted = true; vid.setAttribute("muted", "");
-  vid.append(h("source", { src: "assets/login.webm", type: "video/webm" }), h("source", { src: "assets/login.mp4", type: "video/mp4" }));
+  vid.append(h("source", { src: "assets/login.webm?v=2", type: "video/webm" }), h("source", { src: "assets/login.mp4?v=2", type: "video/mp4" }));
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) vid.removeAttribute("autoplay"); else setTimeout(() => vid.play && vid.play().catch(() => {}), 0);
   const card = h("div", { class: "lcard", style: "display:contents" },
     h("h2", { class: "ltitle" }, "เข้าสู่ระบบ"), h("p", { class: "lhint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น"), f1, f2, btn, link, msg);
