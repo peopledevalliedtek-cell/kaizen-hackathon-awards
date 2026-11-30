@@ -7,7 +7,7 @@
 const LOGIN_CONTENT = Object.assign({
   title1: "KAIZEN & HACKATHON", title2: "AWARDS", tagline: "Innovate Today for a Better Tomorrow",
   heading: "เข้าสู่ระบบ", hint: "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น",
-  emailPh: "อีเมลผู้ใช้งาน", passPh: "รหัสผ่าน", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน",
+  emailPh: "อีเมลผู้ใช้งาน", passPh: "PIN (ตัวเลข 6 หลัก)", loginBtn: "เข้าสู่ระบบ", linkBtn: "ส่งลิงก์ทางอีเมลแทน",
   brand: "ALLIED-TEK", brandSub: ["GR", "W TOGETHER"],
   pills: [["bulb", "Continuous", "Improvement"], ["users", "Creative", "Innovation"], ["hand", "Together", "Stronger"]]
 }, (window.APP_CONFIG && window.APP_CONFIG.loginText) || {});
@@ -81,7 +81,7 @@ function showLogin() {
 
   /* ---------- LoginCard ---------- */
   const em = h("input", { type: "text", placeholder: T.emailPh, autocomplete: "username", "aria-label": "อีเมล" });
-  const pw = h("input", { type: "password", placeholder: T.passPh, autocomplete: "current-password", "aria-label": "รหัสผ่าน" });
+  const pw = h("input", { type: "password", placeholder: T.passPh, autocomplete: "current-password", "aria-label": "PIN", inputmode: "numeric" });
   const eye = html("button", "eye", LOGIN_ICONS.eyeoff, { type: "button", "aria-label": "แสดง/ซ่อนรหัสผ่าน" });
   eye.onclick = () => { const show = pw.type === "password"; pw.type = show ? "text" : "password"; eye.innerHTML = show ? LOGIN_ICONS.eye : LOGIN_ICONS.eyeoff; };
   const msg = h("p", { class: "lmsg", role: "status", "aria-live": "polite" });
@@ -103,13 +103,13 @@ function showLogin() {
   const loginPw = async () => {
     if (busy) return;
     if (!okEmail()) { say("รูปแบบอีเมลไม่ถูกต้อง", "err"); em.focus(); return; }
-    if (!pw.value) { say("กรุณากรอกรหัสผ่าน", "err"); pw.focus(); return; }
+    if (!pw.value) { say("กรุณากรอก PIN", "err"); pw.focus(); return; }
     lock(true); btn.innerHTML = '<span class="spin"></span><span>กำลังเข้าสู่ระบบ…</span>'; say("");
     pose("wait"); ctrl3d && ctrl3d.setState("wait");                                        // หุ่นยนต์ท่าทางลุ้น
     try { await Store.signInPassword(em.value, pw.value); robot.classList.remove("wait"); celebrate(); }
     catch (e) {
       robot.classList.remove("wait"); fail();
-      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e), "err");
+      say(/invalid login/i.test(e.message || "") ? "อีเมลหรือ PIN ไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e), "err");
       lock(false); btn.innerHTML = GO; pw.select();
     }
   };
