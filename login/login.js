@@ -57,6 +57,7 @@ function showLogin() {
 
   /* ---------- RobotMascot (ภาพแยกชั้น = fallback) + RobotScene (GLB) ---------- */
   const robot = h("div", { class: "lrbt" }, h("div", { class: "fl" }, h("div", { class: "tl" },
+    h("img", { class: "arm", src: "assets/arm.webp", alt: "", draggable: "false" }),
     h("img", { class: "rimg", src: "assets/robot.webp", alt: "ALLIED-TEK AI mascot", draggable: "false" }),
     h("img", { class: "eyes", src: "assets/eyes.png", alt: "", draggable: "false" }))));
   let ctrl3d = null;                                                                      // controller ของโมเดล 3D (ถ้ามี)
