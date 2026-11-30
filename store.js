@@ -59,6 +59,7 @@ const Store = (() => {
         const me = ck(await sb.from("members").select("role,display_name").eq("email", email).maybeSingle());
         return { email, role: me.data ? me.data.role : "none", name: me.data && me.data.display_name };
       },
+      async signInPassword(addr, pw) { ck(await sb.auth.signInWithPassword({ email: addr.trim(), password: pw })); },
       async signIn(addr) { ck(await sb.auth.signInWithOtp({ email: addr.trim(), options: { emailRedirectTo: location.origin + location.pathname } })); },
       async signOut() { await sb.auth.signOut(); location.reload(); },
       subscribe(handlers, role) {
@@ -106,7 +107,7 @@ const Store = (() => {
         ["โครงการลดเวลาเปลี่ยนแม่พิมพ์", "ระบบแจ้งเตือนอัตโนมัติ", "จัดเรียงคลังสินค้าใหม่"].forEach((t, i) => D.projects.push({ id: "m" + i, year: y, type: "KAIZEN", title: t, team: "ทีม " + "ABC"[i], dept: "แผนก " + (i + 1) }));
         return { email: me, role, name: me };
       },
-      async signIn() {}, async signOut() { location.reload(); },
+      async signIn() {}, async signInPassword() {}, async signOut() { location.reload(); },
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },

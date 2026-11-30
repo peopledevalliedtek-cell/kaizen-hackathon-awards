@@ -42,15 +42,26 @@ function showMsg(title, text) {
 }
 function showLogin() {
   $("#tabs").replaceChildren();
-  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท เช่น name@company.com", autocomplete: "email" });
-  const msg = h("p", { class: "hint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น — กรอกอีเมลแล้วระบบจะส่งลิงก์เข้าสู่ระบบให้ทางอีเมล");
-  const btn = h("button", { class: "btn primary", onclick: async () => {
-    if (!/^\\S+@\\S+\\.\\S+$/.test(em.value.trim())) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
-    btn.disabled = true; msg.textContent = "กำลังส่งลิงก์…";
+  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท เช่น name@company.com", autocomplete: "username" });
+  const pw = h("input", { type: "password", placeholder: "รหัสผ่าน", autocomplete: "current-password", style: "margin-top:8px" });
+  const msg = h("p", { class: "hint" }, "ระบบสำหรับผู้ดูแลและกรรมการเท่านั้น — กรอกอีเมลและรหัสผ่าน หรือกดส่งลิงก์เข้าสู่ระบบทางอีเมล");
+  const okEmail = () => /^\\S+@\\S+\\.\\S+$/.test(em.value.trim());
+  const loginPw = async () => {
+    if (!okEmail()) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
+    if (!pw.value) { msg.textContent = "กรุณากรอกรหัสผ่าน"; return; }
+    btn.disabled = true; msg.textContent = "กำลังเข้าสู่ระบบ…";
+    try { await Store.signInPassword(em.value, pw.value); location.reload(); }
+    catch (e) { msg.textContent = /invalid login/i.test(e.message || "") ? "อีเมลหรือรหัสผ่านไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ: " + (e.message || e); btn.disabled = false; }
+  };
+  pw.addEventListener("keydown", e => { if (e.key === "Enter") loginPw(); });
+  const btn = h("button", { class: "btn primary", onclick: loginPw }, "เข้าสู่ระบบ");
+  const link = h("button", { class: "btn", onclick: async () => {
+    if (!okEmail()) { msg.textContent = "รูปแบบอีเมลไม่ถูกต้อง"; return; }
+    link.disabled = true; msg.textContent = "กำลังส่งลิงก์…";
     try { await Store.signIn(em.value); msg.textContent = "ส่งลิงก์ไปที่ " + em.value.trim() + " แล้ว — เปิดอีเมลและกดลิงก์เพื่อเข้าสู่ระบบ (ตรวจโฟลเดอร์สแปมด้วย)"; }
-    catch (e) { msg.textContent = "ส่งลิงก์ไม่สำเร็จ: " + (e.message || e); btn.disabled = false; }
-  } }, "ส่งลิงก์เข้าสู่ระบบ");
-  $("#main").replaceChildren(h("div", { class: "card", style: "max-width:460px;margin:30px auto" }, h("h2", {}, "เข้าสู่ระบบ"), msg, em, h("div", { style: "margin-top:12px" }, btn)));
+    catch (e) { msg.textContent = "ส่งลิงก์ไม่สำเร็จ: " + (e.message || e); link.disabled = false; }
+  } }, "ส่งลิงก์ทางอีเมลแทน");
+  $("#main").replaceChildren(h("div", { class: "card", style: "max-width:460px;margin:30px auto" }, h("h2", {}, "เข้าสู่ระบบ"), msg, em, pw, h("div", { style: "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" }, btn, link)));
   $("#rolelbl").textContent = "ยังไม่ได้เข้าสู่ระบบ";
 }
 
