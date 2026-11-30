@@ -526,7 +526,7 @@ function viewDash(m) {
     h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด"), kp("k2", "กรรมการที่ให้คะแนนแล้ว"), kp("k3", "ใบคะแนนที่ส่งแล้ว"), kp("k4", "คะแนนเฉลี่ย (%)"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ → ฝ่ายบริหาร" : "ผลงานที่ได้คะแนนแล้ว")),
     S.demo ? h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
       h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต")) :
-      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: startDemo }, "▶ ลองโหมดสาธิต (ข้อมูลจำลอง + แอนิเมชัน)"), h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ")),
+      h("div", { class: "row", style: "margin-bottom:12px" }, h("button", { class: "btn", onclick: exportSummary }, "⬇ CSV สรุปผล"), h("button", { class: "btn", onclick: exportRaw }, "⬇ CSV คะแนนรายใบ")),
     h("div", { class: "grid g2" },
       h("div", { class: "card", style: "grid-column:1/-1" }, h("h2", {}, "อันดับคะแนน (Live)"), h("p", { class: "hint", id: "lbhint" }), h("div", { class: "lb", id: "lb" })),
       h("div", { class: "card" }, h("h2", {}, "โพเดียม Top 3"), h("div", { class: "podium", id: "pod" })),
