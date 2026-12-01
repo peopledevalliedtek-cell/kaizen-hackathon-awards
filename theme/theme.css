@@ -218,7 +218,7 @@ main[data-tab="dash"] .card::before{display:none}
 .pod.none .tro,.pod.none .blk{opacity:.4}
 
 /* แถวสาม */
-.dgrid3{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr) minmax(0,1.1fr);gap:18px}
+.dgrid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
 .donutrow{display:flex;align-items:center;gap:24px;margin-top:6px;flex-wrap:wrap}
 .donut{width:158px;height:158px;flex:none;overflow:visible}
 .donut .dbg{stroke:var(--grid)}

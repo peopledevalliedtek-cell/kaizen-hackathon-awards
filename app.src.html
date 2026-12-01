@@ -357,12 +357,7 @@ function viewDash(m) {
         h("div", { class: "podium", id: "pod" }))),
     h("div", { class: "dgrid3" },
       h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("chart", 20), "สถิติภาพรวม"), h("div", { class: "donutrow" }, dsvg, h("ul", { class: "dleg", id: "dleg" }))),
-      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("trend", 20), "แนวโน้มคะแนนเฉลี่ย"), h("div", { class: "trend", id: "trend" })),
-      h("div", { class: "card tipcard" },
-        h("div", { class: "tipbody" }, h("h2", { class: "h2i" }, h("span", { class: "bulb" }, ico("bulb", 24)), "เคล็ดลับการประเมิน"),
-          h("p", {}, "ร่วมเป็นส่วนหนึ่งในการผลักดันนวัตกรรมและความคิดสร้างสรรค์ขององค์กร"),
-          h("button", { class: "tipbtn", onclick: () => { S.tab = "criteria"; S.scoring = null; render(); } }, "ดูรายละเอียด →")),
-        h("img", { class: "tipimg", src: "assets/trophy-pink.webp", alt: "", draggable: "false" }))),
+      h("div", { class: "card" }, h("h2", { class: "h2i" }, ico("trend", 20), "แนวโน้มคะแนนเฉลี่ย"), h("div", { class: "trend", id: "trend" }))),
     h("div", { class: "grid g2", style: "margin-top:16px" },
       h("div", { class: "card" }, h("h2", {}, "จุดแข็ง–จุดอ่อนรายเกณฑ์"), h("p", { class: "hint", id: "radhint" }, "คลิกผลงานในอันดับเพื่อเทียบกับค่าเฉลี่ยทุกผลงาน"), h("div", { id: "rad" })),
       h("div", { class: "card", style: "overflow-x:auto" }, h("h2", {}, "ความคืบหน้าการให้คะแนน (กรรมการ × ผลงาน)"), h("p", { class: "hint" }, "ช่องลายเส้น = ยังไม่ให้คะแนน · สีเข้ม = คะแนนสูง (% ของคะแนนเต็ม)"), h("div", { id: "heat" }))
