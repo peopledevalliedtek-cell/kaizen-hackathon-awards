@@ -1416,7 +1416,6 @@ function viewDash(m) {
   D.dpct = svgEl("text", { x: 70, y: 77, "text-anchor": "middle", class: "dp" }); D.dlbl = svgEl("text", { x: 70, y: 96, "text-anchor": "middle", class: "dl" });
   dsvg.append(D.dpct, D.dlbl);
   m.replaceChildren(
-    h("div", { class: "kpis" }, kp("k1", "ผลงานทั้งหมด", "c-red", "trophy"), kp("k2", "กรรมการที่ให้คะแนนแล้ว", "c-blue", "users"), kp("k3", "คะแนนเฉลี่ย (จาก 5)", "c-green", "star"), kp("k4", "คะแนนเฉลี่ย (%)", "c-purple", "percent"), kp("k5", S.cat === "KAIZEN" ? "ผ่านเกณฑ์ - ผ่านบริหาร" : "ผลงานที่ได้คะแนนแล้ว", "c-orange", "team")),
     ...(S.demo ? [h("div", { class: "note" }, "โหมดสาธิต: ข้อมูลจำลองในเครื่องนี้เท่านั้น ไม่บันทึกลงระบบ ",
       h("button", { class: "btn", onclick: () => { S.demo = false; S.demoData = null; clearInterval(simTimer); render(); } }, "ออกจากโหมดสาธิต"))] : []),
     h("div", { class: "dgrid" },
@@ -1448,10 +1447,6 @@ function updateDash() {
   const avgPct = scored.length ? scored.reduce((a, r) => a + r.pct, 0) / scored.length : 0;
   const maxC = Math.max(1, ...cat.criteria.map((c) => c.max || 5));
   const avgCrit = scored.length ? scored.reduce((a, r) => a + r.cents / 100 / cat.criteria.length, 0) / scored.length : 0;
-  countUp($("#k1"), projectsNow().length); countUp($("#k2"), jActive);
-  countUp($("#k3"), avgCrit, 2); countUp($("#k4"), avgPct, 1);
-  countUp($("#k5"), cat.returnMax == null ? scored.length : rows.filter((r) => r.status === "pass").length);
-  $("#k3").nextSibling.textContent = "คะแนนเฉลี่ย (จาก " + maxC + ")";
   /* leaderboard (FLIP via transform) */
   const lb = $("#lb"), ROW = 52, shown = rows.slice(0, 30);
   lb.style.height = shown.length * ROW + 4 + "px";
