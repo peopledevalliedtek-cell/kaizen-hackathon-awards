@@ -50,7 +50,7 @@ function showLogin() {
   /* ---------- TitleBlock (HTML text จริง) ---------- */
   const title = html("div", "ltitleblk", '<svg class="sw" viewBox="0 0 760 250" aria-hidden="true"><defs><linearGradient id="lsw" x1="0" x2="1"><stop offset="0" stop-color="#8E1025"/><stop offset=".45" stop-color="#FF1838"/><stop offset="1" stop-color="#D71935"/></linearGradient></defs>'
     + '<ellipse class="sw1" cx="385" cy="112" rx="352" ry="50" transform="rotate(-8 385 112)" pathLength="1000"/><ellipse class="sw2" cx="385" cy="112" rx="352" ry="50" transform="rotate(-8 385 112)" pathLength="1000"/></svg>'
-    + '<div class="t1">' + T.title1 + '</div><div class="t2">' + T.title2 + '</div><div class="t3">' + T.tagline + '</div>');
+    + '<div class="t1">' + T.title1 + '</div><div class="t2">' + T.title2 + '</div>');
 
   /* ---------- InfoPills ---------- */
   const pills = h("div", { class: "lpills" }, ...T.pills.map((p) => html("div", "pl", '<span class="pi">' + LOGIN_ICONS[p[0]] + "</span><span class=\"pt\">" + p[1] + "<br>" + p[2] + "</span>")));
@@ -109,9 +109,9 @@ function showLogin() {
   };
   swap.onclick = () => { if (!busy) { setMode(mode === "pin" ? "admin" : "pin"); (mode === "pin" ? pw : em).focus(); } };
   const ltop = h("div", { class: "ltop" }, h("img", { src: "assets/trophy.webp", alt: "" }));
-  const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" }, ltop,
+  const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" },
     h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, swap, msg);
-  const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, pills, robot, h("div", { class: "lcbox" }), trophy, ...sparks, card, cv, flash);
+  const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, robot, h("div", { class: "lcbox" }), ...sparks, card, cv, flash);
 
   /* ---------- ล็อกอินจริง (Supabase เดิม ไม่เปลี่ยน) ---------- */
   const loginPw = async () => {

@@ -208,8 +208,8 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
   .lstage>*,.lstage .lcard>*{position:relative}
   .lstage .lfx,.lshadow,.ltroph,.lspark,.lcbox,.lflash{display:none}
   .lrbt{left:auto;top:auto;width:min(62vw,280px);height:auto;aspect-ratio:610/620;z-index:1;margin-bottom:-10px}
-  .lcard{position:relative;z-index:2;width:min(92vw,420px);padding:46px 20px 20px;border-radius:22px;background:#fff;border:2px solid transparent;background:linear-gradient(#fff,#f4f5f7) padding-box,linear-gradient(135deg,#ff1838,#c8cdd3 40%,#d71935) border-box;box-shadow:0 0 28px rgba(255,24,56,.35),0 14px 30px rgba(60,0,10,.18);display:flex;flex-direction:column;gap:10px;margin-top:36px}
-  .lcard .ltop{display:block;position:absolute;left:50%;top:-44px;width:92px;transform:translateX(-50%)}
+  .lcard{position:relative;z-index:2;width:min(92vw,420px);padding:24px 20px 20px;border-radius:22px;background:#fff;border:2px solid transparent;background:linear-gradient(#fff,#f4f5f7) padding-box,linear-gradient(135deg,#ff1838,#c8cdd3 40%,#d71935) border-box;box-shadow:0 0 28px rgba(255,24,56,.35),0 14px 30px rgba(60,0,10,.18);display:flex;flex-direction:column;gap:10px;margin-top:36px}
+  
   .lcard .ltop img{width:100%;display:block}
   .lcard .ltitle,.lcard .lhint{left:auto;width:auto;top:auto;animation:none}
   .lcard .ltitle{font-size:22px;margin:0}.lcard .lhint{font-size:13px;margin:0 0 4px}
@@ -300,7 +300,7 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
 
 .lstage .lswap{position:absolute;left:60.7%;width:26%;z-index:5;background:none;border:0;padding:0;color:#d71935;font:inherit;font-size:.98cqw;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:.25cqw;cursor:pointer;animation:lcard 1s 1s ease both}
 .lstage .lswap:hover{color:#8e1025}.lstage .lswap:disabled{opacity:.5;cursor:default}
-@media (max-width:860px){.lstage .lswap{left:auto!important;top:auto!important;width:100%;height:auto!important;font-size:14px;padding:6px 0;animation:none}}
+@media (max-width:860px){.lstage .lswap{left:auto!important;top:auto!important;width:100%;height:auto!important;font-size:14px;padding:6px 0;animation:none;position:relative!important}}
 
 /* ===== ALLIED-TEK RED & WHITE theme + animation (ทุกหน้านอกจากหน้า Login) ===== */
 :root{
@@ -1016,7 +1016,7 @@ function showLogin() {
   /* ---------- TitleBlock (HTML text จริง) ---------- */
   const title = html("div", "ltitleblk", '<svg class="sw" viewBox="0 0 760 250" aria-hidden="true"><defs><linearGradient id="lsw" x1="0" x2="1"><stop offset="0" stop-color="#8E1025"/><stop offset=".45" stop-color="#FF1838"/><stop offset="1" stop-color="#D71935"/></linearGradient></defs>'
     + '<ellipse class="sw1" cx="385" cy="112" rx="352" ry="50" transform="rotate(-8 385 112)" pathLength="1000"/><ellipse class="sw2" cx="385" cy="112" rx="352" ry="50" transform="rotate(-8 385 112)" pathLength="1000"/></svg>'
-    + '<div class="t1">' + T.title1 + '</div><div class="t2">' + T.title2 + '</div><div class="t3">' + T.tagline + '</div>');
+    + '<div class="t1">' + T.title1 + '</div><div class="t2">' + T.title2 + '</div>');
 
   /* ---------- InfoPills ---------- */
   const pills = h("div", { class: "lpills" }, ...T.pills.map((p) => html("div", "pl", '<span class="pi">' + LOGIN_ICONS[p[0]] + "</span><span class=\"pt\">" + p[1] + "<br>" + p[2] + "</span>")));
@@ -1075,9 +1075,9 @@ function showLogin() {
   };
   swap.onclick = () => { if (!busy) { setMode(mode === "pin" ? "admin" : "pin"); (mode === "pin" ? pw : em).focus(); } };
   const ltop = h("div", { class: "ltop" }, h("img", { src: "assets/trophy.webp", alt: "" }));
-  const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" }, ltop,
+  const card = h("div", { class: "lcard", style: mobile ? "" : "display:contents" },
     h("h2", { class: "ltitle" }, T.heading), h("p", { class: "lhint" }, T.hint), f1, f2, btn, link, swap, msg);
-  const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, pills, robot, h("div", { class: "lcbox" }), trophy, ...sparks, card, cv, flash);
+  const stage = h("div", { class: "lstage" }, ...fx, ring, logo, title, robot, h("div", { class: "lcbox" }), ...sparks, card, cv, flash);
 
   /* ---------- ล็อกอินจริง (Supabase เดิม ไม่เปลี่ยน) ---------- */
   const loginPw = async () => {
