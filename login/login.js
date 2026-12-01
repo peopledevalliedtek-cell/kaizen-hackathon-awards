@@ -42,7 +42,7 @@ function showLogin() {
 
   /* ---------- CorporateLogo ---------- */
   const logo = h("div", { class: "llogo" });
-  logo.innerHTML = '<div class="lmark">' + LOGO_MARK + '</div><i class="ldiv"></i><div class="lword"><b>' + T.brand + '</b><small>' + T.brandSub[0]
+  logo.innerHTML = '<div class="lmark"><img src="assets/logo-mark-red.webp" alt="" draggable="false"></div><i class="ldiv"></i><div class="lword"><b>' + T.brand + '</b><small>' + T.brandSub[0]
     + '<svg class="leaf" viewBox="0 0 24 24"><path d="M3 21C3 11 9 4 21 3c0 11-6 17-14 17-1.5 0-2.7-.2-4 1Z" fill="#299B50"/></svg>' + T.brandSub[1] + '</small></div>';
   const LOGO_SVG = ((window.APP_CONFIG || {}).assets || {}).logoSvg;                   // ตั้งใน config.js: assets:{ logoSvg:"assets/logos/allied-tek.svg" } เมื่อมีไฟล์โลโก้ต้นฉบับ
   if (LOGO_SVG) logo.replaceChildren(h("img", { src: LOGO_SVG, alt: T.brand, draggable: "false" }));

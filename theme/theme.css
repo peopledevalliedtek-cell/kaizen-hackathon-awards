@@ -116,7 +116,7 @@ th{border-bottom:2px solid rgba(215,25,53,.25)}
 .hero .hero-art .edge{fill:var(--page)}
 .hero::before{z-index:0}
 .brandrow{display:flex;align-items:center;gap:18px}
-.logo{flex:none;width:64px;height:58px;background:url("data:image/svg+xml,%3Csvg viewBox='40 45 640 560' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke-linejoin='round' stroke-width='14' stroke='%23fff' fill='%23fff'%3E%3Cpolygon points='215,55 500,55 415,230 300,230' fill-opacity='.95'/%3E%3Cpolygon points='215,55 300,230 245,325 45,325' fill-opacity='.8'/%3E%3Cpolygon points='500,55 670,325 470,325 415,230' fill-opacity='.8'/%3E%3Cpolygon points='45,325 245,325 140,490' fill-opacity='.6'/%3E%3Cpolygon points='470,325 670,325 575,490' fill-opacity='.6'/%3E%3Cpolygon points='358,322 414,408 302,408' fill-opacity='.75'/%3E%3Cpolygon points='255,495 468,495 508,572 212,572' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 4px 10px rgba(0,0,0,.25));animation:tpulse 3.2s ease-in-out infinite}
+.logo{flex:none;width:64px;height:58px;background:url("assets/logo-mark-white.webp") center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 4px 10px rgba(0,0,0,.25));animation:tpulse 3.2s ease-in-out infinite}
 .brandtxt{min-width:0}
 .hero h1{font-size:clamp(22px,3vw,36px);letter-spacing:.015em;line-height:1.08;font-weight:800}
 .hero h1 span{opacity:.9;font-weight:700}
