@@ -570,6 +570,23 @@ main[data-tab="dash"] .card::before{display:none}
 :root[data-theme="dark"] .tipcard::before{border-color:rgba(255,110,130,.1)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .tipcard::before{border-color:rgba(255,110,130,.1)}}
 @media (max-width:760px){.hero{border-radius:0 0 22px 22px}.hero .hero-art{display:none}}
+
+/* ===== แถบหัวเว็บ: เทาอ่อน (โหมดสว่าง) ===== */
+:root:not([data-theme="dark"]){--hero:linear-gradient(112deg,#f0f1f4 0%,#e2e5ea 55%,#d5d9e0 100%)}
+:root:not([data-theme="dark"]) .hero{color:#2b2d33}
+:root:not([data-theme="dark"]) .hero h1{text-shadow:none}
+:root:not([data-theme="dark"]) .hero h1 b{background:linear-gradient(180deg,#e0a91f,#a87408);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
+:root:not([data-theme="dark"]) .hero .logo{background-image:url("assets/logo-mark-gray.webp");filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+:root:not([data-theme="dark"]) .brandrow .role{background:rgba(255,255,255,.75);color:#2b2d33;border-color:rgba(0,0,0,.1)}
+:root:not([data-theme="dark"]) .pill{background:rgba(255,255,255,.75);color:#2b2d33;border-color:rgba(0,0,0,.1);backdrop-filter:none}
+:root:not([data-theme="dark"]) .pill:hover{background:#fff}
+:root:not([data-theme="dark"]) .pill[aria-pressed="true"]{background:#c8102e;color:#fff;border-color:#c8102e;box-shadow:0 6px 16px -6px rgba(200,16,46,.6)}
+:root:not([data-theme="dark"]) .pill[aria-pressed="true"]:hover{background:#c8102e}
+:root:not([data-theme="dark"]) .tab{color:#3a3d45}
+:root:not([data-theme="dark"]) .tab:hover{background:rgba(0,0,0,.06);color:#111}
+:root:not([data-theme="dark"]) .tab[aria-selected="true"]{color:#fff}
+:root:not([data-theme="dark"]) .hero .hero-art{opacity:.55}
+:root:not([data-theme="dark"]) .hero::before{background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.5) 46%,transparent 60%)}
 </style>
 </head>
 <body>
