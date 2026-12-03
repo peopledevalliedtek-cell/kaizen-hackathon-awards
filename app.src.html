@@ -295,7 +295,15 @@ function detectNew(next) {
 }
 
 /* ---------- shell ---------- */
+document.addEventListener("focusout", () => setTimeout(() => { if (render.pend) render(true); }, 400));
 function render(soft) {
+  /* ข้อมูลอัปเดตเบื้องหลัง (Realtime/ทุก 30 วิ) ต้องไม่ล้างฟอร์มที่กำลังกรอก */
+  if (soft) {
+    const mn = $("#main"), ae = document.activeElement;
+    const typing = mn && ((ae && mn.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) || [...mn.querySelectorAll("input:not([type=radio]):not([type=checkbox]),textarea")].some((x) => x.value && x.value.trim()));
+    if (typing) { render.pend = true; return; }
+  }
+  render.pend = false;
   const yrs = new Set([NOW_YEAR, S.year]);
   S.projects.forEach((p) => p.year && yrs.add(+p.year));
   const ys = [...yrs].sort((a, b) => b - a);
