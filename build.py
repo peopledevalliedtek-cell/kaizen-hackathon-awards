@@ -93,7 +93,7 @@ function exportPins() {
 }
 function membersCard() {
   if (!PINS.loaded) { PINS.loaded = true; loadPins().then(() => { if (S.tab === "judges") render(); }); }
-  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท" }), nm = h("input", { type: "text", placeholder: "ชื่อที่แสดง" });
+  const em = h("input", { type: "text", placeholder: "อีเมลบริษัท (กรรมการเว้นว่างได้ — ใช้ PIN อย่างเดียว)" }), nm = h("input", { type: "text", placeholder: "ชื่อที่แสดง" }), pn = h("input", { type: "text", inputmode: "numeric", maxlength: "6", placeholder: "PIN 6 หลัก (เว้นว่าง = สุ่มให้)" });
   const rl = h("select", { class: "f" }, h("option", { value: "judge" }, "ผู้ให้คะแนน"), h("option", { value: "admin" }, "ผู้ดูแลระบบ"));
   const refresh = () => render();
   const judges = S.members.filter((m) => m.role === "judge");
@@ -106,7 +106,7 @@ function membersCard() {
     h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "อีเมล"), h("th", {}, "ชื่อ"), h("th", {}, "บทบาท"), h("th", {}, "PIN"), h("th", {}, ""))),
       h("tbody", {}, ...S.members.map((m) => {
         const isJ = m.role === "judge", has = PINS.set.has(m.email), shown = PINS.shown[m.email];
-        return h("tr", {}, h("td", {}, m.email), h("td", {}, m.display_name || ""), h("td", {}, isJ ? "ผู้ให้คะแนน" : "ผู้ดูแลระบบ"),
+        return h("tr", {}, h("td", {}, /@judge\.pin$/.test(m.email) ? h("span", { style: "color:var(--ink2)" }, "– (เข้าด้วย PIN อย่างเดียว)") : m.email), h("td", {}, m.display_name || ""), h("td", {}, isJ ? "ผู้ให้คะแนน" : "ผู้ดูแลระบบ"),
           h("td", {}, !isJ ? "–" : shown ? h("b", { style: "font-size:18px;letter-spacing:.14em;color:var(--s1)" }, shown) : has ? "●●●●●● (ตั้งแล้ว)" : h("span", { style: "color:var(--ink2)" }, "ยังไม่ตั้ง")),
           h("td", { style: "white-space:nowrap" },
             isJ ? h("button", { class: "btn", onclick: async () => { if (await setPinFor(m.email)) refresh(); } }, has ? "สุ่ม PIN ใหม่" : "สุ่ม PIN") : null, " ",
@@ -115,12 +115,17 @@ function membersCard() {
             h("button", { class: "btn danger", disabled: m.email === S.email, onclick: async () => { if (confirm("ลบสิทธิ์ของ " + m.email + " ?  (คะแนนที่เคยให้ยังอยู่)")) try { await Store.removeMember(m.email); } catch (e) { toast("ลบไม่สำเร็จ"); } } }, "ลบสิทธิ์")));
       }))),
     h("div", { class: "grid g2", style: "margin-top:12px" }, h("div", {}, h("label", { class: "fl" }, "อีเมล"), em), h("div", {}, h("label", { class: "fl" }, "ชื่อที่แสดง"), nm)),
-    h("label", { class: "fl" }, "บทบาท"), rl,
+    h("div", { class: "grid g2" }, h("div", {}, h("label", { class: "fl" }, "บทบาท"), rl), h("div", {}, h("label", { class: "fl" }, "PIN (เฉพาะกรรมการ)"), pn)),
     h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn primary", onclick: async () => {
-      if (!/^\S+@\S+\.\S+$/.test(em.value.trim())) return toast("รูปแบบอีเมลไม่ถูกต้อง");
-      const addr = em.value.trim().toLowerCase();
-      try { await Store.addMember({ email: em.value, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = "";
-        if (rl.value === "judge" && await setPinFor(addr)) toast("เพิ่มแล้ว และสร้าง PIN ให้อัตโนมัติ — ดูในตาราง"); else toast("เพิ่มสิทธิ์แล้ว"); refresh(); }
+      const isJ = rl.value === "judge", typed = em.value.trim();
+      if (!isJ && !/^\S+@\S+\.\S+$/.test(typed)) return toast("ผู้ดูแลระบบต้องใส่อีเมลให้ถูกต้อง");
+      if (isJ && !typed && !nm.value.trim()) return toast("ใส่ชื่อกรรมการ (หรืออีเมล) อย่างน้อยหนึ่งอย่าง");
+      if (typed && !/^\S+@\S+\.\S+$/.test(typed)) return toast("รูปแบบอีเมลไม่ถูกต้อง");
+      const pv = pn.value.trim(); if (pv && !/^\d{6}$/.test(pv)) return toast("PIN ต้องเป็นตัวเลข 6 หลัก");
+      let addr = typed.toLowerCase();
+      if (!addr) { const a = new Uint8Array(5); crypto.getRandomValues(a); addr = "j" + Array.from(a, (x) => x.toString(16).padStart(2, "0")).join("") + "@judge.pin"; }
+      try { await Store.addMember({ email: addr, role: rl.value, display_name: nm.value.trim() }); em.value = nm.value = pn.value = "";
+        if (isJ && await setPinFor(addr, pv || undefined)) toast("เพิ่มแล้ว และตั้ง PIN ให้เรียบร้อย — ดูในตาราง"); else toast("เพิ่มสิทธิ์แล้ว"); refresh(); }
       catch (e) { toast("เพิ่มไม่สำเร็จ: " + (e.message || "")); } } }, "เพิ่มผู้ใช้")));
 }
 
