@@ -24,13 +24,15 @@ new_init = '''  $("#signout").onclick = () => Store.signOut();
   if (Store.mode === "memory") toast("โหมดทดลองในเครื่อง — ยังไม่ได้ต่อฐานข้อมูล (ดู config.js)");
 
   const timer = setTimeout(() => toast("เชื่อมต่อข้อมูลช้า… กรุณารอสักครู่"), 10000);
+  const SIG = {};
+  const same = (k, v) => { let j; try { j = JSON.stringify(v); } catch (e) { return false; } if (SIG[k] === j) return true; SIG[k] = j; return false; };
   const done = (k) => { S.loaded[k] = true; clearTimeout(timer); render(true); };
   Store.subscribe({
-    config: (c) => { S.config = c; done("config"); },
-    projects: (l) => { S.projects = l; done("projects"); },
-    results: (r) => { S.results = r; render(true); },
-    members: (l) => { S.members = l; l.forEach((m) => (S.names[m.email] = m.display_name || m.email)); render(true); },
-    scores: (next) => { if (S.role === "admin") detectNew(next); S.judges = next; S.myDoc = next[S.uid] || null; render(true); }
+    config: (c) => { if (same("config", c)) return; S.config = c; done("config"); },
+    projects: (l) => { if (same("projects", l)) return; S.projects = l; done("projects"); },
+    results: (r) => { if (same("results", r)) return; S.results = r; render(true); },
+    members: (l) => { if (same("members", l)) return; S.members = l; l.forEach((m) => (S.names[m.email] = m.display_name || m.email)); render(true); },
+    scores: (next) => { if (same("scores", next)) return; if (S.role === "admin") detectNew(next); S.judges = next; S.myDoc = next[S.uid] || null; render(true); }
   }, S.role);
   render();
 }
