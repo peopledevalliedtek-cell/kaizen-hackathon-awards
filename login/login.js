@@ -12,7 +12,7 @@ const LOGIN_CONTENT = Object.assign({
   pills: [["bulb", "Continuous", "Improvement"], ["users", "Creative", "Innovation"], ["hand", "Together", "Stronger"]]
 }, (window.APP_CONFIG && window.APP_CONFIG.loginText) || {});
 /* เปิด/ปิดเอฟเฟกต์แยกอิสระ: window.APP_CONFIG.fx = { particles:false, ring:false, ... } */
-const LOGIN_FX = Object.assign({ ring: 1, trails: 1, pulse: 1, sweep: 1, particles: 1, sparkles: 1, trophyShine: 1, platformGlow: 1, shadow: 1, robot3d: 1 }, (window.APP_CONFIG && window.APP_CONFIG.fx) || {});
+const LOGIN_FX = Object.assign({ ring: 1, trails: 1, pulse: 1, sweep: 1, particles: 1, sparkles: 1, trophyShine: 1, platformGlow: 1, shadow: 1, robot3d: 0 }, (window.APP_CONFIG && window.APP_CONFIG.fx) || {});
 const LOGIN_ICONS = {
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm2 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>',

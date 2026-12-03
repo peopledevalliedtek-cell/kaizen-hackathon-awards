@@ -182,3 +182,4 @@ body.loginmode::before{content:"";position:fixed;left:50%;top:50%;width:calc(var
 .lstage .lswap{position:absolute;left:60.7%;width:26%;z-index:5;background:none;border:0;padding:0;color:#d71935;font:inherit;font-size:.98cqw;font-weight:700;text-align:center;text-decoration:underline;text-underline-offset:.25cqw;cursor:pointer;animation:lcard 1s 1s ease both}
 .lstage .lswap:hover{color:#8e1025}.lstage .lswap:disabled{opacity:.5;cursor:default}
 @media (max-width:860px){.lstage .lswap{left:auto!important;top:auto!important;width:100%;height:auto!important;font-size:14px;padding:6px 0;animation:none;position:relative!important}}
+.lrbt{display:none!important}
