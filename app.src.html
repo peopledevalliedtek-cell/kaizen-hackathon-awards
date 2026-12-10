@@ -607,8 +607,15 @@ function viewProjects(m) {
       h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn", onclick: async () => { const ls = bulk.value.split("\n").map((x) => x.trim()).filter(Boolean); for (const l of ls) { const [title, team, dept, month] = l.split("|").map((x) => (x || "").trim()); await add({ title, team, dept, month }); } bulk.value = ""; toast("นำเข้า " + ls.length + " รายการ"); } }, "นำเข้า"))),
     h("div", { class: "card" }, h("h2", {}, "ผลงานทั้งหมด (" + list.length + ")"),
       list.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "ผลงาน"), h("th", {}, "ทีม"), h("th", {}, "แผนก"), h("th", {}, "เดือน"), h("th", { class: "num" }, "กรรมการ"), h("th", {}, ""))),
-        h("tbody", {}, ...list.map((p) => { const r = ag.rows.find((x) => x.id === p.id); return h("tr", {}, h("td", {}, p.title), h("td", {}, p.team || ""), h("td", {}, p.dept || ""), h("td", {}, p.month || ""), h("td", { class: "num" }, r ? r.n : 0),
-          h("td", {}, h("button", { class: "btn danger", onclick: async () => { if (confirm("ลบผลงาน “" + p.title + "” ?  (คะแนนที่ให้ไว้จะไม่ถูกนับ)")) await S.db.doc("projects/" + p.id).delete(); } }, "ลบ"))); }))) : h("div", { class: "empty" }, "ยังไม่มีผลงาน")));
+        h("tbody", {}, ...list.map((p) => { const r = ag.rows.find((x) => x.id === p.id); const ed = S.editPid === p.id;
+          const inp = (v) => h("input", { type: "text", value: v || "", style: "width:100%;min-width:90px" });
+          const e = ed ? { title: inp(p.title), team: inp(p.team), dept: inp(p.dept), month: inp(p.month) } : null;
+          return h("tr", {}, h("td", {}, ed ? e.title : p.title), h("td", {}, ed ? e.team : (p.team || "")), h("td", {}, ed ? e.dept : (p.dept || "")), h("td", {}, ed ? e.month : (p.month || "")), h("td", { class: "num" }, r ? r.n : 0),
+          h("td", { style: "white-space:nowrap" },
+            ed ? h("button", { class: "btn primary", onclick: async () => { if (!e.title.value.trim()) return toast("กรุณาใส่ชื่อผลงาน"); try { await Store.updateProject(p.id, { title: e.title.value.trim(), team: e.team.value.trim(), dept: e.dept.value.trim(), month: e.month.value.trim() }); S.editPid = null; toast("บันทึกแล้ว"); render(); } catch (er) { toast("บันทึกไม่สำเร็จ: " + (er.message || "")); } } }, "บันทึก")
+               : h("button", { class: "btn", onclick: () => { S.editPid = p.id; render(); } }, "แก้ไข"), " ",
+            ed ? h("button", { class: "btn", onclick: () => { S.editPid = null; render(); } }, "ยกเลิก") : null, " ",
+            ed ? null : h("button", { class: "btn danger", onclick: async () => { if (confirm("ลบผลงาน “" + p.title + "” ?  (คะแนนที่ให้ไว้จะไม่ถูกนับ)")) await S.db.doc("projects/" + p.id).delete(); } }, "ลบ"))); }))) : h("div", { class: "empty" }, "ยังไม่มีผลงาน")));
 }
 
 /* ================= ADMIN: CRITERIA / SETTINGS ================= */

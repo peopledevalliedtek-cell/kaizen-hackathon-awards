@@ -804,6 +804,7 @@ const Store = (() => {
       },
       async saveScore(pid, e) { ck(await sb.from("scores").upsert({ project_id: pid, judge_email: email, scores: e.s, note: e.note || null }, { onConflict: "project_id,judge_email" })); later("scores"); },
       async addProject(p) { ck(await sb.from("projects").insert({ year: p.year, category: p.type, title: p.title, team: p.team || null, dept: p.dept || null, month: p.month || null })); later("projects"); },
+      async updateProject(id, f) { ck(await sb.from("projects").update({ title: f.title, team: f.team || null, dept: f.dept || null, month: f.month || null }).eq("id", id)); later("projects"); },
       async clearScores(ids) { if (ids.length) ck(await sb.from("scores").delete().in("project_id", ids)); later("scores"); },
       async deleteProject(id) { ck(await sb.from("projects").delete().eq("id", id)); later("projects"); later("scores"); },
       async saveCategory(code, v) { ck(await sb.from("categories").update({ criteria: v.criteria, return_max: v.returnMax, updated_at: new Date().toISOString() }).eq("code", code)); later("config"); },
@@ -845,6 +846,7 @@ const Store = (() => {
       subscribe(h) { H = h; ["config", "projects", "scores", "results", "members"].forEach(emit); },
       async saveScore(pid, e) { (D.scores[me] = D.scores[me] || { entries: {} }).entries[pid] = { s: e.s, note: e.note, ts: Date.now() }; emit("scores"); },
       async addProject(p) { D.projects.push({ id: "m" + Math.random().toString(36).slice(2, 8), ...p }); emit("projects"); },
+      async updateProject(id, f) { D.projects = D.projects.map((p) => (p.id === id ? { ...p, ...f } : p)); emit("projects"); },
       async clearScores(ids) { Object.values(D.scores).forEach((u) => ids.forEach((i) => delete u.entries[i])); emit("scores"); },
       async deleteProject(id) { D.projects = D.projects.filter((p) => p.id !== id); emit("projects"); },
       async saveCategory(code, v) { D.config.categories[code] = { ...(D.config.categories[code] || {}), ...v }; emit("config"); },
@@ -1703,8 +1705,15 @@ function viewProjects(m) {
       h("div", { class: "row", style: "margin-top:8px" }, h("button", { class: "btn", onclick: async () => { const ls = bulk.value.split("\n").map((x) => x.trim()).filter(Boolean); for (const l of ls) { const [title, team, dept, month] = l.split("|").map((x) => (x || "").trim()); await add({ title, team, dept, month }); } bulk.value = ""; toast("นำเข้า " + ls.length + " รายการ"); } }, "นำเข้า"))),
     h("div", { class: "card" }, h("h2", {}, "ผลงานทั้งหมด (" + list.length + ")"),
       list.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "ผลงาน"), h("th", {}, "ทีม"), h("th", {}, "แผนก"), h("th", {}, "เดือน"), h("th", { class: "num" }, "กรรมการ"), h("th", {}, ""))),
-        h("tbody", {}, ...list.map((p) => { const r = ag.rows.find((x) => x.id === p.id); return h("tr", {}, h("td", {}, p.title), h("td", {}, p.team || ""), h("td", {}, p.dept || ""), h("td", {}, p.month || ""), h("td", { class: "num" }, r ? r.n : 0),
-          h("td", {}, h("button", { class: "btn danger", onclick: async () => { if (confirm("ลบผลงาน “" + p.title + "” ?  (คะแนนที่ให้ไว้จะไม่ถูกนับ)")) await Store.deleteProject(p.id); } }, "ลบ"))); }))) : h("div", { class: "empty" }, "ยังไม่มีผลงาน")));
+        h("tbody", {}, ...list.map((p) => { const r = ag.rows.find((x) => x.id === p.id); const ed = S.editPid === p.id;
+          const inp = (v) => h("input", { type: "text", value: v || "", style: "width:100%;min-width:90px" });
+          const e = ed ? { title: inp(p.title), team: inp(p.team), dept: inp(p.dept), month: inp(p.month) } : null;
+          return h("tr", {}, h("td", {}, ed ? e.title : p.title), h("td", {}, ed ? e.team : (p.team || "")), h("td", {}, ed ? e.dept : (p.dept || "")), h("td", {}, ed ? e.month : (p.month || "")), h("td", { class: "num" }, r ? r.n : 0),
+          h("td", { style: "white-space:nowrap" },
+            ed ? h("button", { class: "btn primary", onclick: async () => { if (!e.title.value.trim()) return toast("กรุณาใส่ชื่อผลงาน"); try { await Store.updateProject(p.id, { title: e.title.value.trim(), team: e.team.value.trim(), dept: e.dept.value.trim(), month: e.month.value.trim() }); S.editPid = null; toast("บันทึกแล้ว"); render(); } catch (er) { toast("บันทึกไม่สำเร็จ: " + (er.message || "")); } } }, "บันทึก")
+               : h("button", { class: "btn", onclick: () => { S.editPid = p.id; render(); } }, "แก้ไข"), " ",
+            ed ? h("button", { class: "btn", onclick: () => { S.editPid = null; render(); } }, "ยกเลิก") : null, " ",
+            ed ? null : h("button", { class: "btn danger", onclick: async () => { if (confirm("ลบผลงาน “" + p.title + "” ?  (คะแนนที่ให้ไว้จะไม่ถูกนับ)")) await Store.deleteProject(p.id); } }, "ลบ"))); }))) : h("div", { class: "empty" }, "ยังไม่มีผลงาน")));
 }
 
 /* ================= ADMIN: CRITERIA / SETTINGS ================= */
