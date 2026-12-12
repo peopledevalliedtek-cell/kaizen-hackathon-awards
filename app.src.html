@@ -361,7 +361,8 @@ function viewDash(m) {
         h("div", { class: "lbscroll" }, h("div", { class: "lb", id: "lb" }))),
       h("div", { class: "card top3" }, ...CF.map(([x, y, c, s, r], i) => h("i", { class: "cf", style: "left:" + x + "%;top:" + y + "%;width:" + s + "px;height:" + s + "px;background:" + c + ";--r:" + r + "deg;animation-delay:" + (i % 6) * 0.45 + "s" })),
         h("div", { class: "t3h" }, h("img", { src: "assets/trophy.webp", alt: "", draggable: "false" }), h("h2", {}, "Top 3")),
-        h("div", { class: "podium", id: "pod" })))
+        h("div", { class: "podium", id: "pod" }))),
+    h("div", { id: "jprog", style: "margin-top:16px" })
   );
   updateDash();
 }
@@ -369,7 +370,27 @@ const stBadge = (r) => {
   const t = { pass: ["ok", "check", "ผ่านเกณฑ์"], return: ["no", "undo", "ส่งกลับ"], scored: ["sc", "star", "มีคะแนนแล้ว"], pending: ["wait", "clock", "รอพิจารณา"] }[r.status] || ["wait", "clock", "รอพิจารณา"];
   return h("span", { class: "sbadge " + t[0] }, ico(t[1], 15), t[2]);
 };
+function judgeProgress() {
+  const cat = catDef(), P = projectsNow(), J = judgesNow(), tot = P.length;
+  const ids = new Set(Object.keys(J)); (S.demo ? [] : S.members || []).filter((x) => x.role === "judge").forEach((x) => ids.add(x.email));
+  const rows = [...ids].map((id, i) => {
+    const jd = J[id], en = (jd && jd.entries) || {};
+    const done = P.filter((p) => en[p.id] && A.entryTotal(cat.criteria, en[p.id].s) != null);
+    return { id, name: jname(id, i), n: done.length, last: Math.max(0, ...done.map((p) => en[p.id].ts || 0)) };
+  }).sort((a, b) => (b.n - a.n) || a.name.localeCompare(b.name, "th"));
+  const fin = rows.filter((r) => tot && r.n >= tot).length;
+  const st = (r) => !r.n ? ["ยังไม่เริ่ม", "#8a8f98", "rgba(138,143,152,.14)"] : r.n >= tot ? ["✓ ให้คะแนนครบแล้ว", "#15803d", "rgba(34,160,90,.14)"] : ["กำลังให้คะแนน", "#b45309", "rgba(245,158,11,.16)"];
+  return h("div", { class: "card" }, h("h2", {}, "ความคืบหน้าของกรรมการ"),
+    h("p", { class: "hint" }, "ให้คะแนนครบแล้ว " + fin + " / " + rows.length + " คน · ผลงานในรอบนี้ " + tot + " ชิ้น"),
+    rows.length ? h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "กรรมการ"), h("th", { style: "width:34%" }, "ความคืบหน้า"), h("th", {}, "สถานะ"), h("th", {}, "ให้คะแนนล่าสุด"))),
+      h("tbody", {}, ...rows.map((r) => { const [t, c, bg] = st(r), pc = tot ? Math.round(r.n / tot * 100) : 0;
+        return h("tr", {}, h("td", {}, r.name),
+          h("td", {}, h("div", { style: "display:flex;align-items:center;gap:10px" }, h("div", { style: "flex:1;height:9px;border-radius:9px;background:rgba(128,128,140,.2);overflow:hidden" }, h("div", { style: "height:100%;width:" + pc + "%;background:" + (r.n >= tot && tot ? "#22a05a" : "#d71935") })), h("b", { style: "min-width:54px;text-align:right" }, r.n + " / " + tot))),
+          h("td", {}, h("span", { style: "display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;color:" + c + ";background:" + bg }, t)),
+          h("td", {}, r.last ? new Date(r.last).toLocaleString("th-TH") : "–")); }))) : h("div", { class: "empty" }, "ยังไม่มีรายชื่อกรรมการ"));
+}
 function updateDash() {
+  const jp = $("#jprog"); if (jp) jp.replaceChildren(...(S.role === "admin" || S.demo ? [judgeProgress()] : []));
   const cat = catDef(), ag = agg(), js = Object.entries(judgesNow()), rows = ag.rows, scored = ag.scored;
   const slots = projectsNow().length * Math.max(1, Math.max(js.length, cycCfg().expected || 0));
   const sheets = rows.reduce((a, r) => a + r.n, 0);
